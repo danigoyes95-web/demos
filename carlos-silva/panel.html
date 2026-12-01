@@ -1,4 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="33r">
 <title>FitZone Training · Panel del coach</title><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FitZone"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05090d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Outfit:wght@400;600;800&display=swap"><link rel="stylesheet" href="estilos.css">
 <style>.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}aside{background:#071016;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
@@ -341,4 +342,5 @@ document.addEventListener('change',e=>{const t=e.target,c=cid&&cur();if(!c)retur
  else if(t.dataset.d!==undefined&&t.dataset.j===undefined)c.rutina.dias[+t.dataset.d][t.dataset.k]=t.value;else if(t.dataset.j!==undefined)c.rutina.dias[+t.dataset.d].ej[+t.dataset.j][t.dataset.k]=t.value;
  else if(t.dataset.p)c.plan[t.dataset.p]=num(t.value);else if(t.dataset.m!==undefined)c.plan.comidas[+t.dataset.m][t.dataset.k]=t.dataset.k==='it'?t.value.split('\n').map(s=>s.trim()).filter(Boolean):t.value;
  else if(t.dataset.su!==undefined)c.supl[+t.dataset.su][t.dataset.k]=t.value;else return;save();if(t.dataset.p==='kcal'||t.dataset.f==='nombre'||t.dataset.f==='inicio'||t.dataset.q)pintar()});
-</script></body></html>
+</script>
+<footer class="by33r-f"><a class="by33r" href="https://33rec.github.io/?utm_source=fitzone-training&utm_medium=powered_by&utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></footer></body></html>
