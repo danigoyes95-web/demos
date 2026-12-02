@@ -143,6 +143,31 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
 .lock{display:grid;gap:.3rem;padding:1rem;border:1.5px dashed var(--latte);border-radius:12px;color:var(--muted)}
 .bless{display:grid;gap:.6rem}.bl{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .8rem;align-items:center}.bl .av{width:44px;height:44px;font-size:1rem;grid-row:1/3}.bl .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bl .bar i{display:block;height:100%;background:var(--rose);border-radius:99px;transition:width .6s var(--ease)}
 .quotes{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}.quotes li{background:var(--rose-xl);border-left:4px solid var(--rose);padding:.5rem .8rem;border-radius:0 10px 10px 0;font-size:.9rem}.quotes li.nuevo{animation:flash 1.8s var(--ease)}
+
+.loy{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;margin-top:1rem}
+.lcard{position:relative;border-radius:28px;padding:1.3rem;color:var(--cream);background:radial-gradient(120% 90% at 100% 0,#7A4A48 0,transparent 60%),linear-gradient(150deg,#5B3636,#3E2424);box-shadow:0 30px 50px -28px rgba(78,48,48,.9);overflow:hidden;display:grid;gap:1.1rem}
+.lcard::before{content:"";position:absolute;inset:0;background:var(--pat);background-size:420px;opacity:.07;pointer-events:none}.lcard>*{position:relative}
+.lc-top{display:flex;justify-content:space-between;align-items:center}.lc-top .wm{font-size:2.1rem;line-height:1}.lc-tag{font:700 .64rem var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.lc-mid{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}.lc-n{font:600 1.4rem var(--serif)}.lc-c{font:700 .85rem var(--f);letter-spacing:.14em;color:var(--latte)}
+.lc-qr{border:0;padding:5px;background:#fff;border-radius:12px;cursor:pointer;line-height:0;min-width:44px;min-height:44px}
+.lc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.ls{position:relative;aspect-ratio:1;border-radius:50%;border:1.5px dashed #8A6560;display:grid;place-items:center;color:#B99A92;font:600 .95rem var(--serif)}.ls em{font-style:normal}.ls.ms{border-style:solid;border-color:var(--latte)}
+.ls.on{background:var(--rose);border:0;color:var(--cocoa)}.ls .mg{width:74%;height:74%}
+.ls .gift{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--cream);color:var(--cocoa);font-size:.62rem;font-style:normal;display:grid;place-items:center}
+.ls.new{animation:stampin .9s var(--ease)}@keyframes stampin{0%{transform:scale(2.4) rotate(-20deg);opacity:0}55%{transform:scale(.88) rotate(4deg);opacity:1}100%{transform:none}}
+.ls.new::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--rose);animation:ring 1s ease-out forwards}@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
+.lc-foot{display:flex;justify-content:space-between;align-items:center;font:700 .85rem var(--f);color:var(--rose)}.lnk2{background:none;border:0;color:var(--cream);font:700 .85rem var(--f);text-decoration:underline;cursor:pointer;padding:.5rem 0;min-height:44px}
+.lbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--mocha));border-radius:99px;transition:width 1s var(--ease)}.lprog p{margin-top:.6rem;font-weight:700}
+.lh{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}.lh-i{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;padding:.9rem 1rem;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.lh-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 1.2rem var(--serif);background:var(--cream);border:1.5px solid var(--latte)}.lh-i b{font-family:var(--serif)}.lh-i small{display:block;color:var(--muted)}
+.lh-s{font:700 .7rem var(--f);letter-spacing:.08em;text-transform:uppercase;padding:.35em .8em;border-radius:99px;background:var(--cream);color:var(--muted);white-space:nowrap}
+.lh-i.free{border-color:var(--rose);background:var(--rose-xl)}.lh-i.free .lh-n{background:var(--rose);border-color:var(--rose)}.lh-i.free .lh-s{background:var(--cocoa);color:#fff}.lh-i.done{opacity:.65}.lh-i.done .lh-s{background:#D3E5C6;color:var(--sage-d)}
+.qrbox{display:grid;gap:.7rem;justify-items:center;text-align:center;padding:.6rem}
+.lml{display:grid;gap:.8rem;margin-top:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.lm{display:grid;gap:.7rem;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.lm-h{display:flex;gap:.8rem;align-items:center}.lm-h .av{width:44px;height:44px;font-size:1rem;flex:none}.lm-h small{display:block}
+.dots10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.dots10 i{height:10px;border-radius:50%;background:var(--line)}.dots10 i.on{background:var(--cocoa)}
+.lm-a{display:flex;gap:.5rem;flex-wrap:wrap}.lm-a .btn{min-height:44px;font-size:.85rem;padding:.4em 1em;text-align:left}
+.site nav{overflow-x:auto;scrollbar-width:none}.site nav button{padding:.5rem .6rem;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 .wd,.mi{opacity:1!important;transform:none!important}.steam path{opacity:.6;stroke-dashoffset:0}html{scroll-behavior:auto}}
 </style></head>
 <body>
@@ -163,6 +188,7 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
 <li><span>Activa <b>«Es para alguien especial»</b> y escribe una tarjetita: se arma en vivo.</span></li>
 <li><span>Toca <b>Ver mi pedido</b>, pon tu nombre y envíalo. Gira la <b>ruleta</b>.</span></li>
 <li><span>Abre <b>Lo que ves tú</b> (puede ser en otra pestaña): llega el pedido con su tarjetita y las cifras se recalculan.</span></li>
+<li><span>En el panel, pasa el pedido a <b>«entregada»</b>: se sella la tarjeta de fidelidad del cliente. Míralo en <b>Mis sellos</b>.</span></li>
 <li><span>Vuelve y <b>bendice a alguien del equipo</b>: aparece al instante en el ranking.</span></li>
 </ol>
 <p class="muted" style="margin-top:1rem">Todo lo que pruebes se guarda solo en este navegador. <button class="btn btn--ghost" data-reset type="button">Restablecer demo</button></p></section>
@@ -171,7 +197,7 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
 
 <!-- CLIENTE -->
 <div class="view" id="v-cliente" hidden>
-<header class="site"><div class="wrap site-in"><span class="wm" aria-label="Bendito Café">Bendito Café</span><nav aria-label="Secciones"><button type="button" data-scroll="#carta">Carta</button><button type="button" data-scroll="#compartir">Tarjetita</button><button type="button" data-scroll="#sedes">Sedes</button></nav></div></header>
+<header class="site"><div class="wrap site-in"><span class="wm" aria-label="Bendito Café">Bendito Café</span><nav aria-label="Secciones"><button type="button" data-scroll="#carta">Carta</button><button type="button" data-scroll="#compartir">Tarjetita</button><button type="button" data-scroll="#fidelidad">Mis sellos</button><button type="button" data-scroll="#sedes">Sedes</button></nav></div></header>
 
 <section class="hero pat" aria-label="Portada"><div class="wrap hero-in">
   <div class="hero-copy">
@@ -193,7 +219,7 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
 <section class="wrap how" aria-label="Cómo pedir">
   <div class="rv"><b>1</b><h3>Elige</h3><p>Recorre la carta y toca + en lo que se te antoje.</p></div>
   <div class="rv" style="--d:120ms"><b>2</b><h3>Dedica (opcional)</h3><p>Escribe una tarjetita para quien quieras.</p></div>
-  <div class="rv" style="--d:240ms"><b>3</b><h3>Retira</h3><p>Envía el pedido y retíralo en tu sucursal.</p></div>
+  <div class="rv" style="--d:240ms"><b>3</b><h3>Retira y suma</h3><p>Retíralo en tu sucursal y te sellamos la tarjeta.</p></div>
 </section>
 
 <div id="shop">
@@ -232,9 +258,13 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
     <div class="prize" id="prize" hidden></div>
     <p class="muted" style="font-size:.78rem">Premios de ejemplo. [CONFIRMAR] premios reales y normativa local antes de lanzar.</p>
   </div>
-  <div class="card" style="text-align:center"><span class="tag">Tu pasaporte bendito</span><p id="pasTxt" style="margin-top:.4rem;font-weight:700"></p><div class="stamps" id="stamps"></div></div>
+  <div class="card" style="text-align:center;display:grid;gap:.7rem;justify-items:center"><span class="tag">Tu tarjeta de sellos</span><p id="pasTxt" style="font-weight:700"></p><button class="btn btn--line" type="button" data-scroll="#fidelidad">Ver mi tarjeta</button></div>
   <div class="row" style="justify-content:flex-start"><button class="btn" id="otra" type="button">Hacer otro pedido</button><a class="btn btn--line" href="#panel">Ver el panel</a></div>
 </section>
+
+<section class="wrap sec" id="fidelidad"><div class="sh"><p class="eyebrow">Tarjeta de fidelidad</p><h2>Cada visita suma. Cada sello te premia.</h2><p class="muted" style="max-width:58ch">Sin papel y sin perderla: muestra tu tarjeta en caja, el equipo sella tu compra y vas desbloqueando beneficios.</p></div>
+<div class="loy"><div class="lcard rv" id="lcard"></div>
+<div><div class="lprog"><div class="lbar"><i id="lbar"></i></div><p id="lnext"></p></div><ul class="lh" id="lh"></ul><p class="muted" style="font-size:.8rem">Beneficios y reglas de ejemplo. [CONFIRMAR] con el negocio: desde qué monto cuenta cada sello, vigencia y beneficios reales.</p></div></div></section>
 
 <section class="dark" id="gente-b"><div class="wrap">
   <p class="eyebrow">Nuestra gente</p><h2>Aquí todos son familia</h2>
@@ -267,6 +297,7 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
 <p class="foot">Esta demo ya mide: clics, solicitudes y qué sección se usa más (GA4 y Clarity). · <b>Preparada por 33r</b></p>
 
 <div class="cartbar" id="cart" hidden><button class="cbtn" id="openCart" type="button"><span class="cn" id="cn">0</span><span class="cl">Ver mi pedido</span><b id="ct"></b></button></div>
+<dialog class="dlg" id="qrdlg" aria-label="Mi tarjeta en caja"><form method="dialog"><div class="qrbox" id="qrBox"></div><div class="row" style="justify-content:center"><button class="btn btn--ghost" value="cancel">Cerrar</button></div></form></dialog>
 <dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="sheet-in">
   <header><h3 id="shT">Tu pedido</h3><button class="xbtn" type="button" data-close aria-label="Cerrar">✕</button></header>
   <ul class="lines" id="lines"></ul>
@@ -296,10 +327,15 @@ label{display:grid;gap:.3rem;font-size:.88rem;font-weight:700}
   <div class="card kpi" data-owner><span class="tag">Ventas (14 días)</span><b id="k4">—</b></div>
   <div class="card kpi" data-owner><span class="tag">Ticket promedio</span><b id="k5">—</b></div>
   <div class="card kpi" data-owner><span class="tag">Pedidos para compartir</span><b id="k6">—</b></div>
+  <div class="card kpi" data-owner><span class="tag">Tarjetas de sellos activas</span><b id="k7">—</b></div>
+  <div class="card kpi" data-owner><span class="tag">Sellos entregados</span><b id="k8">—</b></div>
+  <div class="card kpi" data-owner><span class="tag">Beneficios canjeados</span><b id="k9">—</b></div>
 </section>
 <section class="lock card" id="lock" hidden><b>Las ventas son de la dirección</b><span>El equipo ve pedidos, tarjetitas y bendiciones. Las cifras de ventas las ve solo la dueña.</span></section>
 <section class="card" data-owner><h2 style="font-size:1.05rem;margin-bottom:.8rem">Pedidos por día · últimos 14 días</h2><div class="chart" id="chart" role="img" aria-label="Gráfico de pedidos por día"></div></section>
 <section><div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-bottom:.7rem"><h2 style="font-size:1.1rem">Pedidos</h2><div class="fil" id="fil" role="group" aria-label="Sucursal"></div></div><div class="orders" id="orders"></div></section>
+<section class="card"><h2 class="script" style="font-size:1.7rem">Tarjetas de sellos</h2><p class="muted" style="font-size:.88rem;margin-bottom:.8rem">Sella cada compra y canjea los beneficios. Al pasar un pedido a «entregada», se sella solo la tarjeta del cliente. Clientes de ejemplo.</p>
+<label for="lsearch">Buscar cliente<input id="lsearch" type="search" placeholder="Nombre o código (ej.: BEN-3047)"></label><div class="lml" id="lml"></div></section>
 <section class="card"><h2 class="script" style="font-size:1.7rem">Nuestra gente</h2><p class="muted" style="font-size:.88rem;margin-bottom:.8rem">Las bendiciones que sus clientes les regalan. Nombres de ejemplo.</p>
 <div class="cols" style="margin-top:0"><div class="bless" id="bless"></div><ul class="quotes" id="quotes" aria-label="Últimos mensajes"></ul></div></section>
 <section class="card" data-owner><h2 style="font-size:1.05rem;margin-bottom:.8rem">Lo más pedido · 14 días</h2><div class="tbl"><table><thead><tr><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead><tbody id="top"></tbody></table></div></section>
@@ -329,6 +365,7 @@ window.DATOS={
  cardIdeas:['Gracias por existir','Un cafecito para ti, con cariño','Para que te sientas como en casa','Hoy te toca a ti, te lo mereces'],
  blIdeas:['Me hizo sentir como en casa','Gracias por la sonrisa','El mejor café del día','Siempre con tanto cariño'],
  prizes:[{l:'Americano',t:'Un americano de cortesía'},{l:'10%',t:'10% en tu próxima visita'},{l:'Té helado',t:'Un té helado de cortesía'},{l:'Cake -50%',t:'Cake de naranja a mitad de precio'},{l:'Shot extra',t:'Shot adicional gratis'},{l:'Leche',t:'Leche de almendras sin costo'},{l:'Agua',t:'Agua mineral de cortesía'},{l:'2.º café',t:'Segundo café a mitad de precio'}],
+ loy:{meta:10,hitos:[{n:4,t:'Shot extra o leche de almendras de cortesía'},{n:7,t:'Una bebida de cortesía'},{n:10,t:'Un postre para compartir de cortesía'}]},
  seed:function(){var D=this,out=[],bl=[],cp=[],sd=7,rnd=function(){sd=(sd*1103515245+12345)&0x7fffffff;return sd/0x7fffffff};
   var nom=['Camila R.','Diego M.','Valeria T.','Andrés P.','Lucía F.','Mateo S.','Sofía G.','Javier L.','Paula N.','Ricardo A.'],pop=['la','cp','am','mi','oreo','cn','bq','hb','pa','pq','ar','th','fl','al'],
   para=['Mamá','Mi amiga Caro','Abuela','Mi equipo','Papá'],msgs=['Gracias por existir','Un cafecito para ti, con cariño','Para que te sientas como en casa'],n=0,now=new Date();now.setHours(12,0,0,0);
@@ -342,7 +379,10 @@ window.DATOS={
   var bm=['Me hizo sentir como en casa','Gracias por la sonrisa','El mejor café del día','Siempre con tanto cariño','Qué atención tan linda','Nos cuidó a todos, hasta al perrito'],w=[0,0,0,1,1,2,2,2,2,3,4,4,0,2,2,3,1,4,2,0,2,4,0,1];
   w.forEach(function(ti,i){var at=new Date(now);at.setDate(now.getDate()-(i%14));at.setHours(10+(i%8),15);bl.push({id:'b'+i,at:at.getTime(),to:D.team[ti].id,msg:bm[i%bm.length],ejemplo:true})});
   cp.push({id:'c1',at:now.getTime()-3600e3,code:'BENDITO-4821',premio:'10% en tu próxima visita',estado:'por canjear',ejemplo:true},{id:'c2',at:now.getTime()-86400e3,code:'BENDITO-7305',premio:'Un americano de cortesía',estado:'canjeado',ejemplo:true});
-  return {v:2,orders:out,blessings:bl,coupons:cp,mine:0}}
+  var lnm=['Camila R.','Diego M.','Valeria T.','Andrés P.','Lucía F.','Mateo S.','Sofía G.'],lsl=[6,9,2,10,4,7,1],loy=[{id:'me',code:'BEN-3047',nombre:'Tú (demo)',sellos:3,canjes:[],ciclos:0,ejemplo:false}];
+  lnm.forEach(function(n,i){var sl=lsl[i];loy.push({id:'m'+i,code:'BEN-'+(2000+i*731),nombre:n,sellos:sl,canjes:sl>=7&&sl<10?[4]:sl>=10?[4,7]:sl>=6?[4]:[],ciclos:i%3,ejemplo:true})});
+  var log=[];for(var q=0;q<38;q++){log.push(now.getTime()-((q*5)%14)*86400e3-Math.floor(rnd()*36e5))}
+  return {v:3,orders:out,blessings:bl,coupons:cp,loyalty:loy,sellosLog:log,redeemed:3}}
 };
 /* ===== KIT ===== */
 (function(){
@@ -351,7 +391,7 @@ var ls=[];function emit(){ls.forEach(function(f){try{f()}catch(e){}})}
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var money=function(v){return new Intl.NumberFormat(D.locale,{style:'currency',currency:D.moneda}).format(v||0)};
 var mem=null;
-var db={get:function(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2)return s}catch(e){}if(mem)return mem;var n=window.DATOS.seed();mem=n;db.save(n,true);return n},
+var db={get:function(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}if(mem)return mem;var n=window.DATOS.seed();mem=n;db.save(n,true);return n},
  save:function(s,silent){mem=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}if(!silent){if(CH)try{CH.postMessage('x')}catch(e){}emit()}},
  update:function(fn){var s=db.get();fn(s);db.save(s);return s},
  reset:function(){mem=null;try{localStorage.removeItem(KEY)}catch(e){}if(CH)try{CH.postMessage('x')}catch(e){}emit()}};
@@ -366,7 +406,12 @@ function banner(){var b=document.createElement('div');b.className='demo-banner';
  $('[data-suggest]',b).addEventListener('click',function(){track('suggest_open');dlg.showModal();$('#sg',dlg).focus()});
  $('#sgSend',dlg).addEventListener('click',function(){track('suggest_send');copy('Demo '+D.negocio+' · sugerencia: '+($('#sg',dlg).value||'(sin texto)'),'Mensaje copiado: pégalo donde prefieras')})}
 document.addEventListener('DOMContentLoaded',function(){banner();$$('[data-reset]').forEach(function(r){r.addEventListener('click',function(){db.reset();toast('Demo restablecida');setTimeout(function(){location.reload()},500)})})});
-window.Kit={db:db,onChange:onChange,money:money,toast:toast,track:track,esc:esc,$:$,$$:$$,copy:copy};
+var LOY=window.DATOS.loy;
+function loyMem(s,id){return s.loyalty.filter(function(m){return m.id===id})[0]}
+function applyStamp(s,id){var m=loyMem(s,id);if(!m||m.sellos>=LOY.meta)return null;m.sellos++;(s.sellosLog=s.sellosLog||[]).push(Date.now());return m}
+function hitosLibres(m){return LOY.hitos.filter(function(h){return m.sellos>=h.n&&m.canjes.indexOf(h.n)<0})}
+function applyRedeem(s,id,n){var m=loyMem(s,id);if(!m||m.sellos<n||m.canjes.indexOf(n)>-1)return null;m.canjes.push(n);s.redeemed=(s.redeemed||0)+1;if(n===LOY.meta){m.sellos=0;m.canjes=[];m.ciclos=(m.ciclos||0)+1}return m}
+window.Kit={mem:loyMem,applyStamp:applyStamp,hitosLibres:hitosLibres,applyRedeem:applyRedeem,db:db,onChange:onChange,money:money,toast:toast,track:track,esc:esc,$:$,$$:$$,copy:copy};
 })();
 /* ===== CLIENTE ===== */
 (function(){
@@ -413,12 +458,10 @@ $('#send').addEventListener('click',function(){
  var ls=DT.items.filter(function(i){return cart[i.id]}).map(function(i){return{id:i.id,nombre:i.n,precio:i.p,cant:cart[i.id]}});if(!ls.length)return;
  var total=Math.round(ls.reduce(function(s,l){return s+l.precio*l.cant},0)*100)/100,card=null;
  if($('#share').checked&&$('#msg').value.trim())card={para:$('#para').value.trim()||'ti',de:$('#de').value.trim(),msg:$('#msg').value.trim(),frame:frame};
- var o={id:'r'+Date.now(),at:Date.now(),nombre:$('#nombre').value.trim()||'Cliente demo',sucursal:$('#suc').value,modo:modo,mascota:$('#pet').checked,items:ls,total:total,estado:'nueva',card:card,ejemplo:false};
+ var o={id:'r'+Date.now(),at:Date.now(),nombre:$('#nombre').value.trim()||'Cliente demo',sucursal:$('#suc').value,modo:modo,mascota:$('#pet').checked,items:ls,total:total,estado:'nueva',card:card,member:'me',ejemplo:false};
  K.db.update(function(s){s.orders.push(o);s.mine=(s.mine||0)+1});K.track('order_submit',{total:total,card:!!card});showOk(o)});
-function stamps(){var s=K.db.get(),n=2+(s.mine||0),full=n%6===0&&n>0,cur=full?6:n%6;$('#stamps').innerHTML=[1,2,3,4,5,6].map(function(i){return '<i class="'+(i<=cur?'on':'')+'">'+(i<=cur?'♥':'')+'</i>'}).join('');
- $('#pasTxt').textContent=full?'¡Completaste tu pasaporte! Tienes una bebida de cortesía.':'Llevas '+cur+' de 6 sellos. Con 6, una bebida de cortesía. [CONFIRMAR] regla real.'}
 function showOk(o){if(sh.open)sh.close();$('#shop').hidden=true;$('#ok').hidden=false;$('#cart').hidden=true;$('#okCard').hidden=!o.card;if(o.card)$('#okTarj').innerHTML=K.tarj(o.card,'Bendito Café');
- $('#waTxt').textContent=waText(o);$('#prize').hidden=true;$('#spin').disabled=false;stamps();$('#ok').scrollIntoView({block:'start'});K.toast('Pedido enviado al panel');burst()}
+ $('#waTxt').textContent=waText(o);$('#prize').hidden=true;$('#spin').disabled=false;loyText();$('#ok').scrollIntoView({block:'start'});K.toast('Pedido enviado al panel');burst()}
 $('#waCopy').addEventListener('click',function(){K.track('wa_copy');K.copy($('#waTxt').textContent,'Mensaje copiado')});
 $('#otra').addEventListener('click',function(){cart={};$('#share').checked=false;$('#cardbox').hidden=true;['para','de','msg'].forEach(function(i){$('#'+i).value=''});drawCard();drawMenu();$('#shop').hidden=false;$('#ok').hidden=true;draw();$('#carta').scrollIntoView({block:'start'})});
 /* ruleta */
@@ -433,6 +476,23 @@ $('#team').innerHTML=DT.team.map(function(p){return '<button type="button" class
 $('#team').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;who=b.dataset.p;$$('[data-p]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});chk()});
 ideas($('#bideas'),DT.blIdeas,$('#bmsg'));$('#bmsg').addEventListener('input',chk);function chk(){$('#bsend').disabled=!(who&&$('#bmsg').value.trim())}
 $('#bsend').addEventListener('click',function(){var p=DT.team.filter(function(x){return x.id===who})[0];K.db.update(function(s){s.blessings.push({id:'b'+Date.now(),at:Date.now(),to:who,msg:$('#bmsg').value.trim(),ejemplo:false})});K.track('blessing_send');K.toast('Bendición enviada a '+p.n+' ♥');burst(true);$('#bmsg').value='';who=null;$$('[data-p]').forEach(function(x){x.setAttribute('aria-pressed','false')});chk()});
+/* ===== TARJETA DE SELLOS ===== */
+var LOY=DT.loy,lastS=null;
+function qr(code,px){var h=0;for(var i=0;i<code.length;i++)h=(h*31+code.charCodeAt(i))>>>0;var N=21,cells='',rnd=function(){h=(h*1664525+1013904223)>>>0;return h/4294967296};
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){var on,fnd=(x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7);if(fnd){var fx=x<7?x:x-(N-7),fy=y<7?y:y-(N-7);on=(fx===0||fx===6||fy===0||fy===6||(fx>=2&&fx<=4&&fy>=2&&fy<=4))}else on=rnd()>.52;if(on)cells+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+ return '<svg viewBox="-1 -1 23 23" width="'+px+'" height="'+px+'" shape-rendering="crispEdges" role="img" aria-label="Código QR de ejemplo"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#4E3030">'+cells+'</g></svg>'}
+function loyText(){var m=K.mem(K.db.get(),'me');$('#pasTxt').textContent=m.sellos>=LOY.meta?'¡Tarjeta completa! Canjea tu postre en caja.':'Llevas '+m.sellos+' de '+LOY.meta+' sellos. Cuando retires tu pedido, te sellamos +1.'}
+function renderLoy(){var s=K.db.get(),m=K.mem(s,'me');if(!m)return;var n=LOY.meta,g='',shown=!$('#v-cliente').hidden,inc=lastS!==null&&m.sellos>lastS;
+ for(var i=1;i<=n;i++){var on=i<=m.sellos,ms=LOY.hitos.some(function(h){return h.n===i});g+='<span class="ls'+(on?' on':'')+(ms?' ms':'')+(inc&&on&&i===m.sellos?' new':'')+'">'+(on?'<svg class="mg" viewBox="0 0 100 100" aria-hidden="true"><use href="#mug2"/></svg>':'<em>'+i+'</em>')+(ms?'<i class="gift" aria-hidden="true">★</i>':'')+'</span>'}
+ $('#lcard').innerHTML='<div class="lc-top"><span class="wm">Bendito Café</span><span class="lc-tag">Tarjeta de sellos</span></div><div class="lc-mid"><div><p class="lc-n">'+esc(m.nombre)+'</p><p class="lc-c">'+m.code+'</p></div><button class="lc-qr" type="button" data-show aria-label="Mostrar mi código en caja">'+qr(m.code,64)+'</button></div><div class="lc-grid">'+g+'</div><div class="lc-foot"><span>'+m.sellos+' de '+n+' sellos</span><button class="lnk2" type="button" data-show>Mostrar en caja</button></div>';
+ var nxt=LOY.hitos.filter(function(h){return m.sellos<h.n})[0],free=K.hitosLibres(m);
+ $('#lbar').style.width=(m.sellos/n*100)+'%';
+ $('#lnext').textContent=free.length?'¡Tienes '+(free.length===1?'un beneficio':free.length+' beneficios')+' por canjear! Pídelo en caja.':(nxt?'Te faltan '+(nxt.n-m.sellos)+(nxt.n-m.sellos===1?' sello':' sellos')+' para: '+nxt.t:'¡Tarjeta completa!');
+ $('#lh').innerHTML=LOY.hitos.map(function(h){var done=m.canjes.indexOf(h.n)>-1,fr=m.sellos>=h.n&&!done;return '<li class="lh-i '+(done?'done':fr?'free':'')+'"><span class="lh-n">'+h.n+'</span><div><b>'+esc(h.t)+'</b><small>'+(done?'Ya lo canjeaste':fr?'Desbloqueado: pídelo en caja':'Con '+h.n+' sellos')+'</small></div><span class="lh-s">'+(done?'Canjeado':fr?'Listo':'Faltan '+Math.max(0,h.n-m.sellos))+'</span></li>'}).join('');
+ if(inc&&shown){K.toast('¡Nuevo sello! Llevas '+m.sellos+' de '+n+' ♥');if(LOY.hitos.some(function(h){return h.n===m.sellos}))burst()}
+ if(shown||lastS===null||m.sellos<lastS)lastS=m.sellos;loyText()}
+document.addEventListener('click',function(e){if(!e.target.closest('[data-show]'))return;var m=K.mem(K.db.get(),'me');$('#qrBox').innerHTML=qr(m.code,230)+'<b style="font-family:var(--serif);font-size:1.4rem">'+esc(m.nombre)+'</b><span style="font:700 1rem var(--f);letter-spacing:.16em">'+m.code+'</span><p class="muted" style="font-size:.85rem">Muéstralo en caja para que sellen tu compra.<br>QR de ejemplo.</p>';$('#qrdlg').showModal();K.track('show_card')});
+K.onChange(renderLoy);addEventListener('resize',function(){if(!$('#v-cliente').hidden)renderLoy()});
 /* ===== MOTION ===== */
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
 $$('.rv').forEach(function(e){if(io)io.observe(e);else e.classList.add('in')});
@@ -444,7 +504,7 @@ function burst(small){if(RM)return;var c=document.createElement('canvas');c.styl
  var t0=performance.now();(function f(t){var k=t-t0;x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.vy+=.22;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-k/2600);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.s,p.b?p.s*.6:p.s*.55,0,0,6.283);x.fill();if(p.b){x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.beginPath();x.moveTo(-p.s*.8,0);x.lineTo(p.s*.8,0);x.stroke()}x.restore()});if(k<2600)requestAnimationFrame(f);else c.remove()})(t0)}
 document.addEventListener('pointermove',function(e){if(RM)return;var t=e.target.closest&&e.target.closest('.tarj[data-tilt]');if(!t)return;var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(px*14).toFixed(1)+'deg');t.style.setProperty('--rx',(-py*12).toFixed(1)+'deg')});
 document.addEventListener('pointerout',function(e){var t=e.target.closest&&e.target.closest('.tarj[data-tilt]');if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
-head();drawMenu();drawCard();draw();
+head();drawMenu();drawCard();draw();renderLoy();
 })();
 /* ===== PANEL ===== */
 (function(){
@@ -463,7 +523,7 @@ function render(){var s=K.db.get(),all=s.orders.slice().sort(function(a,b){retur
  var list=all.filter(function(x){return(suc==='Todas'||x.sucursal===suc)&&x.estado!=='entregada'}).slice(0,9);
  $('#orders').innerHTML=list.length?list.map(function(x){var isNew=!first&&!seen[x.id];var nx=DT.estados[Math.min(DT.estados.indexOf(x.estado)+1,3)];
   return '<article class="card ord'+(isNew?' nuevo':'')+'"><header><b>'+esc(x.nombre)+(x.ejemplo?' <span class="muted" style="font-weight:400">(ejemplo)</span>':'')+'</b><span class="pill" data-s="'+x.estado+'">'+x.estado+'</span></header>'
-  +'<p class="muted" style="font-size:.85rem">'+new Date(x.at).toLocaleString(window.DEMO.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+esc(x.sucursal)+' · '+esc(x.modo)+(x.mascota?' · <span class="miniw">con peludito</span>':'')+'</p>'
+  +'<p class="muted" style="font-size:.85rem">'+new Date(x.at).toLocaleString(window.DEMO.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+esc(x.sucursal)+' · '+esc(x.modo)+(x.mascota?' · <span class="miniw">con peludito</span>':'')+(x.member&&!x.stamped?' · <span class="miniw">suma 1 sello al entregar</span>':'')+'</p>'
   +'<ul>'+x.items.map(function(i){return '<li>'+i.cant+'× '+esc(i.nombre)+'</li>'}).join('')+'</ul>'
   +(x.card?'<div class="tarj '+(isNew?'pop':'')+'">'+K.tarj(x.card,'Tarjetita para imprimir')+'</div>':'')
   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap"><b>'+K.money(x.total)+'</b><span style="display:flex;gap:.4rem;flex-wrap:wrap">'+(x.card?'<button class="btn btn--ghost" data-print="'+x.id+'" type="button">Imprimir tarjetita</button>':'')+'<button class="btn btn--ghost" data-next="'+x.id+'" type="button">Pasar a «'+nx+'»</button></span></div></article>'}).join(''):'<div class="card muted">No hay pedidos pendientes en esta sucursal. Pídele a tu cliente demo uno nuevo.</div>';
@@ -475,12 +535,21 @@ function render(){var s=K.db.get(),all=s.orders.slice().sort(function(a,b){retur
  var tp={};all.forEach(function(x){x.items.forEach(function(i){var t=tp[i.id]||(tp[i.id]={n:i.nombre,u:0,v:0});t.u+=i.cant;t.v+=i.cant*i.precio})});
  $('#top').innerHTML=Object.keys(tp).map(function(k){return tp[k]}).sort(function(a,b){return b.v-a.v}).slice(0,6).map(function(t){return '<tr><td>'+esc(t.n)+'</td><td>'+t.u+'</td><td>'+K.money(t.v)+'</td></tr>'}).join('');
  $('#cups').innerHTML=s.coupons.slice().sort(function(a,b){return b.at-a.at}).slice(0,6).map(function(c){return '<tr><td><b>'+esc(c.code)+'</b>'+(c.ejemplo?' <span class="muted">(ejemplo)</span>':'')+'</td><td>'+esc(c.premio)+'</td><td><span class="pill" data-s="'+(c.estado==='canjeado'?'entregada':'nueva')+'">'+c.estado+'</span></td><td>'+(c.estado==='canjeado'?'':'<button class="btn btn--ghost" data-redeem="'+c.id+'" type="button">Canjear</button>')+'</td></tr>'}).join('');
- $('#lock').hidden=role==='dueno';K.$$('[data-owner]').forEach(function(e){e.hidden=role!=='dueno'});K.$$('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role))});first=false}
+ $('#lock').hidden=role==='dueno';K.$$('[data-owner]').forEach(function(e){e.hidden=role!=='dueno'});K.$$('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role))});renderLoy(s);first=false}
 $('#orders').addEventListener('click',function(e){var n=e.target.closest('[data-next]'),p=e.target.closest('[data-print]');
- if(n){K.db.update(function(s){s.orders.forEach(function(x){if(x.id===n.dataset.next)x.estado=DT.estados[Math.min(DT.estados.indexOf(x.estado)+1,3)]})});K.track('status_change')}
+ if(n){var stN='';K.db.update(function(s){s.orders.forEach(function(x){if(x.id===n.dataset.next){var to=DT.estados[Math.min(DT.estados.indexOf(x.estado)+1,3)];x.estado=to;if(to==='entregada'&&x.member&&!x.stamped){var mm=K.applyStamp(s,x.member);if(mm){x.stamped=true;stN=mm.nombre}}}})});K.track('status_change');if(stN)K.toast('Pedido entregado · sello agregado a '+stN+' ♥')}
  if(p){K.track('print_card');K.toast('Tarjetita enviada a la impresora de la sucursal (simulado en la demo)')}});
 $('#cups').addEventListener('click',function(e){var b=e.target.closest('[data-redeem]');if(!b)return;K.db.update(function(s){s.coupons.forEach(function(c){if(c.id===b.dataset.redeem)c.estado='canjeado'})});K.track('coupon_redeem')});
 K.$$('[data-role]').forEach(function(b){b.addEventListener('click',function(){role=b.dataset.role;try{sessionStorage.setItem('demo-role',role)}catch(e){}K.track('role_switch',{role:role});render()})});
+function renderLoy(s){var q=($('#lsearch').value||'').trim().toLowerCase(),L=DT.loy;
+ set('#k7',String(s.loyalty.length));set('#k8',String((s.sellosLog||[]).length));set('#k9',String(s.redeemed||0));
+ var list=s.loyalty.filter(function(m){return!q||m.nombre.toLowerCase().indexOf(q)>-1||m.code.toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.id==='me'?-1:b.id==='me'?1:b.sellos-a.sellos}).slice(0,6);
+ $('#lml').innerHTML=list.length?list.map(function(m){var free=K.hitosLibres(m),dots='';for(var i=1;i<=L.meta;i++)dots+='<i class="'+(i<=m.sellos?'on':'')+'"></i>';
+  return '<article class="lm"><div class="lm-h"><span class="av" style="--c:#8A5551">'+esc(m.nombre[0])+'</span><div><b>'+esc(m.nombre)+(m.ejemplo?' <span class="muted" style="font-weight:400">(ejemplo)</span>':' <span class="miniw">tu tarjeta de la demo</span>')+'</b><small class="muted">'+m.code+' · '+m.sellos+'/'+L.meta+' sellos</small></div></div><div class="dots10" aria-hidden="true">'+dots+'</div><div class="lm-a"><button class="btn" type="button" data-stamp="'+m.id+'"'+(m.sellos>=L.meta?' disabled':'')+'>Sellar compra +1</button>'+free.map(function(h){return '<button class="btn btn--line" type="button" data-redeem-l="'+m.id+'" data-n="'+h.n+'">Canjear: '+esc(h.t)+'</button>'}).join('')+'</div></article>'}).join(''):'<p class="muted">Nadie coincide con esa búsqueda.</p>'}
+$('#lsearch').addEventListener('input',function(){render(false)});
+$('#lml').addEventListener('click',function(e){var a=e.target.closest('[data-stamp]'),r=e.target.closest('[data-redeem-l]');
+ if(a){var nm='';K.db.update(function(s){var m=K.applyStamp(s,a.dataset.stamp);if(m)nm=m.nombre});K.track('stamp');if(nm)K.toast('Sello agregado a '+nm+' ♥')}
+ if(r){K.db.update(function(s){K.applyRedeem(s,r.dataset.redeemL,+r.dataset.n)});K.track('benefit_redeem');K.toast('Beneficio canjeado')}});
 K.onChange(render);render();
 })();
 /* ===== PESTAÑAS ===== */
