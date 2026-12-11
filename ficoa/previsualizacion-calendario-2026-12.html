@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficoa Beer Garden · calendario 2026-12 (previsualización)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--madera:#8A4B26;--lima:#7DC242;--hoja:#1F3B2A;--carbon:#14110E;--ambar:#F2B24C;--crema:#F7F1E6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carbon);color:var(--crema);font:15px/1.45 'DM Sans',system-ui,sans-serif}
+h1,h2,.fr{font-family:'Fraunces',Georgia,serif;font-weight:600}
+header{padding:28px 28px 8px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.sello{width:64px;height:64px;border-radius:50%;background:var(--madera);border:3px solid #5d3318;display:grid;place-items:center;text-align:center;font:600 9px/1.1 'DM Sans';color:var(--crema);flex:none;box-shadow:inset 0 0 0 3px rgba(247,241,230,.25)}
+header h1{margin:0;font-size:26px}header p{margin:2px 0 0;opacity:.75}
+.bar{padding:8px 28px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid rgba(247,241,230,.25);background:transparent;color:var(--crema);padding:6px 12px;border-radius:999px;cursor:pointer;font:500 13px 'DM Sans'}
+.chip.on{background:var(--lima);color:var(--hoja);border-color:var(--lima);font-weight:700}
+.cnt{opacity:.7;font-size:13px;margin-left:8px}
+.cal{padding:0 28px 28px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font:600 12px 'DM Sans';opacity:.6;text-transform:uppercase;letter-spacing:.08em;padding:4px 6px}
+.day{background:#1d1913;border:1px solid rgba(247,241,230,.08);border-radius:10px;min-height:122px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.day.off{opacity:.28;min-height:44px}
+.day .n{font:600 13px 'DM Sans';opacity:.8;display:flex;justify-content:space-between}
+.day.hoy .n{color:var(--ambar)}
+.p{border:0;text-align:left;cursor:pointer;padding:4px 6px;border-radius:6px;font:500 12px/1.25 'DM Sans';display:flex;gap:5px;align-items:flex-start;color:var(--crema);width:100%}
+.p i{font-style:normal;flex:none}
+.p.reel{background:#3d5a2a}.p.post,.p.carrusel{background:#6b4a1a}.p.historia{background:#2c3b46}
+.p:hover,.p:focus-visible{outline:2px solid var(--ambar)}
+.p.cf{box-shadow:inset 3px 0 0 var(--ambar)}
+.hide{display:none!important}
+.leg{padding:0 28px 28px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.85}
+.leg span b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#ov.open{display:flex}
+.card{background:#1d1913;border:1px solid rgba(247,241,230,.15);border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;display:grid;grid-template-columns:260px 1fr;gap:22px;position:relative}
+.x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--crema);font-size:26px;cursor:pointer}
+.mock{width:240px;position:relative;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.mock.r45{aspect-ratio:4/5}.mock.r916{aspect-ratio:9/16}
+.mock .ph{position:absolute;inset:12px 12px 38%;border:1.5px dashed rgba(247,241,230,.45);border-radius:6px;background:repeating-linear-gradient(135deg,rgba(247,241,230,.07) 0 8px,transparent 8px 16px);display:grid;place-items:center;font:700 10px 'DM Sans';letter-spacing:.14em;opacity:.8}
+.mock.r916 .ph{inset:12px 12px 30%}
+.mock .sl{position:absolute;right:8px;top:8px;width:42px;height:42px;font-size:6.5px;border-width:2px}
+.mock .tag{position:absolute;left:18px;top:18px;background:var(--ambar);color:var(--carbon);font:700 8px 'DM Sans';padding:3px 7px;border-radius:99px;letter-spacing:.06em;z-index:1}
+.mock h4{margin:0 0 6px;font:600 17px/1.12 'Fraunces',serif;position:relative}
+.mock .sub{font-size:9.5px;opacity:.9;position:relative}
+.mock .btn{margin-top:8px;background:var(--lima);color:var(--hoja);font:700 10px 'DM Sans';padding:6px;border-radius:6px;text-align:center;position:relative}
+.mock .fr2{position:absolute;inset:6px;border:1.5px solid rgba(247,241,230,.7);border-radius:8px;pointer-events:none}
+.mock .st{position:relative;font:500 11px/1.3 'DM Sans';background:rgba(31,59,42,.85);padding:7px;border-radius:6px}
+.meta .k{font:700 11px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--ambar);margin:12px 0 3px}
+.meta h2{margin:0;font-size:22px}
+.meta p{margin:0}
+.q{background:rgba(242,178,76,.22);color:var(--ambar);border-radius:4px;padding:0 3px}
+.bd{display:inline-block;font:700 11px 'DM Sans';padding:2px 8px;border-radius:99px;margin-right:6px;background:var(--lima);color:var(--hoja)}
+.bd.var{background:var(--ambar)}.bd.pru{background:#e8e0ff;color:#2a1f5a}
+.note{padding:0 28px 28px;opacity:.7;font-size:13px}
+@media(max-width:760px){.cal{grid-template-columns:1fr}.dow{display:none}.day.off{display:none}.card{grid-template-columns:1fr}.mock{margin:auto}}
+</style></head><body>
+<header><div class="sello">Ficoa · desde las 5 pm</div><div><h1>Ficoa Beer Garden · calendario de diciembre 2026</h1><p>Previsualización de la línea «Jardín de noche + La Jorga». Maqueta sin IA y sin créditos. Haz clic en una pieza para ver su maqueta, copy y respaldo.</p></div></header>
+<div class="bar" id="bar"></div>
+<div class="cal" id="cal"></div>
+<div class="leg"><span><b style="background:#3d5a2a"></b>Reel</span><span><b style="background:#6b4a1a"></b>Post / carrusel</span><span><b style="background:#2c3b46"></b>Historia</span><span><b style="background:var(--ambar)"></b>Borde ámbar: tiene [CONFIRMAR]</span></div>
+<div class="note">La zona rayada es el material real que sube el equipo. Esta maqueta solo muestra dónde va y cómo se trata; la decisión final es de Daniel y Juan, y una persona programa en Meta Business Suite.</div>
+<div id="ov"><div class="card" id="card"></div></div>
+<script>
+const DATA=[{"fecha": "2026-12-12", "formato": "historia", "titulo": "Esta noche, pop romántico", "copy": "Esta noche suena el tributo al pop romántico 🎶 Ven con tu gente a Ficoa. Reserva por DM 📍 [CONFIRMAR hora y entradas]", "visual": "Flyer del tributo ya publicado en el perfil o foto real del escenario, botón lima, sello arriba.", "hashtags": "", "razon": "[BASE] El perfil ya muestra el flyer «Tributo a los grandes éxitos del Pop Romántico, sábado 12 dic». Agenda propia de shows (brief). KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-13", "formato": "reel", "titulo": "Así sonó el pop romántico", "copy": "Así sonó el sábado en el jardín 🎶 Gracias por juntarse. Esta semana te esperamos desde las 5 pm. Reserva por DM 📍", "visual": "Reel 9:16 de 12 a 15 s con material real grabado el 12 dic [CONFIRMAR que se grabe]: 1) entrada con luces / 2) el artista / 3) mesa cantando / 4) letrero verde. Subtítulos crema sobre franja verde hoja. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #CervezaArtesanal #MusicaEnVivo #Ficoa", "razon": "[BASE] Recuerdo del show (semana tipo: anuncio, reserva, en vivo, recuerdo). El reel con gente y letrero de Halloween tuvo 161 me gusta vs 45 de promedio. KPI: reproducciones y guardados. Confianza baja."}, {"fecha": "2026-12-14", "formato": "historia", "titulo": "Lunes tranqui, desde las 5 pm", "copy": "Empieza la semana con una cerveza artesanal bien fría desde las 5 pm 🍻 Escríbenos por DM 📍", "visual": "Foto real de una cerveza en la mesa, luz cálida, sin flash.", "hashtags": "", "razon": "[BASE] After office lun-mié de 5 a 8 pm (brief). KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-15", "formato": "post", "titulo": "Tu cena de fin de año con la jorga", "copy": "Tu cena de fin de año con la jorga, desde $11,99 🎄 Si vienen 10, el espumante o el vino va por la casa. Reserva por DM 📍 o en el link de la bio. [CONFIRMAR vigencia de la promo]", "visual": "1080x1350. Foto real de una mesa grande con comida bajo las luces (sin texto sobre caras), titular en Fraunces crema, franja lima «Reserva por DM 📍», sello arriba. Sin rojo navideño: verde hoja, ámbar y crema. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #CenaDeFinDeAño #Ficoa", "razon": "[BASE] Promo actual del brief: cenas de fin de año desde $11,99 con una botella de espumante o vino gratis por cada 10 personas. Diciembre es temporada de cenas de empresa (brief). KPI: reservas atribuidas (utm_medium=bio). Confianza baja."}, {"fecha": "2026-12-15", "formato": "historia", "titulo": "Cenas desde $11,99", "copy": "Cena de fin de año con tu gente desde $11,99. Si son 10, la casa invita 🎄 Reserva por DM 📍", "visual": "Fondo verde hoja con guirnalda ámbar, texto en Fraunces, botón lima. Sin IA de personas ni platos.", "hashtags": "", "razon": "[BASE] Refuerzo del post del mismo día; promo del brief. KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-16", "formato": "historia", "titulo": "¿Quién organiza la cena de fin de año?", "copy": "¿Quién organiza la cena de fin de año? Encuesta: Yo / Mi pana / Alguien de la oficina. Reserva por DM 📍", "visual": "Encuesta con botón de reserva sobre fondo verde hoja, 1080x1920, texto en 36 px o más.", "hashtags": "", "razon": "[VARIANTE] Adapta la historia de muestra al fin de año. Brief: una persona organiza la salida. Se mide con respuestas y toques al botón. Confianza baja."}, {"fecha": "2026-12-17", "formato": "reel", "titulo": "Cena para la jorga", "copy": "Costillas ($11,99), lomo en salsa de champiñones ($12,99) y pastas ($9,99) para la mesa grande. Arma tu cena de fin de año y reserva por DM 📍", "visual": "Reel 9:16 de 12 a 15 s: 1) mesa grande con luces / 2) costillas / 3) lomo / 4) pastas y brindis de manos. Luz cálida, sin flash. Sin IA, sin platos generados.", "hashtags": "#FicoaBeerGarden #Ambato #CenaDeFinDeAño #Ficoa", "razon": "[VARIANTE] El brief indica costillas, lomo y pastas para cenas y grupos, con precios. KPI: reproducciones y reservas. Confianza baja."}, {"fecha": "2026-12-18", "formato": "carrusel", "titulo": "Tu cena de empresa ya tiene lugar", "copy": "Si son 10 o más, el jardín es el plan. Costillas ($11,99), lomo ($12,99), pastas ($9,99) y una botella de espumante o vino por cada 10 personas 🎄 Escríbenos por DM 📍 [CONFIRMAR vigencia]", "visual": "1080x1350. Portada: foto real de la mesa grande / Lámina 2: cena y precios del brief en Fraunces ámbar / Lámina 3: franja lima «Reserva por DM 📍». Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #CenaDeFinDeAño #Ficoa", "razon": "[VARIANTE] Brief: empresas y grupos de 10 o más para cenas de fin de año; la promo apunta a ellos. KPI: reservas por DM. Confianza baja."}, {"fecha": "2026-12-18", "formato": "historia", "titulo": "Viernes con tu gente", "copy": "Viernes en el jardín. Quedan mesas, reserva por DM 📍", "visual": "Video real corto de la terraza con luces, sin texto sobre caras.", "hashtags": "", "razon": "[BASE] Hora pico jueves-sábado (brief). KPI: reservas por DM. Confianza baja."}, {"fecha": "2026-12-19", "formato": "post", "titulo": "Esta noche suena… [CONFIRMAR artista]", "copy": "Esta noche suena [CONFIRMAR artista o DJ] en vivo en el jardín 🎶 Reserva por DM 📍 [CONFIRMAR hora del show]", "visual": "1080x1350. Flyer limpio con fecha en Fraunces ámbar sobre fondo carbón, hora y botón lima. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #CervezaArtesanal #MusicaEnVivo #Ficoa", "razon": "[BASE] Agenda propia de shows cada semana (brief); el perfil ya mezcla flyers de evento con fotos. KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-19", "formato": "historia", "titulo": "Sábado con música", "copy": "Hoy suena [CONFIRMAR artista o tributo] 🎶 Reserva por DM 📍", "visual": "Foto real del show o flyer limpio, botón lima.", "hashtags": "", "razon": "[BASE] Agenda de shows (brief). KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-20", "formato": "reel", "titulo": "Una jarra para el frío", "copy": "Hay noches que piden algo calientito. Jarra de vino hervido para compartir ($16), tu gente y el jardín 📍 Reserva por DM.", "visual": "Reel 9:16 de 12 s: 1) calefactores y luces / 2) la jarra llegando a la mesa / 3) servir y brindar / 4) letrero verde. Bajar el naranja saturado de los calefactores. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #CervezaArtesanal #MusicaEnVivo #Ficoa", "razon": "[VARIANTE] El brief: la jarra de vino hervido ($16) es ideal para la temporada de frío y fin de año. KPI: reproducciones y guardados. Confianza baja."}, {"fecha": "2026-12-21", "formato": "historia", "titulo": "Quedan mesas para tu cena", "copy": "Cena de empresa o de amigos: escríbenos por DM y armamos la mesa grande 📍 Te esperamos desde las 5 pm.", "visual": "Foto real de la mesa grande, texto crema sobre franja verde hoja.", "hashtags": "", "razon": "[BASE] Empresas y grupos de 10 o más (brief). KPI: mensajes DM y reservas. Confianza baja."}, {"fecha": "2026-12-22", "formato": "historia", "titulo": "Navidad se acerca", "copy": "Antes de Navidad, junta a la jorga en el jardín 🎄 Reserva por DM 📍 [CONFIRMAR horario del 24 y 25 de diciembre]", "visual": "Fondo verde hoja con guirnalda ámbar, sin rojo, botón lima.", "hashtags": "", "razon": "[BASE] Diciembre: Navidad es fecha fuerte (brief). KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-23", "formato": "historia", "titulo": "Mañana es Nochebuena", "copy": "Mañana es Nochebuena. [CONFIRMAR si abre y a qué hora el 24 y 25 de diciembre] Escríbenos por DM 📍", "visual": "Foto real de la terraza con luces, texto crema sobre franja verde hoja.", "hashtags": "", "razon": "[BASE] Evita prometer horario sin confirmar. KPI: mensajes DM. Confianza baja."}, {"fecha": "2026-12-24", "formato": "reel", "titulo": "Feliz Nochebuena, jorga", "copy": "Feliz Nochebuena desde el jardín 🎄 Gracias por juntarte con nosotros este año. Que hoy brindes con los tuyos 🍻 [CONFIRMAR horario del 24 y 25 de diciembre]", "visual": "Reel 9:16 de 10 a 12 s: 1) luces de la terraza / 2) mesa lista / 3) brindis de manos (permiso de uso) / 4) letrero verde con «Feliz Nochebuena» en Fraunces crema. Sin rojo, sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #Navidad #Ficoa", "razon": "[PRUEBA T4 lado reel] Saludo en reel vs saludo en post de foto (25 dic): ¿qué formato recibe más guardados y compartidos? Navidad es fecha fuerte (brief). Confianza baja, 1 repetición."}, {"fecha": "2026-12-24", "formato": "historia", "titulo": "Feliz Nochebuena", "copy": "Feliz Nochebuena, jorga 🎄 Que sea tranqui y con los tuyos.", "visual": "Foto real de la terraza con luces, sello arriba, sin texto sobre caras.", "hashtags": "", "razon": "[BASE] Saludo de temporada (Navidad en el brief). KPI: respuestas a historias. Confianza baja."}, {"fecha": "2026-12-25", "formato": "post", "titulo": "Feliz Navidad", "copy": "Feliz Navidad con tu gente 🎄 Gracias por hacer del jardín tu lugar este año. [CONFIRMAR si abre el 25 y a qué hora] 📍", "visual": "1080x1350. Foto real del jardín con luces cálidas, titular «Feliz Navidad» en Fraunces crema, sello arriba a la derecha. Sin rojo ni neón. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #Navidad #Ficoa", "razon": "[PRUEBA T4 lado post] Saludo en foto fija vs reel del 24 dic. Navidad es fecha fuerte del brief. KPI: guardados y compartidos. Confianza baja, 1 repetición."}, {"fecha": "2026-12-26", "formato": "historia", "titulo": "Después de Navidad", "copy": "¿Siguen las ganas de juntarse? Ven con tu gente al jardín. Reserva por DM 📍 [CONFIRMAR horario del 26]", "visual": "Foto real de una mesa con luces cálidas, botón lima.", "hashtags": "", "razon": "[BASE] Mantiene la acción de reserva entre fiestas. KPI: reservas por DM. Confianza baja."}, {"fecha": "2026-12-28", "formato": "carrusel", "titulo": "El 31 se despide en el jardín", "copy": "El año se despide con tu gente 🍻 Reserva tu mesa para el 31 por DM 📍 [CONFIRMAR programa, horario, cupos y precio de la noche del 31]", "visual": "1080x1350. Portada: foto real de la terraza con luces / Lámina 2: el plan de la noche [CONFIRMAR] / Lámina 3: franja lima «Reserva por DM 📍». Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #AñoNuevo #Ficoa", "razon": "[VARIANTE] Año Viejo es fecha fuerte (brief). KPI: reservas por DM. Confianza baja."}, {"fecha": "2026-12-29", "formato": "historia", "titulo": "Últimas mesas para el 31", "copy": "Quedan pocas mesas para el 31 [CONFIRMAR cupos antes de publicar]. Reserva por DM 📍", "visual": "Fondo verde hoja con guirnalda ámbar, botón lima.", "hashtags": "", "razon": "[BASE] Cierre de reservas de Año Viejo. KPI: reservas por DM. Confianza baja."}, {"fecha": "2026-12-30", "formato": "reel", "titulo": "Mañana despedimos el año", "copy": "Mañana despedimos el año en el jardín 🍻 Ven con tu gente. Reserva por DM 📍 [CONFIRMAR programa y horario del 31]", "visual": "Reel 9:16 de 12 s: 1) luces / 2) la mesa lista / 3) brindis de manos / 4) letrero verde. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #AñoNuevo #Ficoa", "razon": "[BASE] Cuenta regresiva de Año Viejo (brief). KPI: reproducciones y reservas. Confianza baja."}, {"fecha": "2026-12-31", "formato": "post", "titulo": "Feliz año nuevo, gracias por juntarte", "copy": "Gracias por juntarte en el jardín este año. Que el que viene traiga más mesas llenas, más música y más brindis con tu gente 🍻 Feliz año nuevo 🎆 [CONFIRMAR horario de esta noche]", "visual": "1080x1350. Foto real de la terraza con luces, titular «Feliz año nuevo» en Fraunces crema, franja lima «Reserva por DM 📍», sello arriba. Sin IA.", "hashtags": "#FicoaBeerGarden #Ambato #AñoNuevo #Ficoa", "razon": "[BASE] Año Viejo es fecha fuerte del brief. KPI: guardados y reservas de enero. Confianza baja."}, {"fecha": "2026-12-31", "formato": "historia", "titulo": "Hasta el año que viene", "copy": "Feliz año, jorga. Nos vemos en 2027 desde las 5 pm [CONFIRMAR si abre el 1 de enero] 📍", "visual": "Foto real de la terraza con luces, sello arriba.", "hashtags": "", "razon": "[BASE] Cierra diciembre y enlaza con el saludo del 1 de enero. KPI: respuestas a historias. Confianza baja."}];
+const ICON={reel:'🎬',post:'🖼',carrusel:'🖼',historia:'◔'};
+const NAMES=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const q=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hl=s=>q(s).replace(/\[CONFIRMAR[^\]]*\]/g,m=>'<span class="q">'+m+'</span>');
+const needs=p=>/\[CONFIRMAR/.test(p.copy+p.visual+p.titulo);
+let filter='todo',onlyQ=false;
+function bar(){
+ const c={reel:0,post:0,carrusel:0,historia:0};DATA.forEach(p=>c[p.formato]++);
+ const opts=[['todo','Todas'],['reel','Reels'],['post','Posts'],['carrusel','Carruseles'],['historia','Historias']];
+ document.getElementById('bar').innerHTML=opts.map(o=>`<button class="chip ${filter===o[0]?'on':''}" data-f="${o[0]}">${o[1]}</button>`).join('')+
+ `<button class="chip ${onlyQ?'on':''}" data-q="1">Solo con [CONFIRMAR]</button><span class="cnt">${DATA.length} piezas: ${c.reel} reels, ${c.post+c.carrusel} posts y carruseles, ${c.historia} historias</span>`;
+}
+function cal(){
+ const el=document.getElementById('cal');let h=NAMES.map(n=>`<div class="dow">${n}</div>`).join('');
+ // dic 2026 empieza martes: 1 celda vacía antes
+ h+='<div class="day off"></div>';
+ for(let d=1;d<=31;d++){
+  const iso='2026-12-'+String(d).padStart(2,'0');const on=d>=12;
+  const ps=DATA.map((p,i)=>[p,i]).filter(([p])=>p.fecha===iso&&(filter==='todo'||p.formato===filter)&&(!onlyQ||needs(p)));
+  h+=`<div class="day ${on?'':'off'}"><div class="n"><span>${d}</span>${d===12?'<span>arranca</span>':''}</div>`+
+   (on?ps.map(([p,i])=>`<button class="p ${p.formato} ${needs(p)?'cf':''}" data-i="${i}"><i>${ICON[p.formato]}</i><span>${q(p.titulo)}</span></button>`).join(''):'')+`</div>`;
+ }
+ el.innerHTML=h;
+}
+function mock(p){
+ const agenda=/suena|pop rom|show|música/i.test(p.titulo+p.copy);
+ const bg=agenda?'#14110E':'#1F3B2A';const acc=agenda?'#F2B24C':'#7DC242';
+ const f=p.formato;const r=(f==='reel'||f==='historia')?'r916':'r45';
+ const tag=f==='historia'?'HISTORIA':f==='reel'?'REEL':f==='carrusel'?'CARRUSEL 1/3':'POST';
+ const title=q(p.titulo).replace(/\s*\[CONFIRMAR[^\]]*\]/g,'');
+ const fr=f==='carrusel'?'<div class="fr2"></div>':'';
+ let body;
+ if(f==='historia'){body=`<div class="st">${hl(p.copy).replace(/\s*Reserva por DM 📍/,'')}</div><div class="btn">Reserva por DM 📍</div>`}
+ else if(f==='reel'){body=`<h4>${title}</h4><div class="st" style="font-size:9.5px">Subtítulo crema sobre franja verde hoja</div>`}
+ else{body=`<h4>${title}</h4><div class="sub">${q(p.copy.split(/[.!?🎶🎄🍻]/)[0]).slice(0,70)}</div><div class="btn">Reserva por DM 📍</div>`}
+ return `<div class="mock ${r}" style="background:${bg};color:#F7F1E6">${fr}<div class="tag" style="background:${acc}">${tag}</div><div class="ph">FOTO REAL</div><div class="sello sl">Ficoa · desde las 5 pm</div>${body}</div>`;
+}
+function open(i){
+ const p=DATA[i];const t=p.razon.match(/^\[(BASE|VARIANTE|PRUEBA[^\]]*)\]/);
+ const cls=t?(t[1]==='BASE'?'':t[1]==='VARIANTE'?'var':'pru'):'';
+ const d=new Date(p.fecha+'T12:00:00');
+ document.getElementById('card').innerHTML=`<button class="x" aria-label="Cerrar">×</button>${mock(p)}<div class="meta">
+  <div class="k" style="margin-top:0">${NAMES[(d.getDay()+6)%7]} ${p.fecha.slice(8)} dic · ${p.formato}</div>
+  <h2>${q(p.titulo)}</h2>
+  <div class="k">Copy</div><p>${hl(p.copy)}</p>
+  <div class="k">Visual</div><p>${hl(p.visual)}</p>
+  ${p.hashtags?`<div class="k">Hashtags</div><p>${q(p.hashtags)}</p>`:''}
+  <div class="k">Respaldo</div><p>${t?`<span class="bd ${cls}">${q(t[1])}</span>`:''}${q(p.razon.replace(/^\[[^\]]*\]\s*/,''))}</p></div>`;
+ document.getElementById('ov').classList.add('open');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;bar();cal();return}
+ if(e.target.closest('[data-q]')){onlyQ=!onlyQ;bar();cal();return}
+ const p=e.target.closest('.p');if(p){open(+p.dataset.i);return}
+ if(e.target.id==='ov'||e.target.closest('.x'))document.getElementById('ov').classList.remove('open');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('ov').classList.remove('open')});
+bar();cal();
+</script></body></html>
