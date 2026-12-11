@@ -111,6 +111,7 @@ textarea{width:100%;height:220px;font:12.5px/1.4 ui-monospace,monospace;border:1
     <button id="addDeb">+ Deber</button>
     <button id="addTra">+ Trabajo</button>
     <button id="newpdf">Cambiar PDF</button>
+    <button id="rep" style="border-color:#f2b8b5;background:#fff5f5;color:#991b1b;font-weight:600">⚠ Reporte de riesgo</button>
     <button class="pri" id="export">Copiar notas (Excel)</button>
   </div>
 
@@ -141,6 +142,12 @@ textarea{width:100%;height:220px;font:12.5px/1.4 ui-monospace,monospace;border:1
   <h3 style="margin-top:0">Copia y pega en Excel o Google Sheets</h3>
   <textarea id="csv" readonly></textarea>
   <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button id="copy" class="pri">Copiar</button><button id="close">Cerrar</button></div>
+</div></div>
+<div class="modal" id="rmodal"><div class="card" style="max-width:760px">
+  <h3 style="margin:0 0 4px">Reporte de alumnos en riesgo</h3>
+  <div id="rsum" style="color:var(--mut);font-size:13.5px;margin-bottom:12px"></div>
+  <div id="rlist"></div>
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end"><button id="rcopy" class="pri">Copiar reporte (WhatsApp / correo)</button><button id="rclose">Cerrar</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -326,6 +333,50 @@ $("export").onclick=()=>{
 };
 $("close").onclick=()=>$("modal").classList.remove("on");
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("csv").value);toast("Copiado ✓")}catch(e){$("csv").select();toast("Selecciona y copia con Ctrl+C")}};
+/* ---------- reporte de riesgo ---------- */
+function letra(v){return v>=9?["DAR","Domina los aprendizajes"]:v>=7?["AAR","Alcanza los aprendizajes"]:v>=4?["PAAR","Próximo a alcanzar los aprendizajes"]:["NAAR","No alcanza los aprendizajes"]}
+function riesgo(){
+  const out=[],pend=[];
+  S.alumnos.forEach(a=>{
+    const r=calc(a);if(r.prom===null&&r.fin===null){pend.push(a.n);return}
+    const parcial=!r.completo;if(parcial&&r.prom===null){pend.push(a.n);return}
+    const base=parcial?r.prom:r.fin;
+    const why=[],vals=S.cols.map(c=>({c:c.name,v:num(S.notas[a.id+"_"+c.id])}));
+    const bajos=vals.filter(x=>x.v!==null&&x.v<5);
+    const sinNota=vals.filter(x=>x.v===null).length;
+    const nm=parcial?"Promedio de insumos (aún sin proyecto/examen) ":"Nota final ";
+    if(base<7)why.push(nm+f2(base)+" ("+letra(base)[0]+"): le faltan "+f2(7-base)+" puntos para llegar a 7");
+    else if(base<7.5)why.push("Va justo ("+f2(base)+"): cualquier bajón lo deja bajo 7");
+    if(bajos.length)why.push("Nota baja en "+bajos.map(x=>x.c+" ("+x.v+")").join(", "));
+    if(r.e!==null&&r.prom!==null&&r.e<r.prom-1.5)why.push("Bajó en el examen ("+r.e+") frente a su promedio de insumos ("+f2(r.prom)+")");
+    if(r.p!==null&&r.prom!==null&&r.p<r.prom-1.5)why.push("Proyecto flojo ("+r.p+") frente a sus insumos ("+f2(r.prom)+")");
+    if(sinNota>=2)why.push("No tiene nota en "+sinNota+" insumos (¿no entregó?)");
+    if(r.p===null)why.push("Pendiente: nota de proyecto");
+    if(r.e===null)why.push("Pendiente: nota de examen");
+    const grave=base<7.5||bajos.length||sinNota>=2;
+    if(grave)out.push({n:a.n,fin:base,why,parcial});
+  });
+  out.sort((x,y)=>x.fin-y.fin);
+  return{out,pend};
+}
+function reporteTexto(){
+  const{out,pend}=riesgo();
+  const rep=out.filter(x=>x.fin<7).length;
+  let t="REPORTE DE ALUMNOS EN RIESGO\n"+S.course+"\n\n";
+  t+=rep+" de "+S.alumnos.length+" alumnos están bajo 7 · "+(out.length-rep)+" más necesitan seguimiento.\n\n";
+  out.forEach((x,i)=>{const l=letra(x.fin);t+=(i+1)+". "+x.n+" — "+f2(x.fin)+" · "+l[0]+" ("+l[1]+")\n";x.why.forEach(w=>t+="   • "+w+"\n")});
+  if(pend.length)t+="\nSin notas aún: "+pend.length+" alumnos.\n";
+  return t;
+}
+function abrirReporte(){
+  const{out,pend}=riesgo();const rep=out.filter(x=>x.fin<7).length;
+  $("rsum").innerHTML="<b style='color:var(--bad)'>"+rep+" bajo 7</b> · "+(out.length-rep)+" con alertas · "+S.alumnos.length+" alumnos en total"+(pend.length?" · "+pend.length+" sin notas aún":"");
+  $("rlist").innerHTML=out.length?out.map((x,i)=>{const l=letra(x.fin);const cls=x.fin<4?"b-bad":x.fin<7?"b-warn":"b-mid";
+    return`<div style="border:1px solid var(--line);border-left:5px solid ${x.fin<7?"var(--bad)":"var(--warn)"};border-radius:10px;padding:10px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${i+1}. ${x.n}</b><span><b style="font-size:17px">${f2(x.fin)}</b>${x.parcial?" <small style='color:var(--mut)'>parcial</small>":""} <span class="badge ${cls}">${l[0]} · ${l[1]}</span></span></div><ul style="margin:6px 0 0;padding-left:18px;color:#444;font-size:13.5px">${x.why.map(w=>"<li>"+w+"</li>").join("")}</ul></div>`}).join(""):"<p>🎉 Nadie en riesgo por ahora.</p>";
+  $("rmodal").classList.add("on");
+}
+$("rep").onclick=abrirReporte;$("rclose").onclick=()=>$("rmodal").classList.remove("on");
+$("rcopy").onclick=async()=>{try{await navigator.clipboard.writeText(reporteTexto());toast("Reporte copiado ✓")}catch(e){toast("No se pudo copiar")}};
 if(load())show();
 </script>
 </body>
