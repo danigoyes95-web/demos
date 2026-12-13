@@ -110,7 +110,7 @@ export default function Hoy() {
         <TextInput ref={input} value={text} onChangeText={setText} onSubmitEditing={add} blurOnSubmit={false} multiline={false}
           placeholder="¿Qué sigue?" placeholderTextColor={t.muted} returnKeyType="done" autoFocus
           accessibilityLabel="Agregar tarea"
-          style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, paddingHorizontal: space.l, paddingVertical: space.m, marginTop: space.l }]} />
+          style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, paddingHorizontal: space.l, paddingVertical: space.m, marginTop: space.l }, { outlineWidth: 0 } as object]} />
       </View>
 
       {dayDone ? (

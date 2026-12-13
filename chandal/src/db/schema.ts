@@ -1,5 +1,5 @@
 /**
- * Esquema de Capta. SQLite es la única fuente de verdad.
+ * Esquema de Chandal. SQLite es la única fuente de verdad.
  * Reglas: dinero en enteros (centavos); fechas en epoch ms (UTC) y "día local" en texto YYYY-MM-DD
  * cuando importa el día calendario; ids como texto (uuid) para poder respaldar/restaurar sin colisiones.
  * Las migraciones son aditivas: nunca se editan, se agrega una nueva al final.
