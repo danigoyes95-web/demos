@@ -1,15 +1,11 @@
-# Guía de diseño (v0 · S1)
-**Materia:** piedra (fondo), papel (texto), bronce (único acento). Oscuro protagonista.
-| Token | Oscuro | Claro |
-|---|---|---|
-| bg | #14120F | #F4EFE6 |
-| surface | #1D1A16 | #FBF8F2 |
-| text | #ECE6DA | #1E1B16 |
-| muted | #8C8579 | #7A7366 |
-| accent (bronce) | #C9924F | #9A6A2E |
-Contraste de texto principal sobre bg ≥ 12:1; `muted` ≥ 4.5:1 en oscuro (revisar en claro antes de S5).
-**Tipografía:** titulares en serif (hoy serif del sistema; en S5 se carga una serif con carácter, p. ej. Newsreader/Fraunces, con licencia OFL), cuerpo en sans del sistema para legibilidad y texto dinámico.
-**Espaciado:** 4·8·12·16·24·32. Radios 8/14/22.
-**Movimiento (<250 ms):** tachado que fluye (220 ms, izq→der), tarjeta que escala al arrastrar, fundido entre pantallas (180 ms). Respiración guiada y círculo que se disuelve (S2) son las únicas largas.
-**Voz:** serena, directa, sin culpa. "Nada por ahora." "Día completo." "Retoma hoy." Nunca "perdiste".
-**Pendiente:** momentos firma de monto que cuenta y foto→tarjeta (S3/S4), tarjeta semanal compartible (S5).
+# Diseño — sistema "Acero"
+
+Dirección: masculino, fuerza, sobrio. Negros profundos, plateados/cromados, textura de acero cepillado. Sin dorados ni naranjas.
+
+- **Paleta (oscuro, por defecto):** fondo `#07080A`, superficie `#0F1115`, elevado `#171A1F`, líneas `#1E2228`/`#2B3038`, texto `#F3F5F7`, secundario `#8B94A0`, acento plata `#D7DDE4`, peligro `#E5484D`. Degradado cromo `#FAFBFC → #C3CBD4 → #8E98A4` para botones y chips activos.
+- **Tema claro:** fondo `#E9ECEF`, superficie blanca, acento `#14181D`.
+- **Tipografía:** Barlow Condensed (títulos, mayúsculas, peso 600/700) + Inter (cuerpo).
+- **Textura:** trama diagonal tipo acero cepillado + resplandor radial frío (`Texture` en `src/ui/kit.tsx`).
+- **Navegación:** barra inferior (Hoy, Dinero, Práctica, Diario) con botón central cromado "+" que abre acciones rápidas (tarea, gasto, captura, meditar).
+- **Interacción:** resorte + háptico al pulsar, entradas escalonadas, anillo de progreso animado, deslizar para completar, mantener para reordenar, deshacer 5 s.
+- **Criterio estoico:** voz calmada, sin rachas punitivas, "Retoma hoy".

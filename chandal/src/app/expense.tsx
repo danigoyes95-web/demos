@@ -7,8 +7,9 @@ import { getDb } from '../db/expoDb';
 import * as M from '../domain/money';
 import { refreshWidgets } from '../widget/refresh';
 import { Chip, Field } from '../ui/ui';
+import { ChromeButton, Press, Texture } from '../ui/kit';
 import { useTheme } from '../theme/useTheme';
-import { radius, serif, space, type as ty } from '../theme/tokens';
+import { font, radius, serif, space, type as ty } from '../theme/tokens';
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'];
 const NATURES = [['need', 'Necesidad'], ['want', 'Deseo'], ['invest', 'Inversión']] as const;
@@ -63,7 +64,7 @@ export default function Expense() {
 
   if (done) return (
     <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', padding: space.xl }}>
-      <Text accessibilityLiveRegion="polite" style={{ fontFamily: serif, fontSize: 56, color: t.text }}>{M.fmt(shown, cur, priv)}</Text>
+      <Text accessibilityLiveRegion="polite" style={{ fontFamily: serif, fontSize: 96, lineHeight: 100, color: t.text }}>{M.fmt(shown, cur, priv)}</Text>
       <Text style={[ty.body, { color: t.accent, marginTop: space.m, textAlign: 'center' }]}>{done.msg || (kind === 'income' ? 'Ingreso registrado.' : 'Registrado.')}</Text>
     </View>);
 
@@ -77,16 +78,16 @@ export default function Expense() {
         </View>
       </View>
       <View style={{ alignItems: 'center', paddingVertical: space.l }}>
-        <Text accessibilityLabel={`Monto ${shownAmt} ${cur}`} style={{ fontFamily: serif, fontSize: 64, color: cents ? t.text : t.muted }}>{cur === 'USD' ? '$' : ''}{shownAmt}</Text>
+        <Text accessibilityLabel={`Monto ${shownAmt} ${cur}`} style={{ fontFamily: serif, fontSize: 96, lineHeight: 96, color: cents ? t.text : t.muted }}>{cur === 'USD' ? '$' : ''}{shownAmt}</Text>
         {cur !== 'USD' && <Text style={{ color: t.muted }}>{cur}</Text>}
       </View>
       <View style={{ paddingHorizontal: space.l }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           {cats.map((c) => (
-            <Pressable key={c.id} onPress={() => save(c.id)} accessibilityRole="button" accessibilityLabel={`Guardar en ${c.name}`}
-              style={{ backgroundColor: t.surface, borderRadius: 99, paddingHorizontal: space.l, paddingVertical: space.m, marginRight: space.s, marginBottom: space.s, opacity: cents ? 1 : 0.5 }}>
-              <Text style={{ color: t.text, fontSize: 16 }}>{c.name}</Text>
-            </Pressable>))}
+            <Press key={c.id} onPress={() => save(c.id)} accessibilityRole="button" accessibilityLabel={`Guardar en ${c.name}`} scale={0.93}
+              style={{ backgroundColor: t.surface, borderWidth: 1, borderColor: cents ? t.lineStrong : t.line, borderRadius: 99, paddingHorizontal: space.l, paddingVertical: space.m, marginRight: space.s, marginBottom: space.s, opacity: cents ? 1 : 0.45 }}>
+              <Text style={{ color: t.text, fontSize: 16, fontFamily: font.bodyMed }}>{c.name}</Text>
+            </Press>))}
         </View>
         {kind === 'expense' && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -115,12 +116,10 @@ export default function Expense() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: space.l }}>
         {KEYS.map((k) => (
           <Pressable key={k} onPress={() => key(k)} accessibilityLabel={k === '⌫' ? 'Borrar' : k} style={{ width: '33.33%', height: 64, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontFamily: serif, fontSize: 30, color: t.text }}>{k}</Text>
+            <Text style={{ fontFamily: serif, fontSize: 36, color: t.text }}>{k}</Text>
           </Pressable>))}
       </View>
-      <Pressable onPress={() => save()} accessibilityRole="button" style={{ backgroundColor: cents ? t.accent : t.surface, margin: space.l, borderRadius: 99, paddingVertical: space.l, alignItems: 'center' }}>
-        <Text style={{ color: cents ? t.accentInk : t.muted, fontSize: 18, fontWeight: '600' }}>Guardar</Text>
-      </Pressable>
+      <ChromeButton label="Guardar" onPress={() => save()} style={{ marginHorizontal: space.l, marginBottom: space.l, opacity: cents ? 1 : 0.35 }} />
     </SafeAreaView>
   );
 }

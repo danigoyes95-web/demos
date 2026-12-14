@@ -27,7 +27,7 @@ export default function Reflect() {
           <Text style={[ty.title, { color: t.text, fontSize: 18, marginBottom: space.s }]}>{q}</Text>
           <TextInput value={ans[i]} onChangeText={(v) => setAns(ans.map((a, j) => (j === i ? v : a)))} multiline placeholder="…"
             placeholderTextColor={t.muted} accessibilityLabel={q}
-            style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, padding: space.m, minHeight: 64, textAlignVertical: 'top' }, { outlineWidth: 0 } as object]} />
+            style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, padding: space.m, minHeight: 64, textAlignVertical: 'top' }, { outlineWidth: 0, outlineStyle: 'none' } as object]} />
         </View>))}
       <Text style={[ty.small, { color: t.muted, marginBottom: space.s }]}>VIRTUD PRACTICADA (OPCIONAL)</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
