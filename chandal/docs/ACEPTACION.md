@@ -10,3 +10,14 @@ En tu teléfono (manuales, no verificadas aún):
 6. "+" del widget abre la app con el campo enfocado; Meditar/Cámara/$ abren sus pantallas.
 7. Rutina estoica: lista "Práctica estoica" → activar → 5 ítems repetidos; completar uno diario lo oculta hasta mañana.
 8. Modo avión: todo lo anterior funciona igual.
+
+# Hito 2 · Práctica estoica
+Automatizadas (`npm test`, 37 pasan): temporizador por hora de fin (3 min en segundo plano, teléfono dormido), respiración 4-4-6, sesión completa marca sola el ítem, sesión interrumpida no cuenta, preguntas sin autocastigo, búsqueda sin acentos, días practicados totales, saludo "Retoma hoy." sin la palabra racha/perdiste, virtudes, memento mori apagado por defecto, retos, validación de citas, no repetir cita hasta agotar.
+Navegador (Chromium): rutina → temporizador → fin → "Bien hecho" → ítem marcado solo → progreso 1 día / 10 min → intención → diario encuentra la entrada.
+
+En tu teléfono (manuales):
+1. Práctica → "Activar rutina estoica completa" → en Hoy/Práctica estoica tocar "Meditación" abre el temporizador.
+2. Comenzar 5 min; bloquear el teléfono 1 min; al desbloquear el tiempo es correcto.
+3. Al terminar suena la campana y vibra; el ítem queda hecho.
+4. Si cierras la pestaña con la sesión en curso y la reabres, retoma.
+5. Pantalla encendida durante la sesión (Wake Lock). Con el teléfono bloqueado el navegador puede no sonar: el aviso llega al volver.

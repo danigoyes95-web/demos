@@ -14,7 +14,7 @@ Los datos viven en el navegador del teléfono (SQLite en IndexedDB). Por eso el 
 | Semana | Entrega | Estado |
 |---|---|---|
 | S1 | Esquema completo + checklist (web instalable) | **Hecho y probado en navegador; falta probarlo en tu teléfono** |
-| S2 | Práctica estoica: temporizador, intención, revisión, diario, citas verificadas | pendiente |
+| S2 | Práctica estoica: temporizador, intención, revisión, diario, progreso | **Hecho y probado en navegador.** Citas: pendientes de fuente (ver CITAS.md) |
 | S3 | Finanzas + widget de finanzas + pausa de 24 h | pendiente |
 | S4 | Captura con foto + Edge Function de IA | pendiente |
 | S5 | Bóveda cifrada, pulido visual, respaldo/restauración | pendiente |

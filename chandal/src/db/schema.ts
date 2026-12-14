@@ -188,4 +188,14 @@ INSERT INTO categories (id,name,kind) VALUES
 INSERT INTO settings VALUES ('completed_ttl_days','7'),('base_currency','USD'),('memento_mori','0'),
  ('private_mode','0'),('meditation_min','10'),('default_list','hoy');
 `,
+  /* ───────── v2: práctica estoica (preguntas editables, retos de incomodidad voluntaria) ───────── */
+  `
+INSERT INTO settings VALUES
+ ('morning_questions','["¿Qué depende de mí hoy?","¿Qué obstáculo puedo esperar y cómo lo recibiré?","¿Qué virtud quiero practicar?"]'),
+ ('evening_questions','["¿Qué hice bien?","¿Dónde fallé?","¿Qué haré distinto mañana?"]'),
+ ('birth_date',''),('life_years','80'),('bell','1'),('vibrate','1');
+INSERT INTO challenges (id,title) VALUES
+ ('ducha_fria','Ducha fría'),('ayuno_corto','Ayuno corto'),('caminar_sin_audifonos','Caminar sin audífonos'),
+ ('sin_azucar','Un día sin azúcar'),('dormir_en_suelo','Dormir sin almohada una noche'),('sin_pantallas','Una hora sin pantallas');
+`,
 ];

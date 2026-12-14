@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Pressable, ScrollView, Text, TextInput, View, Keyboard } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { useLocalSearchParams, router } from 'expo-router';
+import { useLocalSearchParams, router, useFocusEffect } from 'expo-router';
 import DraggableFlatList, { ScaleDecorator, type RenderItemParams } from 'react-native-draggable-flatlist';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getDb } from '../db/expoDb';
@@ -30,7 +30,8 @@ export default function Hoy() {
     setLists(db.all<ListRow>('SELECT id,name FROM lists WHERE archived=0 ORDER BY sort'));
     setSec(C.sections(db, listId));
   }, [db, listId]);
-  useEffect(reload, [reload]);
+  useFocusEffect(useCallback(() => { reload(); }, [reload]));
+  useEffect(() => { if (params.list) setListId(params.list); }, [params.list]);
   // Campo listo al abrir (y al volver desde el "+" del widget).
   useEffect(() => { const h = setTimeout(() => input.current?.focus(), 50); return () => clearTimeout(h); }, []);
 
@@ -52,10 +53,11 @@ export default function Hoy() {
 
   const toggle = (it: C.Item) => {
     if (it.done_at) { C.uncomplete(db, it.id); changed(); return; }
+    const route = it.action === 'meditate' ? '/meditate' : it.action === 'morning_intention' ? '/reflect?kind=morning' : it.action === 'evening_review' ? '/reflect?kind=evening' : null;
+    if (route) { router.push(route as never); return; } // se marca sola al terminar la práctica
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const c = C.complete(db, it.id);
     cancelItemReminder(it.id);
-    if (it.action === 'meditate') { changed(); router.push('/meditate'); return; }
     showUndo('Hecho', () => { c.undo(); changed(); });
     changed();
   };
@@ -99,7 +101,10 @@ export default function Hoy() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={{ paddingHorizontal: space.l, paddingTop: space.m }}>
-        <Text style={[ty.display, { color: t.text }]}>{lists.find((l) => l.id === listId)?.name ?? 'Hoy'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
+          <Text style={[ty.display, { color: t.text }]}>{lists.find((l) => l.id === listId)?.name ?? 'Hoy'}</Text>
+          <Pressable onPress={() => router.push('/practice')} hitSlop={12} accessibilityLabel="Práctica estoica"><Text style={{ color: t.accent, fontSize: 16 }}>Práctica ›</Text></Pressable>
+        </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.m, flexGrow: 0 }} keyboardShouldPersistTaps="handled">
           {lists.map((l) => (
             <Pressable key={l.id} onPress={() => setListId(l.id)} style={{ paddingHorizontal: space.l, paddingVertical: space.s, borderRadius: 99, marginRight: space.s, backgroundColor: l.id === listId ? t.accent : t.surface }}>
