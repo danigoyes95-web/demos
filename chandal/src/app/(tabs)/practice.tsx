@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { getDb } from '../db/expoDb';
-import { activateChallenge, greeting, quoteOfDay, toggleSaveQuote, type Quote } from '../domain/practice';
-import { activateStoicRoutine } from '../domain/checklist';
-import { Button, Card, Screen } from '../ui/ui';
-import { useTheme } from '../theme/useTheme';
-import { space, type as ty, serif } from '../theme/tokens';
+import { getDb } from '../../db/expoDb';
+import { activateChallenge, greeting, quoteOfDay, toggleSaveQuote, type Quote } from '../../domain/practice';
+import { activateStoicRoutine } from '../../domain/checklist';
+import { Button, Card, Screen } from '../../ui/ui';
+import { useTheme } from '../../theme/useTheme';
+import { space, type as ty, serif } from '../../theme/tokens';
 
 export default function Practice() {
   const t = useTheme(); const db = getDb();
@@ -17,7 +17,7 @@ export default function Practice() {
     setCh(db.all('SELECT id,title,active FROM challenges ORDER BY rowid'));
   }, [db]));
   return (
-    <Screen title="Práctica" back>
+    <Screen title="Práctica" back={false}>
       <Text style={[ty.title, { color: t.accent, marginBottom: space.l }]}>{hi}</Text>
       {q ? (
         <Card>

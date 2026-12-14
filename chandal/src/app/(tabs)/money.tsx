@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { getDb } from '../db/expoDb';
-import * as M from '../domain/money';
-import { Bar, Button, Card, Chip, Field, Label, Screen } from '../ui/ui';
-import { pickText, saveFile } from '../ui/files';
-import { useTheme } from '../theme/useTheme';
-import { space, type as ty, serif } from '../theme/tokens';
+import { getDb } from '../../db/expoDb';
+import * as M from '../../domain/money';
+import { Bar, Button, Card, Chip, Field, Label, Screen } from '../../ui/ui';
+import { pickText, saveFile } from '../../ui/files';
+import { useTheme } from '../../theme/useTheme';
+import { space, type as ty, serif } from '../../theme/tokens';
 
 export default function Money() {
   const t = useTheme(); const db = getDb();
@@ -21,7 +21,7 @@ export default function Money() {
   const big = { fontFamily: serif, fontSize: 44, color: t.text } as const; void tick;
 
   return (
-    <Screen title="Dinero">
+    <Screen title="Dinero" back={false}>
       <Card>
         <Text style={[ty.small, { color: t.muted }]}>ESTE MES</Text>
         <Text accessibilityLabel={`Gastado este mes ${f(tot.month)}`} style={big}>{f(tot.month)}</Text>

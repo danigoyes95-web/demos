@@ -19,7 +19,7 @@
     "android": {
       "package": "app.chandal.personal",
       "adaptiveIcon": {
-        "backgroundColor": "#14120F",
+        "backgroundColor": "#07080A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -123,8 +123,8 @@
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/favicon.png",
-      "backgroundColor": "#14120F",
-      "themeColor": "#14120F"
+      "backgroundColor": "#07080A",
+      "themeColor": "#07080A"
     }
   }
 }

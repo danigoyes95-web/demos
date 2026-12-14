@@ -84,25 +84,25 @@ export default function Meditate() {
   );
 
   if (phase === 'done') return (
-    <View style={{ flex: 1, backgroundColor: '#0B0A08', alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: '#050607', alignItems: 'center', justifyContent: 'center' }}>
       <Animated.View style={{ width: 220, height: 220, borderRadius: 110, borderWidth: 2, borderColor: t.accent, opacity: dissolve, transform: [{ scale: dissolve.interpolate({ inputRange: [0, 1], outputRange: [1.6, 1] }) }] }} />
-      <Text style={{ position: 'absolute', top: '58%', fontFamily: serif, fontSize: 26, color: '#ECE6DA' }}>Bien hecho.</Text>
-      <Text style={{ position: 'absolute', top: '64%', fontSize: 15, color: '#8C8579' }}>Sesión registrada · {timer ? Math.round(timer.plannedSec / 60) : min} min</Text>
+      <Text style={{ position: 'absolute', top: '58%', fontFamily: serif, fontSize: 26, color: '#F3F5F7' }}>Bien hecho.</Text>
+      <Text style={{ position: 'absolute', top: '64%', fontSize: 15, color: '#8B94A0' }}>Sesión registrada · {timer ? Math.round(timer.plannedSec / 60) : min} min</Text>
       <Pressable onPress={() => router.replace('/practice')} style={{ position: 'absolute', bottom: 70 }}><Text style={{ color: t.accent, fontSize: 17 }}>Continuar</Text></Pressable>
     </View>
   );
 
   // Pantalla mínima y oscura.
   return (
-    <View style={{ flex: 1, backgroundColor: '#0B0A08', alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: '#050607', alignItems: 'center', justifyContent: 'center' }}>
       {mode === 'breath' ? (
         <>
-          <Animated.View style={{ width: 240, height: 240, borderRadius: 120, borderWidth: 2, borderColor: '#C9924F', opacity: 0.85, transform: [{ scale: breath }] }} />
-          <Text style={{ position: 'absolute', top: '56%', color: '#8C8579', fontSize: 18, letterSpacing: 2 }}>{label}</Text>
+          <Animated.View style={{ width: 240, height: 240, borderRadius: 120, borderWidth: 2, borderColor: '#D7DDE4', opacity: 0.85, transform: [{ scale: breath }] }} />
+          <Text style={{ position: 'absolute', top: '56%', color: '#8B94A0', fontSize: 18, letterSpacing: 2 }}>{label}</Text>
         </>
       ) : null}
-      <Text accessibilityLabel={`Quedan ${T.fmt(left)}`} style={{ position: 'absolute', top: mode === 'breath' ? '18%' : '44%', fontFamily: serif, fontSize: 56, color: '#3E382F' }}>{T.fmt(left)}</Text>
-      <Pressable onPress={() => timer && finish(timer, false)} hitSlop={20} style={{ position: 'absolute', bottom: 60 }}><Text style={{ color: '#4A443A', fontSize: 15 }}>Terminar antes</Text></Pressable>
+      <Text accessibilityLabel={`Quedan ${T.fmt(left)}`} style={{ position: 'absolute', top: mode === 'breath' ? '18%' : '44%', fontFamily: serif, fontSize: 56, color: '#2A3037' }}>{T.fmt(left)}</Text>
+      <Pressable onPress={() => timer && finish(timer, false)} hitSlop={20} style={{ position: 'absolute', bottom: 60 }}><Text style={{ color: '#4A525C', fontSize: 15 }}>Terminar antes</Text></Pressable>
     </View>
   );
 }
