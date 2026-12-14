@@ -1,0 +1,130 @@
+{
+  "expo": {
+    "name": "Chandal",
+    "slug": "chandal",
+    "scheme": "chandal",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.chandal.personal",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Para abrir tu bóveda y tus datos privados.",
+        "NSCameraUsageDescription": "Para capturar fotos y convertirlas en acciones.",
+        "NSMicrophoneUsageDescription": "Para dictar tareas y notas de voz."
+      }
+    },
+    "android": {
+      "package": "app.chandal.personal",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-system-ui",
+      "expo-sqlite",
+      "expo-dev-client",
+      [
+        "expo-quick-actions",
+        {
+          "androidIcons": {},
+          "iosActions": [
+            {
+              "id": "add",
+              "title": "Nueva tarea",
+              "params": {
+                "href": "/add"
+              }
+            },
+            {
+              "id": "expense",
+              "title": "Nuevo gasto",
+              "params": {
+                "href": "/expense"
+              }
+            },
+            {
+              "id": "capture",
+              "title": "Capturar",
+              "params": {
+                "href": "/capture"
+              }
+            },
+            {
+              "id": "meditate",
+              "title": "Meditar",
+              "params": {
+                "href": "/meditate"
+              }
+            }
+          ]
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "ChandalHoyS",
+              "label": "Chandal · Hoy (pequeño)",
+              "description": "Tus tareas de hoy.",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen|keyguard",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "ChandalHoyM",
+              "label": "Chandal · Hoy (mediano)",
+              "description": "Tareas con acciones rápidas.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen|keyguard",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "ChandalHoyL",
+              "label": "Chandal · Hoy (grande)",
+              "description": "Lista completa y acciones.",
+              "minWidth": "250dp",
+              "minHeight": "250dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 4,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen|keyguard",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "backgroundColor": "#000000",
+      "themeColor": "#07080A"
+    }
+  }
+}
