@@ -12,9 +12,9 @@ export function Backdrop() {
   const t = useTheme();
   if (!t.dark) return null;
   return (<>
-    <Image source={require('../../assets/design/hero.jpg')} resizeMode="cover" accessibilityElementsHidden
-      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.6 }} />
-    <LinearGradient pointerEvents="none" colors={['rgba(7,8,10,0.05)', 'rgba(7,8,10,0.55)', t.bg]} locations={[0, 0.5, 0.92]}
+    <Image source={require('../../assets/design/lago.jpg')} resizeMode="cover" accessibilityElementsHidden
+      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.75 }} />
+    <LinearGradient pointerEvents="none" colors={['rgba(7,8,10,0.05)', 'rgba(7,8,10,0.5)', t.bg]} locations={[0, 0.55, 0.95]}
       style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
   </>);
 }
