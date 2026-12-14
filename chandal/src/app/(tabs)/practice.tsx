@@ -20,7 +20,7 @@ export default function Practice() {
     <Screen title="Práctica" back={false}>
       <Text style={[ty.title, { color: t.accent, marginBottom: space.l }]}>{hi}</Text>
       {q ? (
-        <Card>
+        <Card material="martillado">
           <Text style={{ fontFamily: serif, fontSize: 20, lineHeight: 28, color: t.text }}>“{q.text}”</Text>
           <Text style={[ty.small, { color: t.muted, marginTop: space.m }]}>{q.author} · {q.work} {q.ref} · {q.translation}</Text>
           <Text onPress={() => { toggleSaveQuote(db, q.id); setQ({ ...q, saved: q.saved ? 0 : 1 }); }} style={{ color: t.accent, marginTop: space.s }}>{q.saved ? '★ Guardada' : '☆ Guardar'}</Text>

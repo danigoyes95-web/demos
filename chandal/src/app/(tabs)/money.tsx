@@ -23,8 +23,8 @@ export default function Money() {
 
   return (
     <Screen title="Dinero" back={false}>
-      <Button label={`Sistema 3 · ${S3.status(db).pct}% de la meta`} onPress={() => router.push('/sistema3')} />
-      <Card>
+      <View style={{ marginBottom: space.m }}><Button label={`Sistema 3 · ${S3.status(db).pct}% de la meta`} onPress={() => router.push('/sistema3')} /></View>
+      <Card material="martillado">
         <Text style={[ty.small, { color: t.muted }]}>ESTE MES</Text>
         <Text accessibilityLabel={`Gastado este mes ${f(tot.month)}`} style={big}>{f(tot.month)}</Text>
         {budget ? (<><Bar pct={budget.pct} warn={budget.pct >= 100} /><Text style={[ty.body, { color: t.muted }]}>de {f(budget.limit_cents)} · {budget.pct}%</Text></>)

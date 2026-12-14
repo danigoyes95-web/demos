@@ -27,7 +27,7 @@ export default function Sistema3() {
 
   return (
     <Screen title="Sistema 3" sub="Tres ingresos. Una meta: $2,000 al mes.">
-      <Card>
+      <Card material="martillado">
         <Text style={[ty.small, { color: t.muted }]}>GANANCIA NETA DE ESTE MES</Text>
         <View style={row}><Text style={[ty.hero, { color: t.text, fontSize: 56, lineHeight: 60 }]}>{f(st.total)}</Text><Text style={[ty.title, { color: t.muted }]}>/ {f(st.goal)}</Text></View>
         <Bar pct={st.pct} />

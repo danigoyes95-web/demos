@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../theme/useTheme';
 import { font, radius, space, type as ty } from '../theme/tokens';
-import { ChromeButton, Panel, Press, Rise, Texture } from './kit';
+import { ChromeButton, Panel, Press, Rise, Sheen, Texture } from './kit';
 
 /** Pantalla estándar: luz fría arriba, título condensado, espacio para la barra inferior. */
 export function Backdrop() {
@@ -35,8 +35,8 @@ export function Screen({ title, children, back = true, sub }: { title: string; c
     </SafeAreaView>
   );
 }
-export function Card({ children, onPress }: { children: React.ReactNode; onPress?: () => void }) {
-  const inner = <Panel style={{ padding: space.l, marginBottom: space.m }}>{children}</Panel>;
+export function Card({ children, onPress, material }: { children: React.ReactNode; onPress?: () => void; material?: 'grano' | 'martillado' }) {
+  const inner = <Panel material={material} style={{ padding: space.l, marginBottom: space.m }}>{children}</Panel>;
   return onPress ? <Press onPress={onPress} scale={0.985}>{inner}</Press> : inner;
 }
 export function Chip({ label, on, onPress }: { label: string; on?: boolean; onPress: () => void }) {
@@ -44,7 +44,7 @@ export function Chip({ label, on, onPress }: { label: string; on?: boolean; onPr
   return (
     <Press onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!on }} scale={0.94}
       style={{ borderRadius: 99, marginRight: space.s, marginBottom: space.s, overflow: 'hidden', borderWidth: 1, borderColor: on ? 'transparent' : t.lineStrong }}>
-      {on ? <LinearGradient colors={t.chrome} style={{ paddingHorizontal: space.l, paddingVertical: 9 }}><Text style={{ color: t.accentInk, fontSize: 14, fontFamily: font.bodyBold }}>{label}</Text></LinearGradient>
+      {on ? <LinearGradient colors={t.chrome} style={{ paddingHorizontal: space.l, paddingVertical: 9 }}><Sheen opacity={0.3} /><Text style={{ color: t.accentInk, fontSize: 14, fontFamily: font.bodyBold }}>{label}</Text></LinearGradient>
         : <View style={{ paddingHorizontal: space.l, paddingVertical: 9, backgroundColor: t.surface }}><Text style={{ color: t.muted, fontSize: 14, fontFamily: font.bodyMed }}>{label}</Text></View>}
     </Press>
   );
