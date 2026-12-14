@@ -6,6 +6,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useTheme } from '../theme/useTheme';
 import { getDb, initDb } from '../db/expoDb';
 import { cleanupCompleted } from '../domain/checklist';
+import { importQuotes, type QuoteIn } from '../domain/practice';
+import quotes from '../data/quotes.json';
 import { refreshWidgets } from '../widget/refresh';
 
 export default function Layout() {
@@ -15,6 +17,7 @@ export default function Layout() {
   useEffect(() => {
     if (!ready) return;
     const db = getDb();
+    importQuotes(db, quotes as QuoteIn[]); // idempotente: no duplica ni pisa las guardadas
     const ttl = Number(db.get<{ value: string }>("SELECT value FROM settings WHERE key='completed_ttl_days'")?.value ?? 7);
     if (cleanupCompleted(db, ttl)) refreshWidgets();
   }, [ready]);

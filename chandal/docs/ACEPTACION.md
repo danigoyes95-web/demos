@@ -21,3 +21,7 @@ En tu teléfono (manuales):
 3. Al terminar suena la campana y vibra; el ítem queda hecho.
 4. Si cierras la pestaña con la sesión en curso y la reabres, retoma.
 5. Pantalla encendida durante la sesión (Wake Lock). Con el teléfono bloqueado el navegador puede no sonar: el aviso llega al volver.
+
+# No negociables (flexiones y lectura)
+Automatizadas: 30 flexiones y 30 min sembrados; 10+20 flexiones cumplen; deshacer última ronda; lectura activar/pausar suma tiempo real; dos rondas de 15 min cumplen; el cronómetro cuenta con la app cerrada (se calcula desde la hora de inicio); mañana empieza de cero; meta editable.
+En tu teléfono: en **Hoy**, sección NO NEGOCIABLES: toca "+10" por la mañana y "+20" por la tarde → "hecho". Lectura: ▶ Activar, cierra la app 2 min, vuelve: sigue contando; ⏸ Pausar suma la ronda.

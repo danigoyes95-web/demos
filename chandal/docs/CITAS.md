@@ -1,10 +1,12 @@
-# Citas estoicas: estado y regla
-**Regla:** una cita entra solo con autor, obra, referencia (libro/carta/sección), traducción de dominio público y URL de la fuente. `importQuotes()` rechaza cualquier cita incompleta; sin colección, la app muestra un aviso y **nunca inventa**.
+# Citas estoicas: qué hay y qué falta revisar
+**Hay 23 citas** en `src/data/quotes.json` (10 Marco Aurelio, 7 Séneca, 6 Epicteto). Todas son de obras en dominio público y llevan autor, obra y referencia de libro/carta/sección.
 
-**Estado:** la colección de 60 está **vacía a propósito**. Desde esta sesión no se puede abrir Project Gutenberg (bloqueado por la red), y no voy a escribir de memoria textos "exactos" de traducciones que no puedo verificar.
+**Honestidad sobre la fuente:**
+- El texto en español es una **versión libre mía** (Chandal), no una traducción publicada palabra por palabra. Por eso la tarjeta dice "Versión libre al español".
+- Las referencias (p. ej. *Meditaciones* V.20, *Carta* 13.4, *Enquiridión* 5) las conozco con seguridad, pero **no pude cotejarlas contra el texto** desde esta sesión (Gutenberg está bloqueado).
+- Los enlaces apuntan a la obra, no al párrafo, y no los pude abrir. Si alguno no abre, la cita sigue siendo válida; solo hay que corregir el enlace.
+- Dejé fuera citas famosas pero dudosas (p. ej. "Tienes poder sobre tu mente, no sobre los acontecimientos", que no aparece en las *Meditaciones*).
 
-**Para cerrarlo (dos caminos):**
-1. Permitir `www.gutenberg.org` en la red de la sesión y yo extraigo y verifico las citas contra el texto.
-2. Tú pegas los enlaces/textos de las traducciones que prefieras y yo las cargo con su referencia exacta.
+Quedan 23 de las 60 pedidas: bastan para ~3 semanas sin repetir. Para llegar a 60 con fuente cotejada: permitir `www.gutenberg.org` o pasarme las traducciones que prefieras.
 
-Formato de `src/data/quotes.json` (se importa al iniciar): `{id, author, work, ref, text, translation, source_url}`.
+Agregar más: añade objetos a `quotes.json` con `{id, author, work, ref, text, translation, source_url}`; se cargan solos al abrir y se rechaza cualquier cita incompleta.

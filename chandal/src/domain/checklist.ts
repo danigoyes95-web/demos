@@ -173,7 +173,6 @@ export const RUTINA_ESTOICA: { title: string; action: string | null }[] = [
   { title: 'Intención de la mañana', action: 'morning_intention' },
   { title: 'Revisión de la noche', action: 'evening_review' },
   { title: 'Incomodidad voluntaria de hoy (ducha fría, ayuno corto…)', action: null },
-  { title: 'Leer 10 páginas', action: null },
 ];
 export function activateStoicRoutine(db: Db, listId = 'practica', now = Date.now()): number {
   let n = 0;

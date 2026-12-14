@@ -198,4 +198,23 @@ INSERT INTO challenges (id,title) VALUES
  ('ducha_fria','Ducha fría'),('ayuno_corto','Ayuno corto'),('caminar_sin_audifonos','Caminar sin audífonos'),
  ('sin_azucar','Un día sin azúcar'),('dormir_en_suelo','Dormir sin almohada una noche'),('sin_pantallas','Una hora sin pantallas');
 `,
+  /* ───────── v3: no negociables diarios (metas con progreso por rondas) ───────── */
+  `
+CREATE TABLE habits (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL,
+  unit TEXT NOT NULL CHECK (unit IN ('reps','seconds')),
+  target INTEGER NOT NULL,                       -- repeticiones o segundos por día
+  steps TEXT NOT NULL DEFAULT '[]',              -- atajos de suma, JSON
+  running_since INTEGER,                         -- cronómetro activo (epoch ms) o NULL
+  active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE habit_logs (
+  id TEXT PRIMARY KEY, habit_id TEXT NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
+  day TEXT NOT NULL, amount INTEGER NOT NULL, at INTEGER NOT NULL
+);
+CREATE INDEX idx_habit_logs ON habit_logs(habit_id, day);
+INSERT INTO habits (id,title,unit,target,steps,sort) VALUES
+ ('flexiones','Flexiones de pecho','reps',30,'[5,10,20]',0),
+ ('lectura','Lectura','seconds',1800,'[300,600,900]',1);
+`,
 ];

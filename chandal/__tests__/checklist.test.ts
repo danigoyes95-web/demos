@@ -118,7 +118,7 @@ describe('orden, mover, limpieza', () => {
 describe('rutina estoica', () => {
   it('se activa una sola vez y la meditación abre el temporizador', () => {
     const db = testDb();
-    expect(C.activateStoicRoutine(db, 'practica', NOON)).toBe(5);
+    expect(C.activateStoicRoutine(db, 'practica', NOON)).toBe(4);
     expect(C.activateStoicRoutine(db, 'practica', NOON)).toBe(0);
     const s = C.sections(db, 'practica', NOON).mine;
     expect(s[0].title).toMatch(/Meditación/); expect(s[0].action).toBe('meditate');

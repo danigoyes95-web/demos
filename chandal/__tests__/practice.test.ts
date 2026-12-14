@@ -146,3 +146,23 @@ describe('citas: solo con fuente completa', () => {
 });
 
 it('localDay usa hora local', () => expect(localDay(T0)).toBe('2026-12-14'));
+
+describe('colección de citas incluida', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const all = require('../src/data/quotes.json') as P.QuoteIn[];
+  it('todas pasan la validación y los ids son únicos', () => {
+    const db = testDb(); const r = P.importQuotes(db, all);
+    expect(r.rejected).toEqual([]); expect(r.added).toBe(all.length); expect(new Set(all.map((q) => q.id)).size).toBe(all.length);
+  });
+  it('solo estoicos con obra y referencia; importar dos veces no duplica', () => {
+    const db = testDb(); P.importQuotes(db, all); expect(P.importQuotes(db, all).added).toBe(0);
+    expect(new Set(all.map((q) => q.author))).toEqual(new Set(['Marco Aurelio', 'Séneca', 'Epicteto']));
+    expect(all.every((q) => q.work && q.ref && q.text.length > 15)).toBe(true);
+    expect(all.length).toBeGreaterThanOrEqual(20);
+  });
+  it('la cita del día sale de la colección y no repite en un ciclo completo', () => {
+    const db = testDb(); P.importQuotes(db, all); const seen = new Set<string>();
+    for (let d = 0; d < all.length; d++) seen.add(P.quoteOfDay(db, T0 + d * DAY_MS)!.id);
+    expect(seen.size).toBe(all.length);
+  });
+});

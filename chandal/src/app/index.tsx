@@ -8,6 +8,8 @@ import { getDb } from '../db/expoDb';
 import * as C from '../domain/checklist';
 import { scheduleItemReminder, cancelItemReminder } from '../domain/reminders';
 import { refreshWidgets } from '../widget/refresh';
+import { Habits } from '../ui/Habits';
+import { allMet } from '../domain/habits';
 import { radius, space, type as ty } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 
@@ -96,7 +98,7 @@ export default function Hoy() {
     );
   };
 
-  const dayDone = sec.mine.length === 0 && sec.done.length > 0 && listId === 'hoy';
+  const dayDone = sec.mine.length === 0 && sec.done.length > 0 && listId === 'hoy' && allMet(db);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
@@ -117,6 +119,8 @@ export default function Hoy() {
           accessibilityLabel="Agregar tarea"
           style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, paddingHorizontal: space.l, paddingVertical: space.m, marginTop: space.l }, { outlineWidth: 0 } as object]} />
       </View>
+
+      {listId === 'hoy' && <View style={{ paddingHorizontal: space.l }}><Habits onChange={changed} /></View>}
 
       {dayDone ? (
         <View style={{ padding: space.xl, alignItems: 'center' }}>
