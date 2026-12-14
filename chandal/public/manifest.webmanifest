@@ -15,7 +15,7 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Nueva tarea", "url": "/add", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nueva tarea", "url": "/?focus=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Nuevo gasto", "url": "/expense", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Capturar", "url": "/capture", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Meditar", "url": "/meditate", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
