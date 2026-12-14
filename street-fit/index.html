@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Street FIT · Reservas y control de clases (demo)</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1AA3DD"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Street FIT"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Street FIT · Reservas y control de clases (demo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +242,7 @@ body{background:var(--bg)}
 
 /* ===== Inicio (narrativa) ===== */
 .intro{position:relative;overflow:hidden;background:radial-gradient(800px 520px at 90% 0%,rgba(26,163,221,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(26,163,221,.12),transparent 60%),var(--bg);padding-block:clamp(3rem,9vw,6rem) clamp(2.5rem,7vw,4.5rem)}
-.intro .wrap{display:grid;gap:1.4rem;justify-items:start}.intro h1{font-size:clamp(3rem,10.5vw,6.6rem);line-height:.92}.intro h1 .out{-webkit-text-stroke:2px var(--text);color:transparent}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;justify-items:start}.intro .wrap>*{max-width:100%;min-width:0}.intro .cta{flex-wrap:wrap}.intro .cta>*{max-width:100%}.intro h1{font-size:clamp(3rem,10.5vw,6.6rem);line-height:.92}.intro h1 .out{-webkit-text-stroke:2px var(--text);color:transparent}
 .intro .lead{max-width:56ch;font-size:1.15rem}
 .stage{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));width:100%;max-width:640px;margin-top:.6rem}.stage div{padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line)}.stage b{display:block;font:400 2rem/1 var(--fh);color:var(--brand-d)}.stage span{font-size:.78rem;color:var(--muted)}
 .tl{position:relative;display:grid;gap:1.6rem;padding:0 0 0 1.8rem;margin:2rem 0 0;list-style:none}.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brand),rgba(26,163,221,.12))}
@@ -261,6 +261,58 @@ body{background:var(--bg)}
  .seg button{flex-direction:column;justify-content:center;padding:.55rem .25rem;border-radius:16px;text-align:center;gap:.25rem;min-height:72px}
  .seg button small{display:block;font-size:.72rem}.seg button small::before{content:none}
 }
+
+/* ===== v3: pantallas claras, dueño, QR, app ===== */
+.tabs .wrap{gap:.4rem}
+.tabs button{flex:1 1 0;min-width:0;display:grid;gap:.1rem;text-align:center;line-height:1.1;padding:.45rem .6rem;border-radius:16px;min-height:50px}
+.tabs button small{font:600 .6rem var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.7}.tabs button b{font:700 .88rem var(--f)}
+.tabs button[aria-selected=true] small{opacity:.8}
+@media(min-width:700px){.tabs button{flex:0 0 auto;padding:.45rem 1.4rem}}
+.vbar{display:block;text-align:center;font-size:.8rem;padding:.45rem 1rem;font-weight:500}.vbar[hidden]{display:none}.vbar b{font-weight:800;letter-spacing:.04em}
+.vbar.c{background:var(--brand);color:#04121A}.vbar.d{background:#0B1117;color:#fff}
+.pview{display:grid;gap:1.2rem}.pview[hidden]{display:none}
+.ptabs{display:flex;gap:.4rem;overflow-x:auto;padding:.3rem;border-radius:999px;background:#fff;border:1px solid var(--line);width:fit-content;max-width:100%;box-shadow:var(--sh)}
+.ptabs button{flex:none;min-height:44px;padding:.3rem 1.1rem;border-radius:999px;border:0;background:transparent;color:var(--muted);font:700 .88rem var(--f);cursor:pointer;transition:background .2s,color .2s}.ptabs button[aria-selected=true]{background:var(--text);color:#fff}
+.hrows{display:grid;gap:.6rem;margin-top:1rem}.hrow{display:grid;grid-template-columns:84px 118px 1fr;gap:.6rem 1rem;align-items:center;padding:.8rem 1rem;border-radius:16px;border:1.5px solid var(--line);background:#fff}.hrow.off{background:repeating-linear-gradient(135deg,rgba(11,17,23,.04) 0 10px,#fff 10px 20px)}
+.hrow .ht{font:400 1.5rem/1 var(--fh)}.hrow .ht sup{font:600 .62rem var(--f);color:var(--muted);margin-left:.2rem;text-transform:uppercase}
+.swb{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.2rem .8rem .2rem .3rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);font:700 .8rem var(--f);cursor:pointer}.swb i{width:34px;height:20px;border-radius:99px;background:#C5D3DC;position:relative;transition:background .2s;flex:none}.swb i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}.swb[aria-checked=true] i{background:var(--brand)}.swb[aria-checked=true] i::after{transform:translateX(14px)}
+.step{display:inline-flex;align-items:center;gap:.5rem}.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--text);font:700 1.2rem var(--f);cursor:pointer}.step button:hover{border-color:var(--brand)}.step b{font:400 1.7rem/1 var(--fh);min-width:2ch;text-align:center}.step small{color:var(--muted);font-size:.72rem}
+.hocc{font-size:.9rem;color:var(--muted)}.hocc b{color:var(--text);font:400 1.3rem var(--fh)}.hocc small{display:block;font-size:.7rem}.htr{font-size:.85rem;font-weight:600;color:var(--brand-d)}
+.hrow>*:nth-child(n+4){grid-column:auto}
+@media(max-width:700px){.hrow{grid-template-columns:70px 1fr}.hrow .step{grid-column:1/-1}.hrow .hocc,.hrow .htr{grid-column:1/-1}}
+@media(min-width:701px){.hrow{grid-template-columns:84px 130px 190px 90px 1fr}}
+.ins{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.6rem}.ins li{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border-radius:14px;background:var(--bg)}.ins li b{color:var(--text)}.ins .i2{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(26,163,221,.16);color:var(--brand-d);font-weight:800;font-size:.9rem}
+.tcs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:1rem}.tc{display:flex;gap:.9rem;padding:1rem;border-radius:16px;border:1px solid var(--line);background:#fff}.tc .av.big{width:52px;height:52px;font-size:1.05rem;border-width:2px}.tc input.tn{min-height:40px;padding:.3rem .6rem;font-weight:700;width:100%}.tc small{color:var(--muted);display:block;margin:.25rem 0}.tc .pr{display:flex;gap:.3rem;flex-wrap:wrap}.tc .pr span{padding:.15rem .55rem;border-radius:99px;background:#DFF1FA;color:#0A5F86;font-size:.72rem;font-weight:700}
+.asg{display:grid;gap:.6rem;margin-top:1rem}.asr{display:grid;grid-template-columns:84px 1fr 1fr;gap:.5rem .7rem;align-items:center;padding:.7rem .9rem;border-radius:14px;border:1px solid var(--line);background:#fff}.asr .ht{font:400 1.4rem/1 var(--fh)}.asr .ht sup{font:600 .6rem var(--f);color:var(--muted);margin-left:.15rem;text-transform:uppercase}.asr label{font-size:.72rem;color:var(--muted)}.asr select{min-height:44px;padding:.4rem .6rem}.asr .nt{grid-column:1/-1;font-size:.78rem}
+.vf{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}.vf button{min-height:44px;padding:.3rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);font:700 .82rem var(--f);cursor:pointer}.vf button[aria-pressed=true]{background:var(--text);color:#fff;border-color:var(--text)}
+.dl{display:inline-block;padding:.15em .65em;border-radius:99px;font-weight:700;font-size:.74rem;white-space:nowrap}.dl.bad{background:#FDE4E4;color:#9B1C1C}.dl.warn{background:#FFF0CC;color:#7A5200}.dl.ok{background:#DDF6E6;color:#0B6B33}
+.act{display:flex;gap:.4rem;flex-wrap:wrap}a.btn{text-decoration:none}
+.qrmini{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);background:#fff;border-radius:16px;padding:.45rem .9rem .45rem .45rem;cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:transform .25s var(--ease),border-color .25s}.qrmini:hover{transform:translateY(-2px);border-color:var(--brand)}.qrmini .qrb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.qrmini b{display:block;font-size:.9rem}.qrmini small{color:var(--muted);font-size:.74rem}.qrmini.off .qrb{opacity:.3;filter:grayscale(1)}
+.qr{display:block;border-radius:8px}.qrbig{display:grid;place-items:center;padding:1rem;border-radius:20px;background:#fff;border:1px solid var(--line);margin:.4rem auto;width:fit-content}
+#qrBody{display:grid;gap:.8rem;justify-items:center;text-align:center}#qrBody .row{width:100%;justify-content:center}#qrBody h3{font-size:1.6rem}
+.fc .btn--ghost{justify-self:start}
+.pgs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:.8rem}.pgs .card b{font:400 1.8rem/1 var(--fh)}
+.two{display:grid;gap:1rem}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+/* inicio v3 */
+.screens{display:grid;gap:1rem;margin-top:1.6rem}@media(min-width:800px){.screens{grid-template-columns:1fr 1fr}}
+.screens .card{display:grid;gap:.8rem;align-content:start;border-top:6px solid var(--brand)}.screens .card.d{border-top-color:#0B1117}.screens .card ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;color:#33444f}
+.screens .lab{display:inline-block;width:fit-content;padding:.25rem .8rem;border-radius:99px;font:800 .72rem var(--f);letter-spacing:.1em;text-transform:uppercase;background:var(--brand);color:#04121A}.screens .d .lab{background:#0B1117;color:#fff}
+.phones{display:grid;gap:2.2rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));justify-items:center;margin-top:2rem}
+.pwrap{display:grid;gap:1rem;justify-items:center;text-align:center;max-width:290px}.pwrap b{display:block;font-size:1.05rem}.pwrap span.m{font-size:.88rem;color:var(--muted)}
+.phone{width:min(230px,70vw);aspect-ratio:9/18.5;border-radius:36px;background:linear-gradient(165deg,#1AA3DD,#0B6E9C 55%,#0B1117);padding:9px;box-shadow:0 30px 60px rgba(11,60,90,.3);position:relative}
+.phone .scr{height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#E3F4FC,#9CD3EE 62%,#5FB5E0);position:relative;padding:1.9rem .8rem .8rem;display:flex;flex-direction:column;gap:.7rem}
+.phone .nt2{position:absolute;top:8px;left:50%;translate:-50% 0;width:62px;height:15px;border-radius:99px;background:#0B1117;z-index:2}
+.phone .pn{background:rgba(255,255,255,.92);border-radius:14px;padding:.45rem .6rem;font-size:.6rem;line-height:1.3;box-shadow:0 8px 20px rgba(11,60,90,.2);animation:pn 6s ease-in-out infinite}.phone .pn b{display:block;font-size:.64rem}
+@keyframes pn{0%,8%{opacity:0;transform:translateY(-10px)}14%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-6px)}}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem .4rem;margin-top:.3rem}.apps span{display:grid;gap:.2rem;justify-items:center;font-size:.5rem;color:#0B1117;font-weight:600;position:relative}.apps span i{width:100%;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.6);display:block}
+.apps .sf i{background:#fff url(img/logo.jpg) center/92% no-repeat;box-shadow:0 0 0 2px #fff,0 0 18px 5px rgba(26,163,221,.95);animation:pop 2.6s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.1)}}
+.apps .sf em{position:absolute;top:-5px;right:-6px;background:#0B1117;color:#fff;font:800 .42rem var(--f);font-style:normal;padding:.15rem .3rem;border-radius:99px;letter-spacing:.06em}
+.apps .sf{font-weight:800}
+.dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;padding:.5rem;border-radius:20px;background:rgba(255,255,255,.4)}.dock i{aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.7);display:block}
+.inst{display:grid;gap:.7rem;justify-items:center;text-align:center;margin-top:2rem}.inst p{max-width:60ch;color:#33444f}
+.try{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
+@media(prefers-reduced-motion:reduce){.phone .pn,.apps .sf i{animation:none!important}.phone .pn{opacity:1}}
+@media(max-width:560px){.intro h1{font-size:clamp(2.4rem,11.5vw,3.4rem)}.intro .lead{font-size:1.02rem}.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.stage div{padding:.7rem .6rem}.stage b{font-size:1.6rem}.intro .cta .btn-go,.intro .cta .ghostgo{width:100%;justify-content:space-between}.vbar{font-size:.74rem}.tabs button b{font-size:.8rem}.tabs button small{font-size:.5rem;letter-spacing:.03em;white-space:nowrap}.tabs button{padding:.4rem .25rem}.tabs .wrap{gap:.3rem}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -274,7 +326,7 @@ body{background:var(--bg)}
 </defs></svg>
 <div class="demo-banner" role="note"><span><b>Demo preparada por 33r para Street FIT.</b> No es el sitio oficial. Lo marcado <b>[CONFIRMAR]</b> se completa con ustedes.</span><button type="button" id="sug">Sugerir un cambio</button></div>
 <nav class="tabs" aria-label="Pantallas de la demo"><div class="wrap" role="tablist">
-<button role="tab" data-v="inicio" aria-selected="true">Cómo probarla</button><button role="tab" data-v="cliente" aria-selected="false"><span class="lg">Lo que ve tu cliente</span><span class="sm">Tu cliente</span></button><button role="tab" data-v="panel" aria-selected="false"><span class="lg">Lo que ves tú (entrenadores)</span><span class="sm">Entrenadores</span></button></div></nav>
+<button role="tab" data-v="inicio" aria-selected="true"><small>Empieza aquí</small><b>Cómo probarla</b></button><button role="tab" data-v="cliente" aria-selected="false"><small>Pantalla que ve</small><b>Tu cliente</b></button><button role="tab" data-v="panel" aria-selected="false"><small>Pantalla que ves</small><b>Tú y tu staff</b></button></div><div class="vbar" id="vbar" hidden></div></nav>
 
 <!-- ========== INICIO ========== -->
 <div class="view" id="v-inicio"><div>
@@ -283,38 +335,62 @@ body{background:var(--bg)}
     <h1 class="rv" style="--d:.08s"><span>Sabes quién viene.</span><br><span class="out">Antes</span> <em class="s">de que llegue.</em></h1>
     <p class="lead rv" style="--d:.16s">Imagina abrir el gimnasio y ya tener la lista del día: quién reservó cada horario, cuántas clases le quedan a cada uno y cuántos cupos libres hay. Sin chats, sin cuadernos, sin adivinar. Eso es <b>Street FIT con control</b>.</p>
     <div class="stage rv" style="--d:.24s"><div><b>8</b><span>horarios al día</span></div><div><b>10</b><span>cupos máximos por horario</span></div><div><b>80</b><span>clientes en la demo</span></div><div><b>0</b><span>sin reserva, sin entrada</span></div></div>
-    <div class="cta rv" style="--d:.3s"><button class="btn-go" type="button" data-v="panel"><span>Ver el panel de entrenadores</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button><button class="ghostgo" type="button" data-v="cliente">Ver lo que ve tu cliente</button></div>
+    <div class="cta rv" style="--d:.3s"><button class="btn-go" type="button" data-v="panel"><span>Ver la pantalla del dueño</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button><button class="ghostgo" type="button" data-v="cliente">Ver la pantalla del cliente</button></div>
   </div></header>
+
+  <section class="sec"><div class="wrap"><span class="tag rv">Dos pantallas, un solo sistema</span><h2 class="rv">Lo que ve <em class="s">cada quién</em></h2>
+    <div class="screens">
+      <div class="card rv"><span class="lab">Pantalla del cliente</span><h3>Cada socio, en su celular</h3><ul><li>Reserva su horario y ve los cupos en vivo.</li><li>Sabe cuántas clases le quedan y cuándo vence su plan.</li><li>Paga y se activa su acceso.</li><li>Muestra su <b>QR personal</b> en la puerta.</li></ul><button class="btn-go" type="button" data-v="cliente" style="justify-self:start"><span>Abrir pantalla del cliente</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+      <div class="card d rv" style="--d:.1s"><span class="lab">Pantalla del dueño y staff</span><h3>El control del gimnasio</h3><ul><li>Entrenadores: lista del día, asistencia y control de puerta.</li><li>Dueño: abre y cierra horarios, cambia cupos y organiza al equipo.</li><li>Ve las mensualidades por vencer y las renueva.</li><li>Cada cliente tiene su QR; pagos e ingresos al día.</li></ul><button class="btn-go" type="button" data-v="panel" style="justify-self:start"><span>Abrir pantalla del dueño</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+    </div></div></section>
+
 
   <section class="sec"><div class="wrap"><span class="tag rv">Un día con Street FIT</span><h2 class="rv">Así se siente <em class="s">tu jornada</em></h2>
     <ol class="tl">
-      <li class="rv"><time>La noche anterior</time><h3>Tus clientes reservan solos</h3><p>Camila abre la página desde el celular, ve los cupos en vivo y se queda con el de las 6 am. Su clase se descuenta sola. Tú no contestaste ningún mensaje.</p></li>
-      <li class="rv"><time>6:00 am</time><h3>Llegas y ya lo sabes todo</h3><p>Abres el panel: 10 de 10, horario lleno. Ves los nombres, repartidos en dos grupos de 5 (uno por entrenador), y a quién le queda una sola clase para avisarle a tiempo.</p></li>
-      <li class="rv"><time>6:10 am</time><h3>Alguien llega sin reserva</h3><p>Lo escribes en el control de puerta: «sin reserva para este horario, no se puede atender». Cero discusiones, el tope de 10 se respeta.</p></li>
+      <li class="rv"><time>La noche anterior</time><h3>Tus clientes reservan solos</h3><p>Camila abre la app desde su celular, ve los cupos en vivo y se queda con el de las 6 am. Su clase se descuenta sola. Tú no contestaste ningún mensaje.</p></li>
+      <li class="rv"><time>6:00 am</time><h3>Llegas y ya lo sabes todo</h3><p>Abres la app del staff: 10 de 10, horario lleno. Ves los nombres, repartidos en dos grupos de 5 (uno por entrenador), y a quién le queda una sola clase para avisarle a tiempo.</p></li>
+      <li class="rv"><time>6:10 am</time><h3>Escaneas el QR, o frenas al que no reservó</h3><p>Cada cliente muestra su QR personal. Si tiene reserva, entra. Si no, el sistema dice «sin reserva para este horario, no se puede atender». Cero discusiones; el tope se respeta.</p></li>
       <li class="rv"><time>7:00 am</time><h3>Pasas lista en un toque</h3><p>Un botón y todos quedan como «asistió». Si alguien faltó, lo marcas. Esa clase ya cuenta en su plan, sin cuentas a mano.</p></li>
-      <li class="rv"><time>12:00 pm</time><h3>Entra un pago, se activa el acceso</h3><p>Un cliente nuevo envía su comprobante. Recepción lo aprueba y, en ese instante, el cliente puede reservar. ¿Pagó en efectivo? Se le cargan las clases en dos clics.</p></li>
-      <li class="rv"><time>6:00 pm</time><h3>Miras la semana de un vistazo</h3><p>Un mapa de colores te dice qué horarios se llenan, cuáles están flojos y dónde conviene empujar. Decides con datos, no con corazonadas.</p></li>
+      <li class="rv"><time>12:00 pm</time><h3>Entra un pago, se activa el acceso</h3><p>Un cliente nuevo envía su comprobante. El dueño lo aprueba y, en ese instante, el cliente puede reservar. ¿Pagó en efectivo? Se le cargan las clases en dos clics.</p></li>
+      <li class="rv"><time>Cada lunes</time><h3>El dueño sabe a quién renovar</h3><p>Una lista de mensualidades por vencer, con días restantes y un botón para recordarle por WhatsApp. Nadie se queda sin avisar y nadie entrena sin plan.</p></li>
+      <li class="rv"><time>6:00 pm</time><h3>Organizas horarios y equipo con datos</h3><p>Un mapa de colores muestra qué horarios se llenan y cuáles están flojos. El dueño abre, cierra o cambia cupos, y asigna qué entrenador atiende cada grupo.</p></li>
     </ol></div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap"><span class="tag rv">Antes y después</span><h2 class="rv">De «¿cuántos vienen?» a <em class="s">«ya lo sé»</em></h2>
     <div class="vs"><div class="card rv"><h3>Hoy</h3><ul><li>No sabes cuántos llegarán a cada horario.</li><li>Nada frena que lleguen más de 10.</li><li>Las clases de cada cliente se llevan a mano.</li><li>Pagos y accesos van por mensajes sueltos.</li></ul></div>
     <div class="card yes rv" style="--d:.1s"><h3>Con Street FIT</h3><ul><li>Cuentas reales por horario, antes de llegar.</li><li>El sistema cierra el horario al llegar a 10.</li><li>Cada cliente tiene su saldo de clases, siempre al día.</li><li>El pago activa el acceso; si fue en efectivo, recepción carga las clases.</li></ul></div></div></div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap"><span class="tag rv">Lo que hace la app</span><h2 class="rv">Todo sobre <em class="s">tus clases</em></h2>
+  <section class="sec" style="padding-top:0"><div class="wrap"><span class="tag rv">Tu app, en la pantalla de inicio</span><h2 class="rv">Un ícono en <em class="s">cada celular</em></h2>
+    <p class="lead rv" style="margin-top:1rem">Cada cliente y cada miembro del staff instala Street FIT con un toque: sin tienda de apps, sin descargas pesadas. Queda con su ícono en la pantalla de inicio, abre a pantalla completa y funciona como una app.</p>
+    <div class="phones">
+      <div class="pwrap rv"><div class="phone" aria-hidden="true"><i class="nt2"></i><div class="scr"><div class="pn"><b>Street FIT</b>Agregada a tu pantalla de inicio</div>
+        <div class="apps"><span><i></i>Mensajes</span><span><i></i>Fotos</span><span><i></i>Mapas</span><span><i></i>Reloj</span><span><i></i>Notas</span><span class="sf"><i></i>Street FIT</span><span><i></i>Cámara</span><span><i></i>Música</span></div><div class="dock"><i></i><i></i><i></i><i></i></div></div></div>
+        <div><b>En el celular de cada cliente</b><span class="m">Reserva, ve sus clases y muestra su QR.</span></div></div>
+      <div class="pwrap rv" style="--d:.12s"><div class="phone" aria-hidden="true"><i class="nt2"></i><div class="scr"><div class="pn"><b>Street FIT · Staff</b>Lista del día lista para abrir</div>
+        <div class="apps"><span><i></i>Mensajes</span><span><i></i>Fotos</span><span><i></i>Mapas</span><span><i></i>Reloj</span><span><i></i>Notas</span><span class="sf"><em>STAFF</em><i></i>Street FIT</span><span><i></i>Cámara</span><span><i></i>Música</span></div><div class="dock"><i></i><i></i><i></i><i></i></div></div></div>
+        <div><b>En el celular del dueño y cada entrenador</b><span class="m">Lista del día, asistencia, horarios y clientes.</span></div></div>
+    </div>
+    <div class="inst rv"><button class="btn-go" type="button" id="btnInst"><span>Instalar esta demo como app</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button><p class="muted" style="font-size:.85rem">Pruébalo en tu celular: en Android aparece «Instalar app»; en iPhone, Compartir → «Agregar a inicio». Así se vería en el de cada cliente. El ícono y el nombre los definimos con ustedes.</p></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap"><span class="tag rv">Lo que hace la app</span><h2 class="rv">Todo para <em class="s">controlar tu gimnasio</em></h2>
     <div class="feats">
-      <div class="card spot rv"><span class="ico"><svg class="ic"><use href="#i-sun"/></svg></span><h3>Cupos en vivo</h3><p>Lo que reserva un cliente aparece al instante en tu panel, en otra pestaña o en otro celular.</p></div>
-      <div class="card spot rv" style="--d:.06s"><span class="ico"><svg class="ic"><use href="#i-check"/></svg></span><h3>Tope de 10 por horario</h3><p>Cuando se llena, se cierra. Sin reserva no se atiende.</p></div>
-      <div class="card spot rv" style="--d:.12s"><span class="ico"><svg class="ic"><use href="#i-kb"/></svg></span><h3>Conteo de clases</h3><p>Cada cliente sabe cuántas le quedan, y tú ves quién está por quedarse sin ellas.</p></div>
-      <div class="card spot rv" style="--d:.18s"><span class="ico"><svg class="ic"><use href="#i-bb"/></svg></span><h3>Pago que activa el acceso</h3><p>El cliente paga, recepción valida y reserva. O carga las clases a mano si pagó de otra forma.</p></div>
-      <div class="card spot rv" style="--d:.24s"><span class="ico"><svg class="ic"><use href="#i-mob"/></svg></span><h3>Lista y asistencia</h3><p>Grupos A y B, «asistió», «no vino», pasar lista de un toque y copiar la lista.</p></div>
-      <div class="card spot rv" style="--d:.3s"><span class="ico"><svg class="ic"><use href="#i-moon"/></svg></span><h3>Semana de un vistazo</h3><p>Un mapa de colores con la ocupación de cada horario, más alertas de horarios llenos o flojos.</p></div>
+      <div class="card spot rv"><span class="ico"><svg class="ic"><use href="#i-sun"/></svg></span><h3>Cupos en vivo</h3><p>Lo que reserva un cliente aparece al instante en la pantalla del dueño y del staff, en otro celular o pestaña.</p></div>
+      <div class="card spot rv" style="--d:.06s"><span class="ico"><svg class="ic"><use href="#i-check"/></svg></span><h3>Horarios a tu medida</h3><p>El dueño abre o cierra cada horario y cambia sus cupos (de 4 a 12). El tope se respeta solo.</p></div>
+      <div class="card spot rv" style="--d:.12s"><span class="ico"><svg class="ic"><use href="#i-mob"/></svg></span><h3>Equipo organizado</h3><p>Asigna qué entrenador atiende cada grupo de cada horario, y mira quién tiene más carga.</p></div>
+      <div class="card spot rv" style="--d:.18s"><span class="ico"><svg class="ic"><use href="#i-kb"/></svg></span><h3>Mensualidades al día</h3><p>Quién vence esta semana, quién ya venció y a quién le quedan pocas clases, con recordatorio por WhatsApp.</p></div>
+      <div class="card spot rv" style="--d:.24s"><span class="ico"><svg class="ic"><use href="#i-bb"/></svg></span><h3>QR por cada cliente</h3><p>Cada socio tiene su pase personal. En la puerta se escanea y el sistema confirma si tiene reserva.</p></div>
+      <div class="card spot rv" style="--d:.3s"><span class="ico"><svg class="ic"><use href="#i-moon"/></svg></span><h3>Pago que activa el acceso</h3><p>El cliente paga, el dueño valida y puede reservar. Si pagó de otra forma, se le cargan las clases a mano.</p></div>
+      <div class="card spot rv" style="--d:.36s"><span class="ico"><svg class="ic"><use href="#i-check"/></svg></span><h3>Lista y asistencia</h3><p>Grupos A y B, «asistió», «no vino», pasar lista de un toque y copiar la lista.</p></div>
+      <div class="card spot rv" style="--d:.42s"><span class="ico"><svg class="ic"><use href="#i-sun"/></svg></span><h3>Conteo de clases</h3><p>Cada cliente sabe cuántas le quedan; el staff ve quién está por quedarse sin ellas.</p></div>
     </div></div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap"><span class="tag rv">Pruébalo en 3 minutos</span><h2 class="rv">Tú eres <em class="s">el entrenador</em></h2>
     <div class="try">
-      <div class="card rv"><span class="n">1</span><p><b>Reserva como cliente.</b> Entra, elige a <b>Camila</b> y toma un horario. Mira cómo se descuenta su clase.</p><button class="btn-go" type="button" data-v="cliente"><span>Ir a reservar</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
-      <div class="card rv" style="--d:.1s"><span class="n">2</span><p><b>Míralo en tu panel.</b> El cupo subió y Camila ya está en la lista. Pasa lista y prueba el control de puerta con alguien sin reserva.</p><button class="btn-go" type="button" data-v="panel"><span>Ir al panel</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
-      <div class="card rv" style="--d:.2s"><span class="n">3</span><p><b>Activa a un cliente nuevo.</b> Con <b>Mateo (sin pago)</b> envía un comprobante; en el panel, como administración, apruébalo y mira cómo se habilita.</p><button class="btn-go" type="button" data-v="cliente"><span>Probar con Mateo</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+      <div class="card rv"><span class="n">1</span><p><b>Reserva como cliente.</b> En la pantalla del cliente elige a <b>Camila</b> y toma un horario. Mira su QR y cómo se descuenta su clase.</p><button class="btn-go" type="button" data-v="cliente"><span>Ir a reservar</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+      <div class="card rv" style="--d:.1s"><span class="n">2</span><p><b>Míralo como staff.</b> En la pantalla del dueño y staff, el cupo subió y Camila está en la lista. Pasa lista y escanea su QR en la puerta.</p><button class="btn-go" type="button" data-v="panel"><span>Ir al panel</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+      <div class="card rv" style="--d:.2s"><span class="n">3</span><p><b>Activa a un cliente nuevo.</b> Con <b>Mateo (sin pago)</b> envía un comprobante; como dueño, apruébalo y mira cómo se habilita.</p><button class="btn-go" type="button" data-v="cliente"><span>Probar con Mateo</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
+      <div class="card rv" style="--d:.3s"><span class="n">4</span><p><b>Toma el control como dueño.</b> Entra como dueño: cierra un horario o cambia sus cupos, asigna entrenadores, mira las mensualidades por vencer y abre el QR de un cliente.</p><button class="btn-go" type="button" data-v="panel" data-owner-go><span>Entrar como dueño</span><i><svg class="ic"><use href="#i-arw"/></svg></i></button></div>
     </div>
     <div class="cta-band rv"><h2>Tus clientes reservan. <em class="s">Tú entrenas.</em></h2><p>Lo demás —cupos, clases, pagos y asistencia— lo lleva el sistema. Todo lo que pruebes aquí se guarda solo en tu navegador.</p><button class="ghostgo" style="color:#fff;border-color:rgba(255,255,255,.4)" type="button" data-reset>Restablecer demo</button></div>
     <section class="card" style="margin-top:1.4rem"><h2 class="h2s">Pendiente por confirmar</h2><p class="muted">[CONFIRMAR] precios vigentes (la presentación lista Grupales $55, Individualizado $130 y 1 a 1 $180 sin IVA; la tabla de clases, otros valores) · días abiertos (se asumió lunes a sábado) · clases incluidas en «Todos los días» (se asumió 26) · datos de transferencia y medios de pago · política de cancelación (se asumió hasta 2 h antes) · cómo se reparte «hasta 5 por entrenador» con 10 cupos · foto y logo definitivos.</p></section>
@@ -375,21 +451,44 @@ body{background:var(--bg)}
 <!-- ========== PANEL ========== -->
 <div class="view" id="v-panel" hidden><main class="wrap app">
   <header style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
-    <div><p class="tag">Lo que ves tú · datos de ejemplo</p><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Panel <em class="s">Street FIT</em></h1></div>
-    <div class="roles" role="group" aria-label="Entrar como"><button class="btn btn--ghost" data-role="entrenador" aria-pressed="true" type="button">Entrar como entrenador</button><button class="btn btn--ghost" data-role="admin" aria-pressed="false" type="button">Entrar como administración</button></div></header>
-  <div class="card toolbar"><span class="tag">Día</span><div class="days" id="pdays"></div></div>
-  <section class="kpis" id="kpis" aria-label="Resumen del día"></section>
-  <section class="card"><div class="dhead"><div><h2 class="h2s" style="margin:0">Semana de un vistazo</h2><p class="sub2">Reservas por horario. Toca una casilla para ver esa clase.</p></div></div>
-    <div class="hmw" style="margin-top:.9rem"><div class="hm" id="hm"></div></div>
-    <div class="legend" aria-hidden="true"><span><i style="background:#EAF4FA"></i>0–3</span><span><i style="background:#BFE4F5"></i>4–6</span><span><i style="background:#7CC8EB"></i>7–8</span><span><i style="background:#F5C75A"></i>9</span><span><i style="background:#F28B82"></i>10 · lleno</span></div></section>
-  <div class="dash"><section class="card" id="agenda"></section><section class="card" id="detalle"></section></div>
-  <section class="alerts" id="alertas"></section>
-  <section class="card" id="buscar"><h2 class="h2s" style="margin:0">Clientes y sus clases</h2><p class="sub2" id="btSub"></p>
-    <label class="sr-only" for="bt">Buscar cliente</label><input id="bt" placeholder="Buscar cliente por nombre…" style="margin-top:.8rem;max-width:360px"><div class="fichas" id="btRes"></div></section>
-  <section class="lock card" id="lock" hidden><b>Pagos e ingresos son de administración</b><span>Los entrenadores ven horarios, listas, clases de cada cliente y asistencia. Los pagos y las cargas de clases las gestiona recepción.</span></section>
-  <section class="card" data-admin id="pagos"></section>
-  <section class="card" data-admin id="clientes"><h2 class="h2s">Cargar clases y pagos <span class="muted" style="font:400 .8rem var(--f);text-transform:none" id="cliN"></span></h2><label class="sr-only" for="bq">Buscar cliente</label><input id="bq" placeholder="Buscar cliente…" style="margin-bottom:.8rem;max-width:320px"><div class="tbl" id="bqRes"></div></section>
-  <section class="card" data-admin><h2 class="h2s">Asistentes por día · últimos 14 días <span class="muted" style="font:400 .8rem var(--f);text-transform:none">(ejemplo)</span></h2><div class="chart" id="chart" role="img" aria-label="Asistentes por día"></div></section>
+    <div><p class="tag">Pantalla del dueño y staff · datos de ejemplo</p><h1 style="font-size:clamp(2rem,6vw,3.2rem)">Panel <em class="s">Street FIT</em></h1></div>
+    <div class="roles" role="group" aria-label="Entrar como"><button class="btn btn--ghost" data-role="entrenador" aria-pressed="true" type="button">Entrar como entrenador (staff)</button><button class="btn btn--ghost" data-role="dueno" aria-pressed="false" type="button">Entrar como dueño</button></div></header>
+  <nav class="ptabs" id="ptabs" aria-label="Secciones del panel"></nav>
+
+  <div class="pview" data-ptab="hoy">
+    <div class="card toolbar"><span class="tag">Día</span><div class="days" id="pdays"></div></div>
+    <section class="kpis" id="kpis" aria-label="Resumen del día"></section>
+    <section class="card"><div class="dhead"><div><h2 class="h2s" style="margin:0">Semana de un vistazo</h2><p class="sub2">Reservas por horario. Toca una casilla para ver esa clase.</p></div></div>
+      <div class="hmw" style="margin-top:.9rem"><div class="hm" id="hm"></div></div>
+      <div class="legend" aria-hidden="true"><span><i style="background:#EAF4FA"></i>menos de 40%</span><span><i style="background:#BFE4F5"></i>40–69%</span><span><i style="background:#7CC8EB"></i>70–89%</span><span><i style="background:#F5C75A"></i>90–99%</span><span><i style="background:#F28B82"></i>lleno</span></div></section>
+    <div class="dash"><section class="card" id="agenda"></section><section class="card" id="detalle"></section></div>
+    <section class="alerts" id="alertas"></section>
+  </div>
+
+  <div class="pview" data-ptab="horarios">
+    <section class="card" id="horarios"></section>
+    <section class="card" id="insights"></section>
+    <section class="card"><h2 class="h2s">Asistentes por día · últimos 14 días <span class="muted" style="font:400 .8rem var(--f);text-transform:none">(ejemplo)</span></h2><div class="chart" id="chart" role="img" aria-label="Asistentes por día"></div></section>
+  </div>
+
+  <div class="pview" data-ptab="equipo">
+    <section class="card" id="equipo"></section>
+    <section class="card" id="asignar"></section>
+  </div>
+
+  <div class="pview" data-ptab="clientes">
+    <section class="card" id="vencer" data-owner></section>
+    <section class="card" id="buscar"><h2 class="h2s" style="margin:0">Clientes y sus clases</h2><p class="sub2" id="btSub"></p>
+      <label class="sr-only" for="bt">Buscar cliente</label><input id="bt" placeholder="Buscar cliente por nombre…" style="margin-top:.8rem;max-width:360px"><div class="fichas" id="btRes"></div></section>
+    <section class="lock card" id="lock" hidden><b>Mensualidades, pagos y cargas son del dueño</b><span>El staff ve horarios, listas, clases de cada cliente y asistencia. Cargar clases, validar pagos y ver ingresos lo hace el dueño.</span></section>
+    <section class="card" data-owner id="clientes"><h2 class="h2s">Cargar clases · todos los clientes <span class="muted" style="font:400 .8rem var(--f);text-transform:none" id="cliN"></span></h2><label class="sr-only" for="bq">Buscar cliente</label><input id="bq" placeholder="Buscar cliente…" style="margin-bottom:.8rem;max-width:320px"><div class="tbl" id="bqRes"></div></section>
+  </div>
+
+  <div class="pview" data-ptab="pagos">
+    <section class="card" id="pagos"></section>
+    <section class="card" id="pagosRes"></section>
+  </div>
+
   <p class="muted"><button class="btn btn--ghost" data-reset type="button">Restablecer demo</button></p>
   <p class="foot">Esta demo ya mide: clics, solicitudes y qué sección se usa más (GA4 y Clarity). · <b>Preparada por 33r</b></p>
 </main></div>
@@ -398,11 +497,12 @@ body{background:var(--bg)}
   <label>Plan<select id="dcPlan"></select></label>
   <label>Forma de pago<select id="dcMet"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select></label>
   <div class="row"><button class="btn btn--ghost" value="x" type="button" id="dcNo">Cancelar</button><button class="btn" type="submit">Cargar clases</button></div></form></dialog>
+<dialog class="dlg" id="dQR"><div id="qrBody"></div></dialog>
 <dialog class="dlg" id="dSug"><div><h3>Sugerir un cambio</h3><textarea id="sugT" rows="4" placeholder="Ej.: quiero un horario más a las 5 am" aria-label="Tu sugerencia"></textarea><p class="muted" style="font-size:.85rem" id="sugM"></p><div class="row"><button class="btn btn--ghost" type="button" id="sugX">Cerrar</button><button class="btn" type="button" id="sugC">Copiar texto</button></div></div></dialog>
 
 <script>
 window.DEMO={slug:'street-fit',negocio:'Street FIT',whatsapp:''/* [CONFIRMAR] número que recibe sugerencias */};
-const K='streetfit_demo_v1',CAP=10;
+const K='streetfit_demo_v2',CAP=10;
 const SLOTS=['6–7 am','7–8 am','8–9 am','9–10 am','4–5 pm','5–6 pm','6–7 pm','7–8 pm'];
 const PLANES={p8:{g:'Personalizadas',n:'8 días / mes',p:80,c:8},p12:{g:'Personalizadas',n:'12 días / mes',p:105,c:12},pt:{g:'Personalizadas',n:'Todos los días',p:130,c:26},
  u8:{g:'Uno a uno',n:'8 días / mes',p:125,c:8},u12:{g:'Uno a uno',n:'12 días / mes',p:175,c:12},ut:{g:'Uno a uno',n:'Todos los días',p:250,c:26}};
@@ -428,7 +528,7 @@ function seed(){
   while(cl.length<80){const nm=N[(i*7+Math.floor(i/40))%N.length]+' '+I[(i*5+Math.floor(i/3))%I.length]+'.';i++;if(used.has(nm))continue;used.add(nm);
     const k=keys[Math.floor(R()*keys.length)],c=PLANES[k].c,n=cl.length;let clases=1+Math.floor(R()*c),pago='ok';
     if(n>=77)pago='pendiente',clases=0;else if(n>=74)clases=0;
-    cl.push({id:'c'+(n+1),nombre:nm,plan:k,clases,pago,vence:iso(addD(hoy,3+Math.floor(R()*26)))})}
+    cl.push({id:'c'+(n+1),nombre:nm,plan:k,clases,pago,vence:iso(addD(hoy,(n>=74&&n<77)?-(2+(n-74)*3):3+Math.floor(R()*26)))})}
   cl[75].pago='revision';cl[76].pago='revision';
   const pool0=cl.filter(c=>c.pago==='ok'&&c.clases>0&&!['c1','c2','c3'].includes(c.id)),res=[];let rid=0;
   DIAS.forEach((f,di)=>{const occ=di===0?[10,8,4,3,5,9,10,6]:SLOTS.map(()=>Math.min(10,2+Math.floor(R()*9)));
@@ -437,9 +537,10 @@ function seed(){
   for(let j=0;j<30;j++){const c=cl[3+Math.floor(R()*70)];pagos.push({id:++pid,cid:c.id,plan:c.plan,monto:PLANES[c.plan].p,metodo:['Efectivo','Transferencia','Efectivo','Tarjeta'][j%4],estado:'aprobado',fecha:iso(new Date(hoy.getFullYear(),hoy.getMonth(),1+Math.floor(R()*mes)))})}
   [75,76].forEach(x=>pagos.push({id:++pid,cid:cl[x].id,plan:cl[x].plan,monto:PLANES[cl[x].plan].p,metodo:'Transferencia',estado:'por validar',fecha:iso(hoy)}));
   const hist=Array.from({length:13},(_,j)=>38+Math.floor(R()*24)-(j%6===5?12:0));
-  return{seed:DIAS[0],clientes:cl,reservas:res,pagos,hist,rid,pid};
+  const cfg={slots:SLOTS.map(()=>({on:true,cap:10})),team:[{id:'t1',nombre:'Andrés M.'},{id:'t2',nombre:'Lucía P.'},{id:'t3',nombre:'Kevin R.'},{id:'t4',nombre:'Daniela S.'}],asg:[['t1','t2'],['t1','t2'],['t1','t2'],['t1','t2'],['t3','t4'],['t3','t4'],['t3','t4'],['t3','t2']]};
+  return{seed:DIAS[0],clientes:cl,reservas:res,pagos,hist,rid,pid,cfg};
 }
-let buscaT='';let S,flash=null,cur='c1',dCli=DIAS[0],dPan=DIAS[0],role='entrenador',selSlot=0,gateMsg=null,busca='',lastPago=null;
+let buscaT='',ptab='hoy',vf='todos';let S,flash=null,cur='c1',dCli=DIAS[0],dPan=DIAS[0],role='entrenador',selSlot=0,gateMsg=null,busca='',lastPago=null;
 function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&j.seed===DIAS[0])return j}catch(_){}return null}
 let bc=null;try{bc=new BroadcastChannel(K)}catch(_){}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}try{bc&&bc.postMessage(1)}catch(_){}}
@@ -447,12 +548,18 @@ S=load()||seed();save();
 const sync=()=>{const n=load();if(n){S=n;renderAll()}};
 if(bc)bc.onmessage=sync;addEventListener('storage',e=>{if(e.key===K)sync()});
 
+const QR=["/nP8F1BuiLt09durrsEJB/qv4AwAqkiUR6ibzcZrO5yrcIBBk/ij8Ehguoq90aqurbMEuK/tbYA=", "/nP8E9BumLt0ldulrsFRB/qv4AgAlt0CTqiajOOZnwX1cIBj2/lq0FRguk4t1jjulbMEso/sSQA=", "/gv8F1BulLt0JduvrsEJB/qv4AwAqkiWL6iplcdxO5t/cIBRk/gj8Exguqq906quvbME+a/rbYA=", "/jP8FpBuhrt0hduprsEZB/qv4AwAqkiVAKiHtcaLu5vrcIBBk/mj8ERguoq90aquvbMEOq/pfYA=", "/uv8EdBumLt1ddurrsFlB/qv4BgAi+/Mx3PL0xy4crHzOYBMJ/vOUEjyuu4t0nHug2kEcY/tNIA=", "/iv8ElBuort1ZdurrsFVB/qv4B8AvivhQEs71SQbg3+xSABfq/it0FPuusk110kutVEEQ0/pRQA=", "/jP8FxBukrt05dutrsEJB/qv4AwAqkiTCaiUvccwO5K1cIBxk/gj8Ehguuq90qqupbMEea/pfYA=", "/gP8FFBujrt0pdurrsE5B/qv4AAAqgiX7aigvcbiO5bxcIBxk/ij8EBguuq90qquvbMEuq/vZYA=", "/nv8FdBuhrt0FdurrsEpB/qv4AAAqgiTjKiB7cZDu5h7cIBRk/mj8Ehguqq906qutbMEuK/pZYA=", "/iv8ENBupLt15dusrsF5B/qv4BgAvnPhrvs28sRLPn2+kAB0q/lV0FQtuvU11vUuutEEfE/qlQA=", "/tP8EdBuiLt1lduursF5B/qv4BcAi9fIZcP8jP07z7nw4YB3J/u2UEsRupIt083ulOkEjY/u5IA=", "/mP8E1BuvLt1RduursFJB/qv4BgAvhPgzvsMisW5PnaykABkq/lV0Fg9uvU11/UuqtEE/E/ulQA=", "/mv8FlBuvrt1hdugrsEJB/qv4BgAgvZzTOdl+sXxPHM7/YBkK/lV0ExsulU10v0uh2cE/k/ulQA=", "/iv8EtBukLt0hdukrsFNB/qv4AsAluUCLBiRywN5IgmyqIBo2/iS0F+junMt1oTumjMEjY/riQA=", "/kP8FhBurrt1ddumrsEJB/qv4BwAgvZ3hudkysTyPH+1/YB0K/lV0Eh8uhQ10/0uj2cE/k/slQA=", "/mP8FFBujLt0JdusrsE1B/qv4A8AqhCTTBi5+ibCBpK+qIBqk/jb8EOzute90xauqjMERK/urYA=", "/lv8F1Bujrt0JduqrsEVB/qv4AcAqnCRCRiQiiaqhpHsqIBKk/jb8EuTuve90BauqjMExK/urYA=", "/tv8F5Bulrt1ZdunLsE9B/qv4BsAtzpeafso5B6JZR5ukABZH/rjEFAtug7d15iustEECp/uTgA=", "/gP8FpBulrt0VduqrsElB/qv4AsAqlCSBBiimibZBp6yqIBak/jb8EuDupY90xauqjMEBK/urYA=", "/kv8FZBuiLt0tduursElB/qv4AsAqhCRjxirwiZ6hpduqIBKk/lb8Eujuva90RauujMEB6/srYA=", "/iP8FFBusrt1RdumrsEpB/qv4BgAgpZ0JedMisW4vHFp/YBEK/jV0Ex8ujU10P0uj2cEPU/qlQA=", "/mP8EtBuqLt1JduqrsFZB/qv4BgAvhPmx/sfgsQCvn/skABUq/jV0FQ9upU11PUustEEv0/ulQA=", "/lv8EdBuqrt1JdusrsF5B/qv4BAAvnPkgvs28sRqPny+kAB0q/jV0FwdurU11/UustEEP0/ulQA=", "/nv8FJBuuLt1FdukrsE5B/qv4BQAgpZzyudessUhPHW5/YBkK/jV0ExculQ10/0ul2cEPU/slQA=", "/kP8F5Buurt1FduirsEZB/qv4BwAgvZxj+d3wsVJvHbr/YBEK/jV0ER8unQ10P0ul2cEvU/slQA=", "/jP8FxBuoLt1tdumrsEJB/qv4BQAgvZyqudkysTTPH61/YB0K/jV0EBMulQ10v0uh2cEvU/olQA=", "/lv8FtBumrt0RduursEFB/qv4AcAqnCXABiDgicRBpiyqIB6k/lb8EeTupe90xausjMEh6/urYA=", "/tv8FhBugrt1BdujLsEtB/qv4BsAtzpYYPs77B8y5RcwkABpH/tjEFwtum7d1JiuqtEESZ/uTgA=", "/gP8FxBugrt0NduursE1B/qv4AsAqlCUDRixkidihpfsqIBqk/lb8EeDuvY90BausjMER6/urYA=", "/lP8ENBuuLt1NduorsF5B/qv4BgAvnPjxvsEqsVRPnpqkABkq/nV0FAtutU11PUuqtEEPU/slQA=", "/gv8FxBugrt0BduorsEVB/qv4AMAqnCXqxij4iazhpq2qIBKk/hb8EuDupa90xausjMEha/qrYA=", "/tv8EVBujrt15duursFpB/qv4B8Ai9fJKMPd3P27T7Z64YBXJ/s2UEshupIt083ulOkEzI/s5IA=", "/kP8FJBumrt0pduqrsElB/qv4AMAqhCWyxiZmidBhpG6qIBak/hb8EeTupa90hauojMEBa/urYA=", "/lP8F9BuiLt0VduqrsEFB/qv4A8AqnCQRBix2iYqBp5mqIBqk/hb8Eujuve90BauqjMEha/srYA=", "/jv8FhBusrt1pduirsEJB/qv4BwAgvZ17udWksXoPHhh/YBkK/nV0Ex8ujQ10f0un2cEv0/qlQA=", "/nv8EJBuqLt1xduursF5B/qv4BwAvnPnDPsFmsRSPnbkkAB0q/nV0FQ9upQ11fUuotEEPU/ulQA=", "/iP8F1Bukrt09duursEVB/qv4AcAqnCTYRii0iewhpY4qIBak/hb8E+Tute90hauujMEha/orYA=", "/hP8F1BusLt1ddumrsEpB/qv4BgAgtZ1xud3isQBPH9h/YBEK/nV0EhcunW10P0uj2cEf0/ulQA=", "/hv8ElBusrt1tduorsFpB/qv4BgAvjPmRPse+sRJPnrokABEq/nV0FwNutW11fUuotEEfU/ulQA=", "/gv8ENBulrt0pduirsFtB/qv4A8AloUGwRi2+wNooglwqIBo2/mS0FujujIt1oTukjMEj4/pmQA=", "/mP8FBBuqLt1VdugrsEpB/qv4BgAgpZza+dD+sTjvH93/YB0K/hV0Ex8ulU10/0uh2cE/E/uhQA=", "/iP8EpBusrt1NdusrsFZB/qv4BgAvhPhifsQ8sVZvnHykABkq/hV0FQ9uvU11/UuutEEfk/qhQA=", "/pv8F1Buirt1NdunLsENB/qv4BsAtxpbzPsUtB6D5RKgkABpH/vjEFwdug5d15iuutEESJ/sXgA=", "/gv8EtBuort1xduqrsFZB/qv4BwAvhPlQ/sRwsRavn18kAB0q/hV0FAturQ11vUustEEfk/ohQA=", "/rP8FxBumrt1xduhLsENB/qv4B8AtxpfBvsVhB+A5R4ukAB5H/vjEFgNuk9d1piustEESJ/uXgA=", "/iP8FZBugrt0VduursElB/qv4A8AqhCSCxilgiYihpX+qIBqk/nb8E+zute90xauujMExq/qvYA=", "/kv8FFBuuLt1pdumrsEpB/qv4BwAgpZ3oedCysXgvHP5/YBkK/hV0EhsuhQ10v0uj2cE/E/shQA=", "/pv8FlBumLt1FdulLsEtB/qv4BsAtzpfLvs0nB5p5RkukABZH/vjEFwtug7d15iuotEEiJ/qXgA=", "/kP8F1BumLt0JduorsE1B/qv4AsAqlCTQxi+4iY5hpnyqIBak/nb8EeDupY90xauujMEhq/qvYA=", "/pP8FlBumLt1JdujLsENB/qv4BMAtxpciPsm7B+45RR0kAB5H/rjEFAtum5d1JiuotEESp/uXgA=", "/hv8FZBuoLt15dugrsE5B/qv4BgAgpZ3CudiqsRCPHH9/YBUK/lV0ER8uhU10v0uj2cE/k/ohQA=", "/tv8FdBugLt1hduhLsE9B/qv4BMAt3pd6PsclB5K5R94kABpH/rjEFw9um5d1ZiustEEyp/qXgA=", "/uP8FtBugrt1hdunLsEdB/qv4BsAtxpfrfs15B4iZRwqkABJH/rjEFQduk5d1piustEESp/qXgA=", "/kP8FVBuqrt1tduirsEpB/qv4BQAgpZw5edwksTbvHUt/YB0K/lV0ERcunQ10f0ul2cE/k/uhQA=", "/nv8FlBuqLt1tdukrsEJB/qv4BwAgvZyoOdZ4sSzPHZ//YBUK/lV0Ex8ulQ10v0ul2cEfk/uhQA=", "/lv8FBBuirt05duursE1B/qv4A8AqhCWahiE0iaDBpt0qIBKk/jb8Eezupe90hausjMExK/svYA=", "/jP8FdBusLt1FdumrsE5B/qv4BwAgpZzwOdjmsVBPH1z/YBEK/lV0EBsulQ10/0uh2cE/k/qhQA=", "/lP8FxBuqrt1ZdugrsEpB/qv4BgAgtZyiOd4+sVaPHF//YB0K/lV0EhcuhW10/0uh2cEvk/qhQA=", "/lv8EhBuqLt1pduursFpB/qv4BgAvjPhCvsRisUSPnT2kAB0q/lV0FwNurW11vUuqtEEvE/qhQA=", "/hP8ERButrt1RduqrsFpB/qv4BgAvnPigfsY0sWxvn0qkABkq/jV0FwtutU11PUuutEEv0/ohQA=", "/qv8FNBujrt1RduhLsE9B/qv4BsAt3pYxPsclB5r5R54kABpH/tjEFQNui5d1JiuutEEiZ/uXgA=", "/jv8FlBulrt01duursEVB/qv4AsAqnCVyRiskifJhpWoqIB6k/lb8EOzura90RausjMEB6/qvYA=", "/uP8F1Bulrt15dujLsENB/qv4BsAtxpZpPsm7B+Z5RV0kAB5H/tjEFgdui5d1ZiuqtEECZ/qXgA=", "/kP8FNBuvrt11dumrsE5B/qv4BQAgpZ27OdjmsVgPHxz/YBEK/jV0EhcuhQ10v0uj2cEvU/uhQA=", "/iv8FRBuhLt0JduursE1B/qv4AcAqhCTRhiE0iaiBpp0qIBKk/lb8E+Dute90xauujMEh6/ovYA=", "/lv8FZBunrt0hduqrsElB/qv4A8AqhCQYxiX2ic4hpIqqIB6k/lb8Euzuve90RauqjMEh6/svYA=", "/jP8FFBupLt1dduirsEpB/qv4BwAgpZ1yedwksT6vHQt/YB0K/jV0ExsujQ10P0un2cEvU/qhQA=", "/uP8FlBuhLt1xduhLsEtB/qv4BsAtzpdRvsGxB9z5R76kABJH/tjEFgtui7d1ZiustEEyZ/sXgA=", "/tv8FVBuhrt1xdunLsENB/qv4BMAt1pfA/svtB8bZR2okABpH/tjEFANug7d1piustEESZ/sXgA=", "/tv8EtBusrt0ZduhrsFdB/qv4AEAo0EqYrIi73IwrDV7/YBgO/sOsE0JuiPt07wuv2cELw/t6IA=", "/jP8F1BuhLt0xduqrsEVB/qv4AMAqnCSjRieyibyhpN8qIBqk/hb8E+Duta90hauqjMEBa/ovYA=", "/kP8EtBumrt0ZdukrsFNB/qv4A8AluUBqBifiwMhIgsiqIBI2/gS0FuzulIt1ITumjMETI/tmQA=", "/hv8EBBupLt1VduursFpB/qv4BAAvnPlxfsqisSKvnv+kAB0q/nV0FAdurU11/UuotEEvU/qhQA=", "/jv8FVButrt1ZdumrsEpB/qv4BQAgpZyjedCysXBvHL5/YBkK/nV0EBculQ10/0uh2cEv0/ohQA=", "/lP8FJBujLt0lduursElB/qv4AcAqhCXJxilgiYDhpT+qIBqk/hb8EeDupe90hausjMEha/uvYA=", "/kP8ENBurrt1BdusrsF5B/qv4BwAvnPiKvs4ssQTPn8ukABUq/nV0FA9utQ11PUuutEEvU/shQA=", "/kv8FdBurLt1xduirsE5B/qv4BwAgpZxqOdRwsRbPHqn/YBUK/nV0ERsunQ10f0ul2cEv0/shQA=", "/pv8F9BujLt1dduhLsE9B/qv4BsAtzpZJ/snlB/SZRBwkABpH/pjEFAtum7d1JiuutEEy5/qXgA=", "/kP8FtBujLt0RdusrsElB/qv4AsAqlCVShit6ieCBpCsqIBqk/hb8EuDuvY90BauojMExa/qvYA=", "/jv8FxBumrt0hduqrsEFB/qv4AcAqlCULBiDuidIBpRqqIBKk/jb8E+juva90RausjMERq/upYA="];
+const HOY=new Date();HOY.setHours(12,0,0,0);
 /* ---- Reglas ---- */
+const capOf=s=>S.cfg.slots[s].cap,abierto=s=>S.cfg.slots[s].on;
+const totCap=()=>SLOTS.reduce((a,_,s)=>a+(abierto(s)?capOf(s):0),0);
+const nameT=id=>(S.cfg.team.find(t=>t.id===id)||{nombre:'—'}).nombre;
+const diasA=c=>Math.round((new Date(c.vence+'T12:00')-HOY)/864e5);
 const C=id=>S.clientes.find(c=>c.id===id);
 const acceso=c=>c.pago==='ok'&&c.clases>0;
 const lista=(f,s)=>S.reservas.filter(r=>r.fecha===f&&r.slot===s&&r.estado!=='cancelada');
 const delDia=(cid,f)=>S.reservas.find(r=>r.cid===cid&&r.fecha===f&&r.estado!=='cancelada');
-function reservar(cid,f,s){const c=C(cid);if(!acceso(c)||delDia(cid,f)||lista(f,s).length>=CAP)return false;
+function reservar(cid,f,s){const c=C(cid);if(!acceso(c)||!abierto(s)||delDia(cid,f)||lista(f,s).length>=capOf(s))return false;
   S.reservas.push({id:++S.rid,cid,fecha:f,slot:s,estado:'reservada'});c.clases--;flash={f,s};save();track('reserva',{slot:s});renderAll();return true}
 function cancelar(id){const r=S.reservas.find(x=>x.id===id);if(!r||r.estado!=='reservada')return;r.estado='cancelada';C(r.cid).clases++;save();renderAll();toast('Reserva cancelada. Tu clase volvió a tu saldo.')}
 function marcar(id,e){const r=S.reservas.find(x=>x.id===id);if(r){r.estado=e;save();renderAll()}}
@@ -460,100 +567,146 @@ function activar(cid,plan){const c=C(cid);c.plan=plan;c.clases+=PLANES[plan].c;c
 function cargar(cid,plan,met){activar(cid,plan);S.pagos.push({id:++S.pid,cid,plan,monto:PLANES[plan].p,metodo:met,estado:'aprobado',fecha:iso(new Date())});save();track('carga_clases',{met});renderAll()}
 function comprobante(cid,plan){const c=C(cid);c.plan=plan;c.pago='revision';S.pagos.push({id:++S.pid,cid,plan,monto:PLANES[plan].p,metodo:'Transferencia',estado:'por validar',fecha:iso(new Date())});save();track('comprobante',{plan});renderAll()}
 function decidir(pid,ok){const p=S.pagos.find(x=>x.id===pid);if(!p)return;if(ok){p.estado='aprobado';activar(p.cid,p.plan)}else{p.estado='rechazado';C(p.cid).pago='pendiente'}save();renderAll()}
-function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.classList.add('out'),2600);setTimeout(()=>t.remove(),3100)}
-const barCls=n=>n>=CAP?'fu':n>=8?'hi':'';
+function toast(m,ms){ms=ms||2600;const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.classList.add('out'),ms);setTimeout(()=>t.remove(),ms+500)}
+const barCls=(n,s)=>{const c=capOf(s);return n>=c?'fu':n/c>=.8?'hi':''};
 
 /* ---- Cliente ---- */
 const ini=n=>n.replace('.','').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
 const AVC=['#1d4f66','#245f7a','#7a6a3d','#3a4a55','#2a6f6b','#5b4a6e','#6b3f3f'];
 const avc=id=>AVC[parseInt(id.slice(1),10)%AVC.length];
 const ico=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
-const rcol=n=>n>=CAP?'var(--bad)':n>=8?'var(--warn)':'var(--brand)';
+const rcol=(n,s)=>{const c=capOf(s);return n>=c?'var(--bad)':n/c>=.8?'var(--warn)':'var(--brand)'};
 let animRings=true;
+function qrSvg(id,px){const n=parseInt(id.slice(1),10)-1,b=atob(QR[n]);let bits='';for(let i=0;i<b.length;i++)bits+=b.charCodeAt(i).toString(2).padStart(8,'0');let d='';for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(bits[y*21+x]==='1')d+=`M${x+4} ${y+4}h1v1h-1z`;
+  return`<svg class="qr" viewBox="0 0 29 29" width="${px}" height="${px}" role="img" aria-label="Código QR de ${esc(C(id).nombre)}" shape-rendering="crispEdges"><rect width="29" height="29" fill="#fff"/><path d="${d}" fill="#0B1117"/></svg>`}
 function renderWho(){const ids=['c1','c2','c3'],tx={c1:['Camila','con clases'],c2:['Mateo','sin pago'],c3:['Valeria','sin clases']};
   $('#who').innerHTML='<span class="tag">Probar como</span><div class="seg" role="group" aria-label="Probar como">'+ids.map(i=>`<button type="button" data-who="${i}" aria-pressed="${cur===i}"><span class="av" style="--c:${avc(i)}">${ini(C(i).nombre)}</span><span>${tx[i][0]} <small>${tx[i][1]}</small></span></button>`).join('')+'</div>'}
-function slotCard(f,s,ok,mia){const L=lista(f,s).sort((a,b)=>a.id-b.id),n=L.length,full=n>=CAP,mine=mia&&mia.slot===s,left=CAP-n,fl=flash&&flash.f===f&&flash.s===s,t=SLOTS[s].split(' ');
+function slotCard(f,s,ok,mia){const on=abierto(s),cap=capOf(s),L=lista(f,s).sort((a,b)=>a.id-b.id),n=L.length,full=on&&n>=cap,mine=mia&&mia.slot===s,left=cap-n,fl=flash&&flash.f===f&&flash.s===s,t=SLOTS[s].split(' ');
   const av=L.slice(0,4).map(r=>`<span class="av" style="--c:${avc(r.cid)}">${ini(C(r.cid).nombre)}</span>`).join('')+(n>4?`<span class="av more">+${n-4}</span>`:'');
-  const st=mine?`<span class="st me">${ico('check')} Tu clase</span>`:full?'<span class="st no">Completo</span>':left<=3?`<span class="st low"><i class="dot w"></i>${left===1?'Último cupo':'Últimos '+left+' cupos'}</span>`:`<span class="st"><i class="dot"></i>Quedan ${left} cupos</span>`;
-  const b=mine?`<button class="go ghost" data-cancel="${mia.id}" type="button"><span>Reservada · cancelar</span><i>${ico('arw')}</i></button>`:full?'<button class="go" disabled type="button"><span>Completo</span></button>':`<button class="go" data-res="${s}" type="button" ${ok&&!mia?'':'disabled'}><span>${ok?(mia?'Ya reservaste este día':'Reservar'):'Activa tu plan'}</span><i>${ico('arw')}</i></button>`;
-  return`<div class="sc ${mine?'mine':''} ${full?'full':''} ${fl?'flash':''}"><div class="top"><div class="time">${t[0]}<sup>${t[1]}</sup></div><span class="rg ${animRings?'ani':''}" style="--p:${n*10};--c:${rcol(n)}" aria-label="${n} de ${CAP} cupos ocupados"><b>${n}<small>/${CAP}</small></b></span></div><div class="row2"><div class="stack">${av||'<span class="muted" style="font-size:.8rem">Sé el primero</span>'}</div>${st}</div>${b}</div>`}
+  const st=!on?'<span class="st no">Cerrado</span>':mine?`<span class="st me">${ico('check')} Tu clase</span>`:full?'<span class="st no">Completo</span>':left<=3?`<span class="st low"><i class="dot w"></i>${left===1?'Último cupo':'Últimos '+left+' cupos'}</span>`:`<span class="st"><i class="dot"></i>Quedan ${left} cupos</span>`;
+  const b=mine?`<button class="go ghost" data-cancel="${mia.id}" type="button"><span>Reservada · cancelar</span><i>${ico('arw')}</i></button>`:!on?'<button class="go" disabled type="button"><span>Cerrado</span></button>':full?'<button class="go" disabled type="button"><span>Completo</span></button>':`<button class="go" data-res="${s}" type="button" ${ok&&!mia?'':'disabled'}><span>${ok?(mia?'Ya reservaste este día':'Reservar'):'Activa tu plan'}</span><i>${ico('arw')}</i></button>`;
+  return`<div class="sc ${mine?'mine':''} ${full||!on?'full':''} ${fl?'flash':''}"><div class="top"><div class="time">${t[0]}<sup>${t[1]}</sup></div><span class="rg ${animRings?'ani':''}" style="--p:${Math.round(n/cap*100)};--c:${rcol(n,s)}" aria-label="${n} de ${cap} cupos ocupados"><b>${n}<small>/${cap}</small></b></span></div><div class="row2"><div class="stack">${av||'<span class="muted" style="font-size:.8rem">'+(on?'Sé el primero':'Sin clases')+'</span>'}</div>${st}</div>${b}</div>`}
 function renderPortal(){const c=C(cur),ok=acceso(c),tot=PLANES[c.plan].c,pr=Math.min(100,Math.round(c.clases/tot*100)),v=new Date(c.vence+'T12:00'),vt=v.getDate()+' '+v.toLocaleDateString('es-EC',{month:'short'}).replace('.','');
   let h=`<div class="me"><div class="id"><span class="av big" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><p class="tag">Hola</p><h3>${esc(c.nombre)}</h3><p class="muted">${c.pago==='ok'||c.clases?pname(c.plan)+' · vence '+vt:'Sin plan activo'}</p></div></div>
-  <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${ok?'ok':c.pago==='revision'?'revision':'sin'}">${ok?'Acceso activo':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div></div>`;
+  <div class="bal2"><div class="pring" style="--p:${pr}" aria-label="${c.clases} clases disponibles"><b>${c.clases}</b></div><div><span class="tag">Clases disponibles</span><br><span class="pill" data-s="${ok?'ok':c.pago==='revision'?'revision':'sin'}">${ok?'Acceso activo':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div></div>
+  <button class="qrmini ${ok?'':'off'}" type="button" data-qr="${c.id}"><span class="qrb">${qrSvg(c.id,64)}</span><span><b>Mi pase QR</b><small>${ok?'Muéstralo en la puerta':'Se activa con tu plan'}</small></span></button></div>`;
   if(!ok){
-    if(c.pago==='revision')h+=`<div class="lockbox" role="status"><b>Recibimos tu comprobante</b><span class="muted">Apenas lo validen se activa tu acceso y puedes reservar. Mientras, mira los cupos de abajo.</span><span class="muted" style="font-size:.85rem">Demo: ve a «Lo que ves tú», entra como administración y apruébalo.</span></div>`;
+    if(c.pago==='revision')h+=`<div class="lockbox" role="status"><b>Recibimos tu comprobante</b><span class="muted">Apenas lo validen se activa tu acceso y puedes reservar. Mientras, mira los cupos de abajo.</span><span class="muted" style="font-size:.85rem">Demo: ve a la pantalla del dueño y staff, entra como dueño y apruébalo.</span></div>`;
     else h+=`<div class="lockbox"><b>${c.pago==='ok'?'Se acabaron tus clases':'Activa tu plan para reservar'}</b><span class="muted">Paga y tu acceso se activa. Si pagas en efectivo en el gimnasio, recepción te carga las clases.</span>
       <label>Plan<select id="selPlan">${Object.keys(PLANES).map(k=>`<option value="${k}" ${k===c.plan?'selected':''}>${pname(k)} — ${money(PLANES[k].p)}</option>`).join('')}</select></label>
       <div><button class="btn-go" type="button" id="btnPago"><span>Pagar y enviar comprobante</span><i>${ico('arw')}</i></button></div><p class="muted" style="font-size:.8rem">Pago por transferencia simulado en la demo. [CONFIRMAR] datos bancarios y medios de pago.</p></div>`}
-  h+=`<div class="cal" role="group" aria-label="Día">${DIAS.map(f=>{const p=dparts(f),dt=SLOTS.reduce((a,_,s)=>a+lista(f,s).length,0);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}">${p.w}<b>${p.n}</b><i><u style="--w:${Math.round(dt/(SLOTS.length*CAP)*100)}%"></u></i></button>`}).join('')}</div>`;
+  h+=`<div class="cal" role="group" aria-label="Día">${DIAS.map(f=>{const p=dparts(f),dt=SLOTS.reduce((a,_,s)=>a+lista(f,s).length,0);return`<button type="button" data-cd="${f}" aria-pressed="${f===dCli}">${p.w}<b>${p.n}</b><i><u style="--w:${Math.round(dt/Math.max(1,totCap())*100)}%"></u></i></button>`}).join('')}</div>`;
   const mia=delDia(cur,dCli);
   h+=`<div class="grp">${ico('sun')}<span>Mañana</span></div><div class="sl">${[0,1,2,3].map(s=>slotCard(dCli,s,ok,mia)).join('')}</div><div class="grp">${ico('moon')}<span>Tarde</span></div><div class="sl">${[4,5,6,7].map(s=>slotCard(dCli,s,ok,mia)).join('')}</div>`;
   const mis=S.reservas.filter(r=>r.cid===cur&&r.estado==='reservada').sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
   h+=`<div class="mine-t"><span class="tag">Mis reservas</span>${mis.length?mis.map(r=>{const p=dparts(r.fecha);return`<div class="tk"><div class="dt">${p.w}<b>${p.n}</b></div><div><strong>${SLOTS[r.slot]}</strong><span class="muted" style="font-size:.85rem">${p.l}</span></div><button class="btn btn--ghost btn--sm" data-cancel="${r.id}" type="button">Cancelar</button></div>`}).join(''):'<p class="muted">Aún no tienes clases reservadas. Elige un horario arriba.</p>'}<p class="muted" style="font-size:.8rem">Una clase por día · cancela hasta 2 h antes [CONFIRMAR].</p></div>`;
   $('#portal').innerHTML=h;animRings=false;flash&&setTimeout(()=>{flash=null},1500)}
-function renderHero(){const f=DIAS[0],tot=SLOTS.reduce((a,_,s)=>a+lista(f,s).length,0),cap=SLOTS.length*CAP,libres=cap-tot;
+function renderHero(){const f=DIAS[0],tot=SLOTS.reduce((a,_,s)=>a+(abierto(s)?lista(f,s).length:0),0),cap=Math.max(1,totCap()),libres=cap-tot;
   $('#hChip').textContent='Cupos en vivo · hoy quedan '+libres;$('#hLib').textContent=libres+' cupos libres';$('#hRing').style.setProperty('--p',Math.round(tot/cap*100));$('#hRingN').textContent=Math.round(tot/cap*100)+'%';
-  const nx=SLOTS.findIndex((_,s)=>lista(f,s).length<CAP);const nn=nx<0?null:lista(f,nx).length;$('#hNext').textContent=nx<0?'Hoy todo completo':SLOTS[nx]+' · quedan '+(CAP-nn);
+  const nx=SLOTS.findIndex((_,s)=>abierto(s)&&lista(f,s).length<capOf(s));$('#hNext').textContent=nx<0?'Hoy todo completo':SLOTS[nx]+' · quedan '+(capOf(nx)-lista(f,nx).length);
   const h=[...S.hist.slice(-6),tot],mx=Math.max(...h);$('#hBars').innerHTML=h.map(v=>`<i style="--h:${Math.round(v/mx*100)}%"></i>`).join('')}
+
+/* ---- QR ---- */
+function openQR(id,ctx){const c=C(id),ok=acceso(c);
+  $('#qrBody').innerHTML=`<p class="tag">Pase QR · ejemplo</p><h3>${esc(c.nombre)}</h3><div class="qrbig">${qrSvg(id,210)}</div><p class="muted" style="font-size:.85rem">Código SF-${id.toUpperCase()} · ${pname(c.plan)}</p><span class="pill" data-s="${ok?'ok':c.pago==='revision'?'revision':'sin'}">${ok?'Acceso activo · '+c.clases+' clases':c.pago==='revision'?'Pago en revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span>
+  ${ctx==='panel'?`<p class="sub2">Control de puerta en <b>${SLOTS[selSlot]}</b> · ${dparts(dPan).l}</p><button class="btn-go" type="button" data-scan="${id}"><span>Simular escaneo en la puerta</span><i>${ico('arw')}</i></button><div id="qrRes" style="width:100%"></div>`:'<p class="muted" style="font-size:.88rem">Muestra este código en la puerta. Sin reserva no se entra.</p>'}
+  <div class="row"><button class="btn btn--ghost" type="button" data-qrdl="${id}">Descargar QR</button><button class="btn" type="button" data-qrx>Cerrar</button></div>`;
+  try{$('#dQR').showModal()}catch(_){}track('qr_abrir',{ctx})}
+function dlQR(id){const svg=qrSvg(id,512).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '),b=new Blob([svg],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-streetfit-'+id+'.svg';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function verifica(c){if(!abierto(selSlot))return{ok:false,t:SLOTS[selSlot]+' está cerrado.'};
+  const r=lista(dPan,selSlot).find(x=>x.cid===c.id);
+  if(r){if(r.estado==='asistio')return{ok:true,t:c.nombre+': ya estaba registrado/a. Pase.'};r.estado='asistio';save();return{ok:true,t:c.nombre+': tiene reserva en este horario. Pase y a entrenar.'}}
+  return{ok:false,t:c.nombre+': sin reserva para este horario. No se puede atender.'+(acceso(c)?' (Tiene clases: puede reservar desde la app.)':' (Además no tiene clases activas.)')}}
+function escanear(id){const r=verifica(C(id));gateMsg=r;track('scan_qr',{ok:r.ok});renderAll();const el=$('#qrRes');if(el)el.innerHTML=`<p class="msg ${r.ok?'ok':'no'}" role="status">${esc(r.t)}</p>`}
 
 /* ---- Panel ---- */
 const est=(f,s)=>{const L=lista(f,s);return{n:L.length,as:L.filter(r=>r.estado==='asistio').length,fa:L.filter(r=>r.estado==='falto').length,pe:L.filter(r=>r.estado==='reservada').length}};
-const lvl=n=>n>=10?5:n>=9?4:n>=7?3:n>=4?2:1;
-const stg=n=>n>=CAP?['Completo','full']:n>=8?['Casi lleno','hi']:n<=2?['Baja ocupación','lo']:['Disponible','ok'];
+const lvl=(n,s)=>{if(!abierto(s))return 0;const r=n/capOf(s);return r>=1?5:r>=.9?4:r>=.7?3:r>=.4?2:1};
+const stg=(n,s)=>!abierto(s)?['Cerrado','lo']:n>=capOf(s)?['Completo','full']:n/capOf(s)>=.8?['Casi lleno','hi']:n/capOf(s)<=.25?['Baja ocupación','lo']:['Disponible','ok'];
 const dm=f=>f.slice(5).split('-').reverse().join('/');
 const proximas=cid=>S.reservas.filter(r=>r.cid===cid&&r.estado==='reservada'&&r.fecha>=DIAS[0]).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.slot-b.slot);
-function renderPanel(){const adm=role==='admin',dp=dparts(dPan);
+const PT=[['hoy','Hoy'],['horarios','Horarios'],['equipo','Equipo'],['clientes','Clientes'],['pagos','Pagos']];
+const dl=d=>d<0?`<span class="dl bad">Venció hace ${-d} d</span>`:d===0?'<span class="dl bad">Vence hoy</span>':d<=7?`<span class="dl warn">En ${d} d</span>`:`<span class="dl ok">En ${d} d</span>`;
+function renderPT(){const own=role==='dueno',al=own?PT:PT.filter(p=>p[0]==='hoy'||p[0]==='clientes');if(!al.find(p=>p[0]===ptab))ptab='hoy';
+  $('#ptabs').innerHTML=al.map(p=>`<button type="button" role="tab" data-pt="${p[0]}" aria-selected="${p[0]===ptab}">${p[1]}</button>`).join('');
+  $$('.pview').forEach(e=>e.hidden=e.dataset.ptab!==ptab)}
+function renderPanel(){const own=role==='dueno',dp=dparts(dPan);
   $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
-  $$('[data-admin]').forEach(e=>e.hidden=!adm);$('#lock').hidden=adm;
-  const E=SLOTS.map((_,s)=>est(dPan,s)),tot=E.reduce((a,x)=>a+x.n,0),as=E.reduce((a,x)=>a+x.as,0),fa=E.reduce((a,x)=>a+x.fa,0),pe=E.reduce((a,x)=>a+x.pe,0),cap=SLOTS.length*CAP,llenos=E.filter(x=>x.n>=CAP).length;
+  $$('[data-owner]').forEach(e=>e.hidden=!own);$('#lock').hidden=own;
+  renderPT();
+  const E=SLOTS.map((_,s)=>est(dPan,s)),tot=E.reduce((a,x,s)=>a+(abierto(s)?x.n:0),0),as=E.reduce((a,x)=>a+x.as,0),fa=E.reduce((a,x)=>a+x.fa,0),pe=E.reduce((a,x)=>a+x.pe,0),cap=Math.max(1,totCap()),llenos=E.filter((x,s)=>abierto(s)&&x.n>=capOf(s)).length;
+  const venc=S.clientes.filter(c=>{const d=diasA(c);return d>=0&&d<=7}).length;
   const k=[['Vienen',tot,'c','de '+cap+' cupos'],['Ocupación',Math.round(tot/cap*100)+'%','','horarios llenos: '+llenos],['Cupos libres',cap-tot,'','para reservar'],['Por llegar',pe,'pend','aún sin marcar'],['Asistieron',as,'ok','ya marcados'],['No vinieron',fa,'bad','reservaron y faltaron']];
-  if(adm){const mes=iso(new Date()).slice(0,7);k.push(['Pagos por validar',S.pagos.filter(p=>p.estado==='por validar').length,'','esperando'],['Sin clases',S.clientes.filter(c=>c.pago==='ok'&&c.clases===0).length,'','a renovar'],['Ingresos del mes',money(S.pagos.filter(p=>p.estado==='aprobado'&&p.fecha.startsWith(mes)).reduce((a,p)=>a+p.monto,0)),'','pagos aprobados'])}
+  if(own){const mes=iso(new Date()).slice(0,7);k.push(['Por vencer',venc,'pend','en los próximos 7 días'],['Pagos por validar',S.pagos.filter(p=>p.estado==='por validar').length,'','esperando'],['Ingresos del mes',money(S.pagos.filter(p=>p.estado==='aprobado'&&p.fecha.startsWith(mes)).reduce((a,p)=>a+p.monto,0)),'','pagos aprobados'])}
   $('#kpis').innerHTML=k.map(x=>`<div class="card kpi ${x[2]}"><span class="tag">${x[0]}</span><b>${x[1]}</b><small>${x[3]}</small></div>`).join('');
   $('#pdays').innerHTML=DIAS.map(f=>{const p=dparts(f);return`<button type="button" data-pd="${f}" aria-pressed="${f===dPan}">${p.w}<b>${p.n}</b></button>`}).join('');
-  $('#hm').innerHTML='<span></span>'+DIAS.map(f=>{const p=dparts(f);return`<span class="hd ${f===dPan?'on':''}">${p.w}<b>${p.n}</b></span>`}).join('')+SLOTS.map((t,s)=>`<span class="rl">${t}</span>`+DIAS.map(f=>{const n=lista(f,s).length;return`<button type="button" class="hc" data-l="${lvl(n)}" data-hd="${f}" data-hs="${s}" aria-pressed="${f===dPan&&s===selSlot}" aria-label="${t}, ${dparts(f).l}: ${n} de ${CAP}">${n}</button>`}).join('')).join('');
-  $('#agenda').innerHTML=`<h2 class="h2s">Agenda · ${dp.l}</h2>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s;return`<button type="button" class="ag ${fl?'flash':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n)}" style="--w:${x.n*10}%"></i></span><span class="c">${x.n}<small>/${CAP}</small></span><span class="s"><span class="tg ${g[1]}">${g[0]}</span><span>Por llegar ${x.pe}</span><span>✔ ${x.as}</span><span>✘ ${x.fa}</span></span></button>`}).join('');
-  const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),x=E[selSlot];
-  const row=r=>{const c=C(r.cid),low=c.clases===0?'<span class="warnb">Última clase del plan</span>':c.clases===1?'<span class="warnb">Le queda 1 clase</span>':'';return`<li><span class="who2"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><span><b>${esc(c.nombre)}${low}</b><small>${c.clases} clases restantes · ${PLANES[c.plan].n}</small></span></span><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><span class="pill" data-s="${r.estado}">${r.estado==='asistio'?'Asistió':r.estado==='falto'?'No vino':'Por llegar'}</span><button class="btn btn--ghost btn--sm" data-m="asistio" data-id="${r.id}" type="button">Asistió</button><button class="btn btn--ghost btn--sm" data-m="falto" data-id="${r.id}" type="button">No vino</button></span></li>`};
-  let ros='';if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else{ros=`<li class="g">Grupo A · entrenador 1 (ejemplo)</li>`+L.slice(0,5).map(row).join('');if(L.length>5)ros+=`<li class="g">Grupo B · entrenador 2 (ejemplo)</li>`+L.slice(5).map(row).join('')}
-  $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${x.n>=CAP?'Horario lleno':'Quedan '+(CAP-x.n)+' cupos'}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
-   <div class="chips"><span><b>${x.n}</b> reservaron</span><span><b>${x.pe}</b> por llegar</span><span><b>${x.as}</b> asistieron</span><span><b>${x.fa}</b> no vinieron</span><span><b>${CAP-x.n}</b> cupos libres</span></div>
+  $('#hm').innerHTML='<span></span>'+DIAS.map(f=>{const p=dparts(f);return`<span class="hd ${f===dPan?'on':''}">${p.w}<b>${p.n}</b></span>`}).join('')+SLOTS.map((t,s)=>`<span class="rl">${t}</span>`+DIAS.map(f=>{const n=lista(f,s).length;return`<button type="button" class="hc" data-l="${lvl(n,s)}" data-hd="${f}" data-hs="${s}" aria-pressed="${f===dPan&&s===selSlot}" aria-label="${t}, ${dparts(f).l}: ${abierto(s)?n+' de '+capOf(s):'cerrado'}">${abierto(s)?n:'—'}</button>`}).join('')).join('');
+  $('#agenda').innerHTML=`<h2 class="h2s">Agenda · ${dp.l}</h2>`+SLOTS.map((t,s)=>{const x=E[s],g=stg(x.n,s),tt=t.split(' '),fl=flash&&flash.f===dPan&&flash.s===s,cs=capOf(s);return`<button type="button" class="ag ${fl?'flash':''}" data-ps="${s}" aria-pressed="${s===selSlot}"><span class="t">${tt[0]}<sup>${tt[1]}</sup></span><span class="b"><i class="${barCls(x.n,s)}" style="--w:${Math.min(100,Math.round(x.n/cs*100))}%"></i></span><span class="c">${x.n}<small>/${cs}</small></span><span class="s"><span class="tg ${g[1]}">${g[0]}</span><span>Por llegar ${x.pe}</span><span>✔ ${x.as}</span><span>✘ ${x.fa}</span></span></button>`}).join('');
+  const L=lista(dPan,selSlot).sort((a,b)=>a.id-b.id),x=E[selSlot],cs=capOf(selSlot),half=Math.ceil(cs/2),asg=S.cfg.asg[selSlot];
+  const row=r=>{const c=C(r.cid),low=c.clases===0?'<span class="warnb">Última clase del plan</span>':c.clases===1?'<span class="warnb">Le queda 1 clase</span>':'';return`<li><span class="who2"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><span><b>${esc(c.nombre)}${low}</b><small>${c.clases} clases restantes · ${PLANES[c.plan].n}</small></span></span><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><span class="pill" data-s="${r.estado}">${r.estado==='asistio'?'Asistió':r.estado==='falto'?'No vino':'Por llegar'}</span><button class="btn btn--ghost btn--sm" data-qr="${c.id}" type="button" aria-label="Ver QR de ${esc(c.nombre)}">QR</button><button class="btn btn--ghost btn--sm" data-m="asistio" data-id="${r.id}" type="button">Asistió</button><button class="btn btn--ghost btn--sm" data-m="falto" data-id="${r.id}" type="button">No vino</button></span></li>`};
+  let ros='';if(!abierto(selSlot))ros='<li class="muted">Este horario está cerrado. El dueño puede abrirlo en «Horarios».</li>';else if(!L.length)ros='<li class="muted">Nadie reservó este horario todavía.</li>';else{ros=`<li class="g">Grupo A · ${esc(nameT(asg[0]))}</li>`+L.slice(0,half).map(row).join('');if(L.length>half)ros+=`<li class="g">Grupo B · ${esc(nameT(asg[1]))}</li>`+L.slice(half).map(row).join('')}
+  $('#detalle').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">${SLOTS[selSlot]} · ${dp.l}</h2><p class="sub2">${!abierto(selSlot)?'Horario cerrado':x.n>=cs?'Horario lleno':'Quedan '+(cs-x.n)+' cupos'} · ${esc(nameT(asg[0]))} y ${esc(nameT(asg[1]))}</p></div><div class="acts"><button class="btn btn--ghost btn--sm" data-allok type="button" ${x.pe?'':'disabled'}>Pasar lista: todos asistieron</button><button class="btn btn--ghost btn--sm" data-copy type="button" ${L.length?'':'disabled'}>Copiar lista</button></div></div>
+   <div class="chips"><span><b>${x.n}</b> reservaron</span><span><b>${x.pe}</b> por llegar</span><span><b>${x.as}</b> asistieron</span><span><b>${x.fa}</b> no vinieron</span><span><b>${Math.max(0,cs-x.n)}</b> cupos libres</span></div>
    <ul class="roster">${ros}</ul>
-   <h3 class="tag" style="margin:1.2rem 0 .5rem">Control de puerta</h3><div class="gate"><input id="gateIn" placeholder="Nombre de quien llega (ej.: Mateo)" aria-label="Nombre de quien llega"><button class="btn btn--sm" id="gateBtn" type="button">Verificar reserva</button></div>${gateMsg?`<p class="msg ${gateMsg.ok?'ok':'no'}" role="status" style="margin-top:.6rem">${esc(gateMsg.t)}</p>`:''}`;
-  const pocas=[],ll=[],bj=[];SLOTS.forEach((t,s)=>{const n=E[s].n;lista(dPan,s).forEach(r=>{const c=C(r.cid);if(c.clases<=1)pocas.push({c,t})});if(n>=8)ll.push({t,n});else if(n<=3)bj.push({t,n})});
+   <h3 class="tag" style="margin:1.2rem 0 .5rem">Control de puerta · nombre o código QR</h3><div class="gate"><input id="gateIn" placeholder="Nombre o código (ej.: Mateo o SF-C2)" aria-label="Nombre o código de quien llega"><button class="btn btn--sm" id="gateBtn" type="button">Verificar reserva</button></div>${gateMsg?`<p class="msg ${gateMsg.ok?'ok':'no'}" role="status" style="margin-top:.6rem">${esc(gateMsg.t)}</p>`:''}`;
+  const pocas=[],ll=[],bj=[];SLOTS.forEach((t,s)=>{const n=E[s].n;if(!abierto(s))return;lista(dPan,s).forEach(r=>{const c=C(r.cid);if(c.clases<=1)pocas.push({c,t})});if(n/capOf(s)>=.8)ll.push({t,n,s});else if(n/capOf(s)<=.3)bj.push({t,n,s})});
   const li=(a,b)=>`<li><span>${a}</span><span class="tg">${b}</span></li>`;
-  $('#alertas').innerHTML=`<div class="card"><h3>Pocas clases hoy <span class="cnt2">${pocas.length}</span></h3><ul>${pocas.length?pocas.map(o=>li('<b>'+esc(o.c.nombre)+'</b> · '+o.t,o.c.clases===0?'Última':'1 clase')).join(''):'<li class="none">Nadie del día está por quedarse sin clases.</li>'}</ul></div>
-   <div class="card"><h3>Casi llenos o llenos <span class="cnt2">${ll.length}</span></h3><ul>${ll.length?ll.map(o=>li('<b>'+o.t+'</b>',o.n+'/'+CAP)).join(''):'<li class="none">Ningún horario se acerca al tope.</li>'}</ul></div>
-   <div class="card"><h3>Baja ocupación <span class="cnt2">${bj.length}</span></h3><ul>${bj.length?bj.map(o=>li('<b>'+o.t+'</b>',o.n+'/'+CAP)).join(''):'<li class="none">Todos los horarios tienen movimiento.</li>'}</ul></div>`;
+  let al=`<div class="card"><h3>Pocas clases hoy <span class="cnt2">${pocas.length}</span></h3><ul>${pocas.length?pocas.map(o=>li('<b>'+esc(o.c.nombre)+'</b> · '+o.t,o.c.clases===0?'Última':'1 clase')).join(''):'<li class="none">Nadie del día está por quedarse sin clases.</li>'}</ul></div>
+   <div class="card"><h3>Casi llenos o llenos <span class="cnt2">${ll.length}</span></h3><ul>${ll.length?ll.map(o=>li('<b>'+o.t+'</b>',o.n+'/'+capOf(o.s))).join(''):'<li class="none">Ningún horario se acerca al tope.</li>'}</ul></div>
+   <div class="card"><h3>Baja ocupación <span class="cnt2">${bj.length}</span></h3><ul>${bj.length?bj.map(o=>li('<b>'+o.t+'</b>',o.n+'/'+capOf(o.s))).join(''):'<li class="none">Todos los horarios tienen movimiento.</li>'}</ul></div>`;
+  if(own){const vl=S.clientes.map(c=>({c,d:diasA(c)})).filter(o=>o.d<=7).sort((a,b)=>a.d-b.d);al+=`<div class="card"><h3>Mensualidades por vencer <span class="cnt2">${vl.length}</span></h3><ul>${vl.length?vl.slice(0,5).map(o=>li('<b>'+esc(o.c.nombre)+'</b>',o.d<0?'Venció':o.d===0?'Hoy':'En '+o.d+' d')).join(''):'<li class="none">Nadie vence esta semana.</li>'}</ul></div>`}
+  $('#alertas').innerHTML=al;
   renderBuscar();
-  if(adm){
-    const pv=S.pagos.filter(p=>p.estado==='por validar');
-    $('#pagos').innerHTML=`<h2 class="h2s">Pagos por validar</h2>${pv.length?`<div class="tbl"><table><thead><tr><th>Cliente</th><th>Plan</th><th>Monto</th><th>Medio</th><th></th></tr></thead><tbody>${pv.map(p=>`<tr class="${lastPago===p.id?'nuevo':''}"><td><b>${esc(C(p.cid).nombre)}</b></td><td>${pname(p.plan)}</td><td>${money(p.monto)}</td><td>${p.metodo}</td><td style="white-space:nowrap"><button class="btn btn--ok btn--sm" data-ap="${p.id}" type="button">Aprobar</button> <button class="btn btn--bad btn--sm" data-rj="${p.id}" type="button">Rechazar</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No hay pagos esperando. Cuando un cliente envíe su comprobante, aparece aquí al instante.</p>'}`;
-    renderAdm();
-    const h=[...S.hist,tot],mx=Math.max(...h);$('#chart').innerHTML=h.map(v=>`<i style="--h:${Math.round(v/mx*100)}%" title="${v}"></i>`).join('')}}
+  if(own){renderVencer();renderAdm();renderHorarios();renderEquipo();renderPagos();const h=[...S.hist,tot],mx=Math.max(...h);$('#chart').innerHTML=h.map(v=>`<i style="--h:${Math.round(v/mx*100)}%" title="${v}"></i>`).join('')}}
 function renderBuscar(){const q=buscaT.trim().toLowerCase();let fl,sub;
   if(q){fl=S.clientes.filter(c=>c.nombre.toLowerCase().includes(q)).slice(0,6);sub=fl.length+' resultado'+(fl.length===1?'':'s')}
   else{fl=S.clientes.filter(c=>c.pago==='ok'&&c.clases>0&&c.clases<=2).sort((a,b)=>a.clases-b.clases).slice(0,6);sub='Por quedarse sin clases. Busca a cualquiera de los '+S.clientes.length+' clientes (ejemplo).'}
   $('#btSub').textContent=sub;
   $('#btRes').innerHTML=fl.map(c=>{const pr=proximas(c.id),hs=S.reservas.filter(r=>r.cid===c.id),as=hs.filter(r=>r.estado==='asistio').length,fa=hs.filter(r=>r.estado==='falto').length;
-    return`<article class="fc"><div class="h"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><b>${esc(c.nombre)}</b><small>${pname(c.plan).replace(/ · /,' · ')}</small></div><div class="big2">${c.clases}<small>clases</small></div></div>
+    return`<article class="fc"><div class="h"><span class="av" style="--c:${avc(c.id)}">${ini(c.nombre)}</span><div><b>${esc(c.nombre)}</b><small>${pname(c.plan)}</small></div><div class="big2">${c.clases}<small>clases</small></div></div>
     <div class="kv"><span>Vence <b>${dm(c.vence)}</b></span><span>Asistió <b>${as}</b></span><span>Faltó <b>${fa}</b></span><span class="pill" data-s="${acceso(c)?'ok':c.pago==='revision'?'revision':'sin'}">${acceso(c)?'Activo':c.pago==='revision'?'En revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></div>
-    <div class="pr">${pr.length?pr.slice(0,4).map(r=>`<span>${dparts(r.fecha).w} ${dparts(r.fecha).n} · ${SLOTS[r.slot]}</span>`).join(''):'<span style="background:var(--surface2);color:var(--muted)">Sin reservas próximas</span>'}</div></article>`}).join('')||'<p class="muted">Nadie con ese nombre.</p>'}
+    <div class="pr">${pr.length?pr.slice(0,4).map(r=>`<span>${dparts(r.fecha).w} ${dparts(r.fecha).n} · ${SLOTS[r.slot]}</span>`).join(''):'<span style="background:var(--surface2);color:var(--muted)">Sin reservas próximas</span>'}</div><button class="btn btn--ghost btn--sm" type="button" data-qr="${c.id}">Ver QR del cliente</button></article>`}).join('')||'<p class="muted">Nadie con ese nombre.</p>'}
+function renderVencer(){const all=S.clientes.map(c=>({c,d:diasA(c)})),n7=all.filter(o=>o.d>=0&&o.d<=7).length,nv=all.filter(o=>o.d<0).length,np=all.filter(o=>o.c.pago==='ok'&&o.c.clases>0&&o.c.clases<=2).length;
+  const f=all.filter(o=>vf==='vencidos'?o.d<0:vf==='7'?o.d>=0&&o.d<=7:vf==='pocas'?(o.c.pago==='ok'&&o.c.clases>0&&o.c.clases<=2):(o.d<=7||(o.c.pago==='ok'&&o.c.clases<=2))).sort((a,b)=>a.d-b.d).slice(0,12);
+  const chip=(k,t)=>`<button type="button" data-vf="${k}" aria-pressed="${vf===k}">${t}</button>`;
+  $('#vencer').innerHTML=`<h2 class="h2s" style="margin:0">Mensualidades por vencer</h2><p class="sub2">Renueva a tiempo: quién vence esta semana, quién ya venció y a quién le quedan pocas clases.</p>
+  <div class="vf" role="group" aria-label="Filtrar">${chip('todos','Todos')}${chip('7','Vencen en 7 días ('+n7+')')}${chip('vencidos','Vencidos ('+nv+')')}${chip('pocas','Pocas clases ('+np+')')}</div>
+  <div class="tbl"><table><thead><tr><th>Cliente</th><th>Plan</th><th>Clases</th><th>Vence</th><th></th></tr></thead><tbody>${f.map(o=>{const c=o.c,msg='Hola '+c.nombre.split(' ')[0]+', tu plan en Street FIT '+(o.d<0?'venció':'vence')+' el '+dm(c.vence)+' y te quedan '+c.clases+' clases. ¿Renovamos? 💪';return`<tr><td><b>${esc(c.nombre)}</b></td><td>${pname(c.plan)}</td><td><b>${c.clases}</b></td><td>${dm(c.vence)} ${dl(o.d)}</td><td><div class="act"><button class="btn btn--sm" type="button" data-ld="${c.id}">Renovar</button><a class="btn btn--ghost btn--sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Recordar</a><button class="btn btn--ghost btn--sm" type="button" data-qr="${c.id}">QR</button></div></td></tr>`}).join('')||'<tr><td colspan="5" class="muted">Nadie en este filtro. Todo al día.</td></tr>'}</tbody></table></div>`}
 function renderAdm(){const q=busca.trim().toLowerCase(),fl=S.clientes.filter(c=>!q||c.nombre.toLowerCase().includes(q)).slice(0,10);
   $('#cliN').textContent=S.clientes.length+' clientes (ejemplo)';
-  $('#bqRes').innerHTML=`<table><thead><tr><th>Cliente</th><th>Plan</th><th>Clases</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${fl.map(c=>`<tr><td><b>${esc(c.nombre)}</b></td><td>${pname(c.plan)}</td><td><b>${c.clases}</b></td><td>${dm(c.vence)}</td><td><span class="pill" data-s="${acceso(c)?'ok':c.pago==='revision'?'revision':'sin'}">${acceso(c)?'Activo':c.pago==='revision'?'En revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></td><td><button class="btn btn--ghost btn--sm" data-ld="${c.id}" type="button">Cargar clases</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`}
-
-function puerta(){const v=$('#gateIn').value.trim().toLowerCase();if(!v)return;
-  const cs=S.clientes.filter(c=>c.nombre.toLowerCase().includes(v));
-  if(!cs.length)gateMsg={ok:false,t:'No está en la lista de clientes. No se atiende.'};
-  else{const c=cs[0],r=lista(dPan,selSlot).find(x=>x.cid===c.id);
-    if(r){r.estado='asistio';gateMsg={ok:true,t:c.nombre+': tiene reserva en este horario. Pase y a entrenar.'};save()}
-    else gateMsg={ok:false,t:c.nombre+': sin reserva para este horario. No se puede atender.'+(acceso(c)?' (Tiene clases: puede reservar desde la página.)':' (Además no tiene clases activas.)')}}
+  $('#bqRes').innerHTML=`<table><thead><tr><th>Cliente</th><th>Plan</th><th>Clases</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${fl.map(c=>`<tr><td><b>${esc(c.nombre)}</b></td><td>${pname(c.plan)}</td><td><b>${c.clases}</b></td><td>${dm(c.vence)}</td><td><span class="pill" data-s="${acceso(c)?'ok':c.pago==='revision'?'revision':'sin'}">${acceso(c)?'Activo':c.pago==='revision'?'En revisión':c.pago==='ok'?'Sin clases':'Sin acceso'}</span></td><td><div class="act"><button class="btn btn--ghost btn--sm" data-ld="${c.id}" type="button">Cargar clases</button><button class="btn btn--ghost btn--sm" data-qr="${c.id}" type="button">QR</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nadie con ese nombre.</td></tr>'}</tbody></table>`}
+function togSlot(s){const c=S.cfg.slots[s];if(c.on){const n=S.reservas.filter(r=>r.slot===s&&r.estado==='reservada').length;if(n)return toast('No se puede cerrar: tiene '+n+' reservas. Cancélalas o espera a que pasen.',3400)}c.on=!c.on;save();track('horario',{s,on:c.on});renderAll();toast(SLOTS[s]+(c.on?': abierto.':': cerrado. Ya no aparece para reservar.'))}
+function chCap(s,d){const c=S.cfg.slots[s],mx=Math.max(0,...DIAS.map(f=>lista(f,s).length)),nv=c.cap+d;if(nv<4||nv>12)return toast('Los cupos van de 4 a 12 por horario.');if(nv<mx)return toast('Ya hay '+mx+' reservas en un día: no puedes bajar de ahí.',3200);c.cap=nv;save();track('cupos',{s,cap:nv});renderAll()}
+function renderHorarios(){const dp=dparts(dPan);
+  $('#horarios').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">Control de horarios</h2><p class="sub2">Abre o cierra cada horario y ajusta sus cupos. El cambio llega al instante a la pantalla del cliente. Ocupación mostrada: ${dp.l}.</p></div></div><div class="hrows">${SLOTS.map((t,s)=>{const c=S.cfg.slots[s],n=lista(dPan,s).length,a=S.cfg.asg[s],tt=t.split(' ');
+    return`<div class="hrow ${c.on?'':'off'}"><div class="ht">${tt[0]}<sup>${tt[1]}</sup></div><button class="swb" type="button" role="switch" aria-checked="${c.on}" data-hon="${s}" aria-label="${c.on?'Cerrar':'Abrir'} el horario ${t}"><i></i><span>${c.on?'Abierto':'Cerrado'}</span></button><div class="step" role="group" aria-label="Cupos del horario ${t}"><button type="button" data-hcap="${s}" data-d="-1" aria-label="Menos cupos">−</button><b>${c.cap}</b><button type="button" data-hcap="${s}" data-d="1" aria-label="Más cupos">+</button><small>cupos</small></div><div class="hocc"><b>${n}</b>/${c.cap}<small>reservas ese día</small></div><div class="htr">${esc(nameT(a[0]))} · ${esc(nameT(a[1]))}</div></div>`}).join('')}</div>`;
+  const rows=SLOTS.map((t,s)=>({t,s,on:abierto(s),a:abierto(s)?DIAS.reduce((x,f)=>x+lista(f,s).length,0)/DIAS.length/capOf(s):null})).filter(o=>o.on).sort((x,y)=>y.a-x.a);
+  const libres=SLOTS.reduce((a,_,s)=>a+(abierto(s)?DIAS.reduce((x,f)=>x+Math.max(0,capOf(s)-lista(f,s).length),0):0),0),totc=DIAS.length*totCap();
+  const dtot=DIAS.map(f=>({f,n:SLOTS.reduce((a,_,s)=>a+lista(f,s).length,0)})).sort((x,y)=>y.n-x.n),pc=v=>Math.round(v*100)+'%';
+  $('#insights').innerHTML=`<h2 class="h2s" style="margin:0">Lo que te dice la semana</h2><p class="sub2">Con esto decides qué horario empujar, mover o cerrar.</p><ul class="ins">
+   ${rows.length?`<li><span class="i2">↑</span><span><b>Más pedido:</b> ${rows[0].t} (${pc(rows[0].a)} de ocupación promedio). Si siempre se llena, considera subir sus cupos.</span></li><li><span class="i2">↓</span><span><b>Más flojo:</b> ${rows[rows.length-1].t} (${pc(rows[rows.length-1].a)}). Puedes promoverlo o cambiarlo.</span></li>`:'<li><span class="i2">!</span><span>Todos los horarios están cerrados.</span></li>'}
+   <li><span class="i2">◎</span><span><b>Cupos libres esta semana:</b> ${libres} de ${totc}.</span></li><li><span class="i2">☀</span><span><b>Día más lleno:</b> ${dparts(dtot[0].f).l} (${dtot[0].n} reservas).</span></li></ul>`}
+function renderEquipo(){const T=S.cfg.team,A=S.cfg.asg,cnt=id=>A.reduce((a,p,s)=>a+(abierto(s)?p.filter(x=>x===id).length:0),0);
+  $('#equipo').innerHTML=`<div class="dhead"><div><h2 class="h2s" style="margin:0">Tu equipo</h2><p class="sub2">Nombres de ejemplo. Cambia el nombre tocando el campo. Cada entrenador atiende un grupo por horario.</p></div><div class="acts"><button class="btn btn--ghost btn--sm" type="button" data-addt>Agregar entrenador</button></div></div>
+  <div class="tcs">${T.map(t=>{const n=cnt(t.id),sl=SLOTS.filter((x,s)=>abierto(s)&&A[s].includes(t.id));return`<div class="tc"><span class="av big" style="--c:${avc(t.id)}">${ini(t.nombre)}</span><div style="min-width:0;flex:1"><label class="sr-only" for="tn-${t.id}">Nombre del entrenador</label><input class="tn" id="tn-${t.id}" data-tn="${t.id}" value="${esc(t.nombre)}" maxlength="24"><small>${n} grupos al día · ${n*DIAS.length} a la semana</small><div class="pr">${sl.length?sl.map(x=>`<span>${x}</span>`).join(''):'<span style="background:var(--surface2);color:var(--muted)">Sin horarios</span>'}</div>${n>=6?'<span class="warnb" style="margin:.4rem 0 0">Carga alta</span>':''}</div></div>`}).join('')}</div>`;
+  $('#asignar').innerHTML=`<h2 class="h2s" style="margin:0">Quién atiende cada grupo</h2><p class="sub2">Cada horario tiene dos grupos (A y B). Elige el entrenador de cada uno. El panel del staff lo muestra en la lista.</p><div class="asg">${SLOTS.map((t,s)=>{const tt=t.split(' '),half=Math.ceil(capOf(s)/2),opt=g=>T.map(x=>`<option value="${x.id}" ${A[s][g]===x.id?'selected':''}>${esc(x.nombre)}</option>`).join('');
+    return`<div class="asr"><div class="ht">${tt[0]}<sup>${tt[1]}</sup></div><label>Grupo A<select data-asg="${s}:0" aria-label="Grupo A de ${t}">${opt(0)}</select></label><label>Grupo B<select data-asg="${s}:1" aria-label="Grupo B de ${t}">${opt(1)}</select></label>${abierto(s)?(half>5?`<div class="nt"><span class="warnb">Cada grupo atiende hasta ${half}: lo sugerido es máx. 5 por entrenador</span></div>`:''):'<div class="nt muted">Horario cerrado</div>'}</div>`}).join('')}</div>`}
+function renderPagos(){const pv=S.pagos.filter(p=>p.estado==='por validar'),mes=iso(new Date()).slice(0,7),ap=S.pagos.filter(p=>p.estado==='aprobado'&&p.fecha.startsWith(mes)),por={};ap.forEach(p=>por[p.metodo]=(por[p.metodo]||0)+p.monto);
+  $('#pagos').innerHTML=`<h2 class="h2s">Pagos por validar</h2>${pv.length?`<div class="tbl"><table><thead><tr><th>Cliente</th><th>Plan</th><th>Monto</th><th>Medio</th><th></th></tr></thead><tbody>${pv.map(p=>`<tr class="${lastPago===p.id?'nuevo':''}"><td><b>${esc(C(p.cid).nombre)}</b></td><td>${pname(p.plan)}</td><td>${money(p.monto)}</td><td>${p.metodo}</td><td style="white-space:nowrap"><button class="btn btn--ok btn--sm" data-ap="${p.id}" type="button">Aprobar</button> <button class="btn btn--bad btn--sm" data-rj="${p.id}" type="button">Rechazar</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No hay pagos esperando. Cuando un cliente envíe su comprobante, aparece aquí al instante.</p>'}`;
+  const rec=[...S.pagos].filter(p=>p.estado==='aprobado').sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id).slice(0,8);
+  $('#pagosRes').innerHTML=`<h2 class="h2s">Ingresos del mes <span class="muted" style="font:400 .8rem var(--f);text-transform:none">(ejemplo)</span></h2><div class="pgs"><div class="card"><span class="tag">Total</span><br><b>${money(ap.reduce((a,p)=>a+p.monto,0))}</b></div>${Object.keys(por).map(m=>`<div class="card"><span class="tag">${m}</span><br><b>${money(por[m])}</b></div>`).join('')}</div>
+  <h3 class="tag" style="margin:1.2rem 0 .5rem">Últimos pagos aprobados</h3><div class="tbl"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Plan</th><th>Monto</th><th>Medio</th></tr></thead><tbody>${rec.map(p=>`<tr><td>${dm(p.fecha)}</td><td><b>${esc(C(p.cid).nombre)}</b></td><td>${pname(p.plan)}</td><td>${money(p.monto)}</td><td>${p.metodo}</td></tr>`).join('')}</tbody></table></div>`}
+function puerta(){const v=$('#gateIn').value.trim();if(!v)return;
+  const m=v.match(/^sf-c(\d+)$/i);let cs;if(m){const c=C('c'+m[1]);cs=c?[c]:[]}else cs=S.clientes.filter(c=>c.nombre.toLowerCase().includes(v.toLowerCase()));
+  gateMsg=cs.length?verifica(cs[0]):{ok:false,t:'No está en la lista de clientes. No se atiende.'};
   track('puerta',{ok:gateMsg.ok});renderAll()}
 function renderAll(){renderWho();renderPortal();renderPanel();renderHero()}
+function vbar(v){const b=$('#vbar');if(v==='cliente'){b.hidden=false;b.className='vbar c';b.innerHTML='<b>PANTALLA DEL CLIENTE</b> · lo que ve cada socio en su celular'}else if(v==='panel'){b.hidden=false;b.className='vbar d';b.innerHTML='<b>PANTALLA DEL DUEÑO Y STAFF</b> · desde aquí se controla el gimnasio'}else b.hidden=true}
 
 /* ---- Eventos ---- */
-function ver(v){animRings=true;$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$$('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));scrollTo(0,0);track('vista',{v});renderAll();watch()}
+function ver(v){animRings=true;$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$$('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));scrollTo(0,0);vbar(v);track('vista',{v});renderAll();watch()}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(t.hasAttribute('data-owner-go')){role='dueno';ptab='hoy'}
   if(d.v)return ver(d.v);
   if(t.hasAttribute('data-go')){e.preventDefault();const el=$(t.getAttribute('href'));el&&el.scrollIntoView({behavior:'smooth'});return}
   if(d.who){cur=d.who;return renderAll()}
@@ -562,6 +715,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.cancel)return cancelar(+d.cancel);
   if(t.id==='btnPago'){comprobante(cur,$('#selPlan').value);lastPago=S.pid;return toast('Comprobante enviado. Llegó al panel.')}
   if(d.role){role=d.role;return renderAll()}
+  if(d.pt){ptab=d.pt;return renderAll()}
+  if(d.hon!==undefined)return togSlot(+d.hon);
+  if(d.hcap!==undefined)return chCap(+d.hcap,+d.d);
+  if(d.addt!==undefined){const n=S.cfg.team.length+1;S.cfg.team.push({id:'t'+n,nombre:'Entrenador '+n});save();toast('Entrenador agregado. Cambia su nombre y asígnalo.');return renderAll()}
+  if(d.vf){vf=d.vf;return renderAll()}
+  if(d.qr)return openQR(d.qr,t.closest('#v-panel')?'panel':'cliente');
+  if(d.scan)return escanear(d.scan);
+  if(d.qrdl)return dlQR(d.qrdl);
+  if(d.qrx!==undefined){try{$('#dQR').close()}catch(_){}return}
+  if(t.id==='btnInst')return instalar();
   if(d.pd){dPan=d.pd;gateMsg=null;return renderAll()}
   if(d.ps!==undefined){selSlot=+d.ps;gateMsg=null;return renderAll()}
   if(d.hd){dPan=d.hd;selSlot=+d.hs;gateMsg=null;return renderAll()}
@@ -577,6 +740,11 @@ $('#fCargar').addEventListener('submit',e=>{e.preventDefault();const c=e.current
 $('#dcNo').onclick=()=>$('#dCargar').close();
 document.addEventListener('input',e=>{if(e.target.id==='bq'){busca=e.target.value;renderAdm()}if(e.target.id==='bt'){buscaT=e.target.value;renderBuscar()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gateIn')puerta()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.asg){const[sl,g]=t.dataset.asg.split(':').map(Number);if(t.value===S.cfg.asg[sl][1-g]){toast('Un entrenador no puede atender los dos grupos del mismo horario.',3000);return renderAll()}S.cfg.asg[sl][g]=t.value;save();renderAll();toast('Equipo actualizado.')}
+  if(t.dataset&&t.dataset.tn){const x=S.cfg.team.find(z=>z.id===t.dataset.tn);if(x&&t.value.trim()){x.nombre=t.value.trim().slice(0,24);save();renderAll()}}});
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
+function instalar(){if(dip){dip.prompt();dip=null;return}toast('En Android: menú ⋮ → «Instalar app». En iPhone: Compartir → «Agregar a inicio». Así queda con su ícono, como en la imagen.',6500)}
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 const sugTxt=()=>'Sugerencia para Street FIT (demo): '+($('#sugT').value||'');
 $('#sug').onclick=()=>{$('#sugM').textContent='';try{$('#dSug').showModal()}catch(_){}};$('#sugX').onclick=()=>$('#dSug').close();
 $('#sugC').onclick=async()=>{const w=window.DEMO.whatsapp;if(w){open('https://wa.me/'+w+'?text='+encodeURIComponent(sugTxt()),'_blank');return}
