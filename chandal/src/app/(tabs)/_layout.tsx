@@ -18,6 +18,7 @@ const ACTIONS: { label: string; hint: string; icon: 'task' | 'dollar' | 'camera'
   { label: 'Nuevo gasto', hint: 'Monto → categoría', icon: 'dollar', to: '/expense' },
   { label: 'Capturar', hint: 'Foto o texto', icon: 'camera', to: '/capture' },
   { label: 'Meditar', hint: '10 minutos', icon: 'timer', to: '/meditate' },
+  { label: 'Sistema 3', hint: 'Ingresos y actividad', icon: 'dollar', to: '/sistema3' },
 ];
 
 function Bar({ state }: { state: { index: number; routes: { key: string; name: string }[] } }) {

@@ -217,4 +217,22 @@ INSERT INTO habits (id,title,unit,target,steps,sort) VALUES
  ('flexiones','Flexiones de pecho','reps',30,'[5,10,20]',0),
  ('lectura','Lectura','seconds',1800,'[300,600,900]',1);
 `,
+  /* ───────── v4: Sistema 3 (tres ingresos hacia una meta mensual) ───────── */
+  `
+CREATE TABLE s3_income (
+  id TEXT PRIMARY KEY,
+  line TEXT NOT NULL CHECK (line IN ('33r','nutribites','dogo')),
+  amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),   -- ganancia neta, no venta bruta
+  day TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL
+);
+CREATE INDEX idx_s3_income ON s3_income(day);
+CREATE TABLE s3_activity (
+  id TEXT PRIMARY KEY,
+  line TEXT NOT NULL CHECK (line IN ('33r','nutribites','dogo')),
+  kind TEXT NOT NULL CHECK (kind IN ('contacto','muestra','reunion','pedido')),
+  day TEXT NOT NULL, at INTEGER NOT NULL
+);
+CREATE INDEX idx_s3_activity ON s3_activity(day);
+INSERT INTO settings VALUES ('s3_goal_cents','200000'),('s3_start','2026-12-14'),('s3_birthday','12-21'),('s3_daily_contacts','10');
+`,
 ];
