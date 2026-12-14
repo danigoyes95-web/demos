@@ -242,7 +242,7 @@ body{background:var(--bg)}
 
 /* ===== Inicio (narrativa) ===== */
 .intro{position:relative;overflow:hidden;background:radial-gradient(800px 520px at 90% 0%,rgba(26,163,221,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(26,163,221,.12),transparent 60%),var(--bg);padding-block:clamp(3rem,9vw,6rem) clamp(2.5rem,7vw,4.5rem)}
-.intro .wrap{display:grid;gap:1.4rem;justify-items:start}.intro h1{font-size:clamp(3rem,10.5vw,6.6rem);line-height:.92}.intro h1 .out{-webkit-text-stroke:2px var(--text);color:transparent}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;justify-items:start}.intro .wrap>*{max-width:100%;min-width:0}.intro .cta{flex-wrap:wrap}.intro .cta>*{max-width:100%}.intro h1{font-size:clamp(3rem,10.5vw,6.6rem);line-height:.92}.intro h1 .out{-webkit-text-stroke:2px var(--text);color:transparent}
 .intro .lead{max-width:56ch;font-size:1.15rem}
 .stage{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));width:100%;max-width:640px;margin-top:.6rem}.stage div{padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line)}.stage b{display:block;font:400 2rem/1 var(--fh);color:var(--brand-d)}.stage span{font-size:.78rem;color:var(--muted)}
 .tl{position:relative;display:grid;gap:1.6rem;padding:0 0 0 1.8rem;margin:2rem 0 0;list-style:none}.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brand),rgba(26,163,221,.12))}
@@ -312,6 +312,7 @@ body{background:var(--bg)}
 .inst{display:grid;gap:.7rem;justify-items:center;text-align:center;margin-top:2rem}.inst p{max-width:60ch;color:#33444f}
 .try{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
 @media(prefers-reduced-motion:reduce){.phone .pn,.apps .sf i{animation:none!important}.phone .pn{opacity:1}}
+@media(max-width:560px){.intro h1{font-size:clamp(2.4rem,11.5vw,3.4rem)}.intro .lead{font-size:1.02rem}.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.stage div{padding:.7rem .6rem}.stage b{font-size:1.6rem}.intro .cta .btn-go,.intro .cta .ghostgo{width:100%;justify-content:space-between}.vbar{font-size:.74rem}.tabs button b{font-size:.8rem}.tabs button small{font-size:.5rem;letter-spacing:.03em;white-space:nowrap}.tabs button{padding:.4rem .25rem}.tabs .wrap{gap:.3rem}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -325,7 +326,7 @@ body{background:var(--bg)}
 </defs></svg>
 <div class="demo-banner" role="note"><span><b>Demo preparada por 33r para Street FIT.</b> No es el sitio oficial. Lo marcado <b>[CONFIRMAR]</b> se completa con ustedes.</span><button type="button" id="sug">Sugerir un cambio</button></div>
 <nav class="tabs" aria-label="Pantallas de la demo"><div class="wrap" role="tablist">
-<button role="tab" data-v="inicio" aria-selected="true"><small>Empieza aquí</small><b>Cómo probarla</b></button><button role="tab" data-v="cliente" aria-selected="false"><small>Pantalla del</small><b>Cliente</b></button><button role="tab" data-v="panel" aria-selected="false"><small>Pantalla del</small><b>Dueño y staff</b></button></div><div class="vbar" id="vbar" hidden></div></nav>
+<button role="tab" data-v="inicio" aria-selected="true"><small>Empieza aquí</small><b>Cómo probarla</b></button><button role="tab" data-v="cliente" aria-selected="false"><small>Pantalla que ve</small><b>Tu cliente</b></button><button role="tab" data-v="panel" aria-selected="false"><small>Pantalla que ves</small><b>Tú y tu staff</b></button></div><div class="vbar" id="vbar" hidden></div></nav>
 
 <!-- ========== INICIO ========== -->
 <div class="view" id="v-inicio"><div>
