@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -8,10 +8,21 @@ import { font, radius, space, type as ty } from '../theme/tokens';
 import { ChromeButton, Panel, Press, Rise, Texture } from './kit';
 
 /** Pantalla estándar: luz fría arriba, título condensado, espacio para la barra inferior. */
+export function Backdrop() {
+  const t = useTheme();
+  if (!t.dark) return null;
+  return (<>
+    <Image source={require('../../assets/design/hero.jpg')} resizeMode="cover" accessibilityElementsHidden
+      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.6 }} />
+    <LinearGradient pointerEvents="none" colors={['rgba(7,8,10,0.05)', 'rgba(7,8,10,0.55)', t.bg]} locations={[0, 0.5, 0.92]}
+      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+  </>);
+}
 export function Screen({ title, children, back = true, sub }: { title: string; children: React.ReactNode; back?: boolean; sub?: string }) {
   const t = useTheme();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
+      <Backdrop />
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 260 }}><Texture /></View>
       <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: 150 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {back && <Press onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} hitSlop={12} accessibilityLabel="Volver" style={{ alignSelf: 'flex-start' }}>

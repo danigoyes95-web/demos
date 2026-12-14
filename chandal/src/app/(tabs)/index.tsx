@@ -15,7 +15,7 @@ import { refreshWidgets } from '../../widget/refresh';
 import { font, radius, space, type as ty } from '../../theme/tokens';
 import { useTheme } from '../../theme/useTheme';
 import { Habits } from '../../ui/Habits';
-import { Chip } from '../../ui/ui';
+import { Backdrop, Chip } from '../../ui/ui';
 import { Icon, Panel, Press, Ring, Rise, Texture } from '../../ui/kit';
 
 interface ListRow { id: string; name: string }
@@ -153,6 +153,7 @@ export default function Hoy() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
+      <Backdrop />
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 300 }}><Texture /></View>
       <DraggableFlatList
         containerStyle={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: space.l, paddingTop: space.m }}
