@@ -38,6 +38,8 @@ describe('Sistema 3', () => {
   it('fase, día del plan y cuenta atrás al cumpleaños', () => {
     const db = testDb();
     expect(S.phase(db, NOON).day).toBe(1); expect(S.phase(db, NOON).name).toMatch(/Base/);
+    expect(S.phase(db, NOON + 6 * 86_400_000)).toMatchObject({ day: 7, name: 'Base y primeras ventas' });
+    expect(S.phase(db, NOON + 7 * 86_400_000)).toMatchObject({ day: 8, name: 'Pilotos' });
     expect(S.phase(db, NOON + 20 * 86_400_000).name).toBe('Pilotos');
     expect(S.daysToBirthday(db, NOON)).toBe(7);
     expect(S.daysToBirthday(db, new Date(2026, 11, 21, 9).getTime())).toBe(0);

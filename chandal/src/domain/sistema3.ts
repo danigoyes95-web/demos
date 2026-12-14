@@ -66,8 +66,8 @@ export const week = (db: Db, now = Date.now()) => counts(db, localDay(now - 6 * 
 /* ───────── fases y cumpleaños ───────── */
 const parse = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).getTime(); };
 export const PHASES = [
-  { upTo: 14, name: 'Base y primeras ventas', steps: [
-    'Lista de 50 prospectos para 33r (otras ciudades o países) y de 50 puntos de venta en tu ciudad.',
+  { upTo: 7, name: 'Base y primeras ventas', steps: [
+    'Lista de 25 prospectos para 33r (otras ciudades o países) y de 25 puntos de venta en tu ciudad.',
     'Una oferta con precio cerrado para 33r y un catálogo de una página con precios al mayorista.',
     'Muestras listas: una caja pequeña de cada producto para dejar en prueba.'] },
   { upTo: 45, name: 'Pilotos', steps: [
