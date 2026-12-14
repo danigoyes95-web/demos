@@ -91,11 +91,84 @@ export function daysToBirthday(db: Db, now = Date.now()): number {
   return Math.round((next - parse(localDay(now))) / DAY_MS);
 }
 
-export const BLOCKS = [
-  { when: 'Mañana · 90 min', what: 'Ventas: 10 contactos nuevos entre las tres líneas.' },
-  { when: 'Mediodía · 60 a 90 min', what: 'Entrega: trabajo de 33r y preparación de pedidos.' },
-  { when: 'Tarde · 30 min', what: 'Seguimiento: responder, cobrar y anotar números.' },
+/* ───────── checklist diaria ───────── */
+interface Auto { kind: Kind; n: number; line?: Line }
+interface Def { id: string; title: string; auto?: Auto }
+interface BlockDef { id: string; when: string; minutes: number; items: Def[] }
+
+const MORNING_BUILD: Def[] = [
+  { id: 'lista33r', title: 'Sumar 4 prospectos a la lista de 33r (otras ciudades o países)' },
+  { id: 'listapv', title: 'Sumar 4 puntos de venta a la lista (veterinarias, tiendas, grooming)' },
+  { id: 'cont5', title: '5 contactos, de cualquier línea', auto: { kind: 'contacto', n: 5 } },
 ];
+const MORNING_SELL: Def[] = [
+  { id: 'c33r', title: '5 contactos para 33r', auto: { kind: 'contacto', n: 5, line: '33r' } },
+  { id: 'cnut', title: '3 contactos para Nutribites', auto: { kind: 'contacto', n: 3, line: 'nutribites' } },
+  { id: 'cdog', title: '2 contactos para Dogo', auto: { kind: 'contacto', n: 2, line: 'dogo' } },
+  { id: 'seg', title: 'Dar seguimiento a quien respondió ayer' },
+];
+const dayBlocks = (n: 1 | 2 | 3): BlockDef[] => [
+  { id: 'am', when: 'Mañana · Ventas', minutes: 90, items: n === 1 ? MORNING_BUILD : MORNING_SELL },
+  { id: 'md', when: 'Mediodía · Entrega', minutes: 90, items: n === 1
+    ? [{ id: 'oferta', title: 'Avanzar la oferta de 33r y el catálogo' }, { id: 'muestras', title: 'Preparar las muestras' }]
+    : [{ id: 'e33r', title: 'Avanzar el trabajo o la propuesta de 33r' },
+       { id: 'muestra', title: 'Dejar 1 muestra en un punto de venta', auto: { kind: 'muestra', n: 1 } },
+       { id: 'reunion', title: '1 reunión o visita', auto: { kind: 'reunion', n: 1 } },
+       ...(n === 3 ? [{ id: 'ref', title: 'Pedir un referido a un cliente que ya compró' }] : [])] },
+  { id: 'pm', when: 'Tarde · Control', minutes: 30, items: [
+    { id: 'cobro', title: 'Cobrar o pedir pago pendiente' }, { id: 'reg', title: 'Registrar ingresos y actividad de hoy' },
+    { id: 'man', title: 'Escribir los 3 pendientes de mañana' }] },
+];
+const MILESTONES: Record<1 | 2 | 3, Def[]> = {
+  1: [{ id: 'l33r', title: 'Lista de 25 prospectos de 33r' }, { id: 'lpv', title: 'Lista de 25 puntos de venta' },
+      { id: 'of', title: 'Oferta de 33r con precio cerrado' }, { id: 'cat', title: 'Catálogo de una página con precios al mayorista' },
+      { id: 'caja', title: 'Caja de muestras armada' }],
+  2: [{ id: 'cli', title: 'Primer cliente de 33r con pago mensual' }, { id: 'pn', title: '3 puntos piloto de Nutribites' },
+      { id: 'pd', title: '3 puntos piloto de Dogo' }, { id: 'ped', title: 'Primer pedido que se repite' }],
+  3: [{ id: 'dup', title: 'Duplicar los puntos de venta que más rotan' }, { id: 'dis', title: '1 distribuidor o aliado que multiplique' },
+      { id: 'rev', title: 'Revisión semanal hecha y la línea débil recortada' }],
+};
+const phaseNo = (db: Db, now: number): 1 | 2 | 3 => (PHASES.findIndex((p) => p.name === phase(db, now).name) + 1) as 1 | 2 | 3;
+
+export interface CheckItem { id: string; title: string; done: boolean; auto: boolean; progress?: string }
+export interface CheckBlock { id: string; when: string; minutes: number; items: CheckItem[] }
+const checked = (db: Db, key: string) => new Set(db.all<{ item: string }>('SELECT item FROM s3_check WHERE key=?', [key]).map((r) => r.item));
+
+export function checklist(db: Db, now = Date.now()) {
+  const day = localDay(now); const done = checked(db, day);
+  const blocks: CheckBlock[] = dayBlocks(phaseNo(db, now)).map((b) => ({ id: b.id, when: b.when, minutes: b.minutes, items: b.items.map((it) => {
+    if (it.auto) {
+      const q = it.auto.line ? ['SELECT COUNT(*) n FROM s3_activity WHERE day=? AND kind=? AND line=?', [day, it.auto.kind, it.auto.line]]
+        : ['SELECT COUNT(*) n FROM s3_activity WHERE day=? AND kind=?', [day, it.auto.kind]];
+      const n = db.get<{ n: number }>(q[0] as string, q[1] as unknown[])?.n ?? 0;
+      return { id: it.id, title: it.title, done: n >= it.auto.n, auto: true, progress: `${Math.min(n, it.auto.n)}/${it.auto.n}` };
+    }
+    return { id: it.id, title: it.title, done: done.has(it.id), auto: false };
+  }) }));
+  const all = blocks.flatMap((b) => b.items); const nDone = all.filter((i) => i.done).length;
+  return { blocks, done: nDone, total: all.length, pct: Math.round((nDone / all.length) * 100), complete: nDone === all.length, minutes: blocks.reduce((a, b) => a + b.minutes, 0) };
+}
+/** Alterna una tarea manual del día. Las automáticas se completan solas con la actividad anotada. */
+export function toggleCheck(db: Db, itemId: string, now = Date.now()): boolean {
+  const manual = dayBlocks(phaseNo(db, now)).flatMap((b) => b.items).find((i) => i.id === itemId && !i.auto);
+  if (!manual) return false;
+  const day = localDay(now);
+  if (db.run('DELETE FROM s3_check WHERE key=? AND item=?', [day, itemId]).changes === 0)
+    db.run('INSERT INTO s3_check (key,item,at) VALUES (?,?,?)', [day, itemId, now]);
+  return true;
+}
+export function milestones(db: Db, now = Date.now()) {
+  const n = phaseNo(db, now); const done = checked(db, `fase:${n}`);
+  const items = MILESTONES[n].map((m) => ({ id: m.id, title: m.title, done: done.has(m.id) }));
+  return { phase: n, name: phase(db, now).name, items, done: items.filter((i) => i.done).length };
+}
+export function toggleMilestone(db: Db, itemId: string, now = Date.now()): boolean {
+  const n = phaseNo(db, now); if (!MILESTONES[n].some((m) => m.id === itemId)) return false;
+  const key = `fase:${n}`;
+  if (db.run('DELETE FROM s3_check WHERE key=? AND item=?', [key, itemId]).changes === 0) db.run('INSERT INTO s3_check (key,item,at) VALUES (?,?,?)', [key, itemId, now]);
+  return true;
+}
+
 export const CAPITAL = [
   { what: 'Muestras y empaque pequeño', cents: 6_000 }, { what: 'Catálogo, etiquetas y presentación', cents: 6_000 },
   { what: 'Stock mínimo, solo contra pedido confirmado', cents: 8_000 },

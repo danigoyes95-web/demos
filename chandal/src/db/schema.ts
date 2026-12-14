@@ -235,4 +235,12 @@ CREATE TABLE s3_activity (
 CREATE INDEX idx_s3_activity ON s3_activity(day);
 INSERT INTO settings VALUES ('s3_goal_cents','200000'),('s3_start','2026-12-14'),('s3_birthday','12-21'),('s3_daily_contacts','10');
 `,
+  /* ───────── v5: checklist diaria y hitos de fase del Sistema 3 ───────── */
+  `
+CREATE TABLE s3_check (
+  key TEXT NOT NULL,            -- día (YYYY-MM-DD) para la checklist diaria, 'fase:N' para los hitos
+  item TEXT NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY (key, item)
+);
+`,
 ];

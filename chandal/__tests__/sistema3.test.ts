@@ -49,4 +49,36 @@ describe('Sistema 3', () => {
     expect(S.LINES.reduce((a, l) => a + l.goalCents, 0)).toBe(200_000);
     expect(S.CAPITAL.reduce((a, c) => a + c.cents, 0)).toBe(20_000);
   });
+  it('checklist diaria: manuales se tachan, automáticas siguen la actividad', () => {
+    const db = testDb();
+    let c = S.checklist(db, NOON);
+    expect(c.total).toBe(8); expect(c.done).toBe(0); expect(c.minutes).toBe(210);
+    expect(S.toggleCheck(db, 'oferta', NOON)).toBe(true);
+    expect(S.toggleCheck(db, 'cont5', NOON)).toBe(false); // automática: no se alterna a mano
+    for (let i = 0; i < 5; i++) S.logActivity(db, 'dogo', 'contacto', NOON);
+    c = S.checklist(db, NOON);
+    expect(c.blocks[0].items.find((i) => i.id === 'cont5')).toMatchObject({ done: true, progress: '5/5' });
+    expect(c.done).toBe(2);
+    S.toggleCheck(db, 'oferta', NOON); expect(S.checklist(db, NOON).done).toBe(1); // se destacha
+  });
+  it('la checklist del día no se arrastra al día siguiente', () => {
+    const db = testDb();
+    S.toggleCheck(db, 'man', NOON);
+    expect(S.checklist(db, NOON).done).toBe(1);
+    expect(S.checklist(db, NOON + 86_400_000).done).toBe(0);
+  });
+  it('la fase 2 trae contactos por línea, muestra y reunión; completar todo marca el día', () => {
+    const db = testDb(); const D8 = NOON + 7 * 86_400_000;
+    let c = S.checklist(db, D8); expect(c.blocks[0].items.map((i) => i.id)).toEqual(['c33r', 'cnut', 'cdog', 'seg']);
+    for (const [l, n] of [['33r', 5], ['nutribites', 3], ['dogo', 2]] as const) for (let i = 0; i < n; i++) S.logActivity(db, l, 'contacto', D8);
+    S.logActivity(db, 'dogo', 'muestra', D8); S.logActivity(db, 'dogo', 'reunion', D8);
+    for (const id of ['seg', 'e33r', 'cobro', 'reg', 'man']) S.toggleCheck(db, id, D8);
+    c = S.checklist(db, D8); expect(c.complete).toBe(true); expect(c.pct).toBe(100);
+  });
+  it('hitos de la fase se tachan y persisten por fase', () => {
+    const db = testDb();
+    expect(S.toggleMilestone(db, 'of', NOON)).toBe(true); expect(S.toggleMilestone(db, 'cli', NOON)).toBe(false);
+    expect(S.milestones(db, NOON)).toMatchObject({ phase: 1, done: 1 });
+    expect(S.milestones(db, NOON + 7 * 86_400_000)).toMatchObject({ phase: 2, done: 0 });
+  });
 });
