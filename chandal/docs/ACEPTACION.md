@@ -25,3 +25,8 @@ En tu teléfono (manuales):
 # No negociables (flexiones y lectura)
 Automatizadas: 30 flexiones y 30 min sembrados; 10+20 flexiones cumplen; deshacer última ronda; lectura activar/pausar suma tiempo real; dos rondas de 15 min cumplen; el cronómetro cuenta con la app cerrada (se calcula desde la hora de inicio); mañana empieza de cero; meta editable.
 En tu teléfono: en **Hoy**, sección NO NEGOCIABLES: toca "+10" por la mañana y "+20" por la tarde → "hecho". Lectura: ▶ Activar, cierra la app 2 min, vuelve: sigue contando; ⏸ Pausar suma la ronda.
+
+# Hito 3 · Finanzas (USD base)
+Automatizadas (`npm test`, 89 pasan): parseo de montos (12,50 / 1.234,56 / 1,234.56) sin flotantes, guardar solo con monto, categorías aprendidas, multimoneda con tasa congelada por movimiento, redondeo, transferencias y saldos, hoy/semana/mes, presupuesto 80%/100% una vez, pausa de 24 h (espera → pregunta → comprar/descartar), comparación con el mes anterior en el mismo tramo, suscripciones (equivalente mensual, aviso previo, cobro avanza fecha, fin de mes), detección de recurrentes, deudas, metas, búsqueda natural ("lo que gasté en gasolina en octubre"), CSV a prueba de fórmulas, respaldo/restauración JSON atómico.
+Navegador: $ → 1,2,5 → Comida → monto cuenta hacia arriba → vuelve a Hoy; Deseo + pausa → "En pausa" → a las 24 h "¿Sigues queriéndolo?" → "Ya no lo quiero" → "Decidiste no gastar $80.00"; búsqueda natural.
+En tu teléfono: (1) botón $ de Hoy → registrar un gasto en < 4 s. (2) Dinero → Presupuesto → total → registrar hasta pasar 80%: aviso suave. (3) Dinero → Respaldo (JSON) descarga archivo; Restaurar lo recupera. (4) Hoy → ⋯ en "Pagar luz" → "Al marcar, registrar gasto" → al marcarla abre el gasto con la nota.

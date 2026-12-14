@@ -15,7 +15,7 @@ Los datos viven en el navegador del teléfono (SQLite en IndexedDB). Por eso el 
 |---|---|---|
 | S1 | Esquema completo + checklist (web instalable) | **Hecho y probado en navegador; falta probarlo en tu teléfono** |
 | S2 | Práctica estoica: temporizador, intención, revisión, diario, progreso | **Hecho y probado en navegador.** Citas: pendientes de fuente (ver CITAS.md) |
-| S3 | Finanzas + widget de finanzas + pausa de 24 h | pendiente |
+| S3 | Finanzas: gasto rápido, presupuesto, pausa de 24 h, suscripciones, deudas, metas, búsqueda, CSV/respaldo | **Hecho y probado en navegador** (el widget de finanzas no existe en web) |
 | S4 | Captura con foto + Edge Function de IA | pendiente |
 | S5 | Bóveda cifrada, pulido visual, respaldo/restauración | pendiente |
 

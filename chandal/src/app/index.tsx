@@ -10,6 +10,7 @@ import { scheduleItemReminder, cancelItemReminder } from '../domain/reminders';
 import { refreshWidgets } from '../widget/refresh';
 import { Habits } from '../ui/Habits';
 import { allMet } from '../domain/habits';
+import * as Money from '../domain/money';
 import { radius, space, type as ty } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 
@@ -60,6 +61,7 @@ export default function Hoy() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const c = C.complete(db, it.id);
     cancelItemReminder(it.id);
+    if (it.action === 'expense') { changed(); router.push(`/expense?item=${it.id}&title=${encodeURIComponent(it.title)}` as never); return; }
     showUndo('Hecho', () => { c.undo(); changed(); });
     changed();
   };
@@ -71,6 +73,7 @@ export default function Hoy() {
       { text: 'Mover a…', onPress: () => Alert.alert('Mover a', undefined, [
         ...lists.filter((l) => l.id !== listId).map((l) => ({ text: l.name, onPress: () => { C.moveToList(db, it.id, l.id); changed(); } })),
         { text: 'Cancelar', style: 'cancel' as const }]) },
+      { text: it.action === 'expense' ? 'Quitar vínculo a gasto' : 'Al marcar, registrar gasto', onPress: () => { db.run('UPDATE items SET action=? WHERE id=?', [it.action === 'expense' ? null : 'expense', it.id]); changed(); } },
       { text: 'Repetir cada día', onPress: () => { C.setRecurrence(db, it.id, { freq: 'daily', interval_n: 1, days_mask: 0 }); changed(); } },
       { text: 'Recordarme mañana 9:00', onPress: () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0);
         db.run('UPDATE items SET due_at=? WHERE id=?', [d.getTime(), it.id]); scheduleItemReminder(db, it.id); changed(); } },
@@ -98,6 +101,7 @@ export default function Hoy() {
     );
   };
 
+  const asksDue = Money.dueAsks(db).length; const chargesDue = Money.upcomingCharges(db).length;
   const dayDone = sec.mine.length === 0 && sec.done.length > 0 && listId === 'hoy' && allMet(db);
 
   return (
@@ -105,7 +109,10 @@ export default function Hoy() {
       <View style={{ paddingHorizontal: space.l, paddingTop: space.m }}>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
           <Text style={[ty.display, { color: t.text }]}>{lists.find((l) => l.id === listId)?.name ?? 'Hoy'}</Text>
-          <Pressable onPress={() => router.push('/practice')} hitSlop={12} accessibilityLabel="Práctica estoica"><Text style={{ color: t.accent, fontSize: 16 }}>Práctica ›</Text></Pressable>
+          <View style={{ flexDirection: 'row' }}>
+            <Pressable onPress={() => router.push('/money')} hitSlop={12} accessibilityLabel="Dinero"><Text style={{ color: t.accent, fontSize: 16, marginRight: space.l }}>Dinero</Text></Pressable>
+            <Pressable onPress={() => router.push('/practice')} hitSlop={12} accessibilityLabel="Práctica estoica"><Text style={{ color: t.accent, fontSize: 16 }}>Práctica ›</Text></Pressable>
+          </View>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.m, flexGrow: 0 }} keyboardShouldPersistTaps="handled">
           {lists.map((l) => (
@@ -121,6 +128,11 @@ export default function Hoy() {
       </View>
 
       {listId === 'hoy' && <View style={{ paddingHorizontal: space.l }}><Habits onChange={changed} /></View>}
+
+      {listId === 'hoy' && (asksDue > 0 || chargesDue > 0) && (
+        <Pressable onPress={() => router.push(asksDue ? '/money' : '/subs')} style={{ marginHorizontal: space.l, marginTop: space.s, padding: space.m, borderRadius: radius.m, backgroundColor: t.surface }}>
+          <Text style={{ color: t.accent }}>{asksDue ? `${asksDue} deseo${asksDue > 1 ? 's' : ''} esperando tu respuesta` : `${chargesDue} cobro${chargesDue > 1 ? 's' : ''} próximo${chargesDue > 1 ? 's' : ''}`} ›</Text>
+        </Pressable>)}
 
       {dayDone ? (
         <View style={{ padding: space.xl, alignItems: 'center' }}>
@@ -165,6 +177,10 @@ export default function Hoy() {
           </View>}
       />
 
+      <Pressable onPress={() => router.push('/expense')} accessibilityRole="button" accessibilityLabel="Gasto rápido"
+        style={{ position: 'absolute', right: space.l, bottom: space.xl, width: 56, height: 56, borderRadius: 28, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: t.accentInk, fontSize: 26, fontWeight: '600' }}>$</Text>
+      </Pressable>
       {undo && (
         <Pressable onPress={() => { undo.run(); setUndo(null); }} style={{ position: 'absolute', bottom: space.xl, alignSelf: 'center', backgroundColor: t.raised, paddingHorizontal: space.xl, paddingVertical: space.m, borderRadius: 99, flexDirection: 'row' }}>
           <Text style={{ color: t.text }}>{undo.label} · </Text><Text style={{ color: t.accent, fontWeight: '600' }}>Deshacer</Text>

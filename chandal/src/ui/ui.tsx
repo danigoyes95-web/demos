@@ -41,3 +41,16 @@ export function Button({ label, onPress, quiet }: { label: string; onPress: () =
 }
 export const VIRTUES: { id: 'sabiduria' | 'justicia' | 'coraje' | 'templanza'; name: string }[] = [
   { id: 'sabiduria', name: 'Sabiduría' }, { id: 'justicia', name: 'Justicia' }, { id: 'coraje', name: 'Coraje' }, { id: 'templanza', name: 'Templanza' }];
+
+import { TextInput } from 'react-native';
+export function Field({ value, onChange, placeholder, keyboard, label }: { value: string; onChange: (v: string) => void; placeholder: string; keyboard?: 'numeric' | 'default'; label?: string }) {
+  const t = useTheme();
+  return <TextInput value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={t.muted} keyboardType={keyboard === 'numeric' ? 'decimal-pad' : 'default'}
+    accessibilityLabel={label ?? placeholder}
+    style={[ty.body, { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, paddingHorizontal: space.l, paddingVertical: space.m, marginBottom: space.s }, { outlineWidth: 0 } as object]} />;
+}
+export function Bar({ pct, warn }: { pct: number; warn?: boolean }) {
+  const t = useTheme();
+  return <View style={{ height: 6, borderRadius: 3, backgroundColor: t.raised, marginVertical: space.s }}><View style={{ height: 6, borderRadius: 3, backgroundColor: warn ? t.muted : t.accent, width: `${Math.min(100, Math.max(0, pct))}%` }} /></View>;
+}
+export function Label({ children }: { children: string }) { const t = useTheme(); return <Text style={[ty.small, { color: t.muted, marginTop: space.l, marginBottom: space.s }]}>{children}</Text>; }
