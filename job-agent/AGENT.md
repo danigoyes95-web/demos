@@ -1,10 +1,7 @@
 # Daily routine (run every morning until Daniel says he is hired)
 
-## Step 0: get write access to the repo (do this first, every run)
-Scheduled sessions start WITHOUT push permission to `danigoyes95-web/demos` (git push returns 403). Before anything else:
-1. Call `mcp__claude-code-remote__add_repo` with owner `danigoyes95-web`, repo `demos`, access `push`.
-2. Follow its clone instructions for branch `claude/kind-meitner-f1waob`, then call `register_repo_root`.
-3. If add_repo is refused or denied, continue the search anyway, but say so in ONE line at the end of the email so Daniel knows today's tracker was not saved.
+## Note on repo access
+Scheduled sessions can only push if the repository is among the routine's sources (set in claude.ai/code/routines, Edit, Repository). `add_repo` does not exist in scheduled sessions. If `git push` returns 403, say so in ONE line inside the email.
 
 Read first: `profile.md` (goal, constraints, rules), `cv/master_en.md` (only source of CV facts), `companies.yaml`, `tracker/applications.csv`.
 
@@ -19,3 +16,6 @@ Read first: `profile.md` (goal, constraints, rules), `cv/master_en.md` (only sou
 
 ## When Daniel approves one
 Open a live session: fill the form (Playwright is preinstalled), attach the tailored CV, stop at the final button, show a screenshot, and submit only after a second explicit "send".
+
+## Which CV to send (say it for every recommended offer)
+Variants in Daniel's files: product-owner, customer-success, solutions-presales, growth-marketing (English); field-sales Spanish and English (for in-person consumer-goods sales roles in Ecuador).
