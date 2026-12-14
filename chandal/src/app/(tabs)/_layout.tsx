@@ -9,16 +9,15 @@ import { useTheme } from '../../theme/useTheme';
 import { font, radius, space } from '../../theme/tokens';
 import { Icon, Press, Sheen, Texture } from '../../ui/kit';
 
-type Name = 'today' | 'money' | 'practice' | 'book';
+type Name = 'today' | 'money' | 'practice' | 'target';
 const TABS: { route: string; label: string; icon: Name }[] = [
-  { route: 'index', label: 'Hoy', icon: 'today' }, { route: 'money', label: 'Dinero', icon: 'money' }, { route: 'practice', label: 'Práctica', icon: 'practice' }, { route: 'diary', label: 'Diario', icon: 'book' },
+  { route: 'index', label: 'Hoy', icon: 'today' }, { route: 'money', label: 'Dinero', icon: 'money' }, { route: 'sistema3', label: 'Sistema 3', icon: 'target' }, { route: 'practice', label: 'Práctica', icon: 'practice' },
 ];
 const ACTIONS: { label: string; hint: string; icon: 'task' | 'dollar' | 'camera' | 'timer'; to: string }[] = [
   { label: 'Nueva tarea', hint: 'Escribe y Enter', icon: 'task', to: '/?focus=1' },
   { label: 'Nuevo gasto', hint: 'Monto → categoría', icon: 'dollar', to: '/expense' },
   { label: 'Capturar', hint: 'Foto o texto', icon: 'camera', to: '/capture' },
   { label: 'Meditar', hint: '10 minutos', icon: 'timer', to: '/meditate' },
-  { label: 'Sistema 3', hint: 'Ingresos y actividad', icon: 'dollar', to: '/sistema3' },
 ];
 
 function Bar({ state }: { state: { index: number; routes: { key: string; name: string }[] } }) {
@@ -32,7 +31,7 @@ function Bar({ state }: { state: { index: number; routes: { key: string; name: s
       <Press key={r.route} onPress={() => router.navigate((r.route === 'index' ? '/' : '/' + r.route) as never)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={r.label}
         style={{ flex: 1, alignItems: 'center', paddingVertical: space.s }}>
         <Icon name={r.icon} color={c} size={24} />
-        <Text style={{ fontFamily: font.bodyMed, fontSize: 10.5, letterSpacing: 1, textTransform: 'uppercase', color: c, marginTop: 4 }}>{r.label}</Text>
+        <Text style={{ fontFamily: font.bodyMed, fontSize: 10, letterSpacing: 0.5, textTransform: 'uppercase', color: c, marginTop: 4 }}>{r.label}</Text>
         <View style={{ height: 2, width: on ? 18 : 0, backgroundColor: t.accent, borderRadius: 1, marginTop: 4 }} />
       </Press>);
   };

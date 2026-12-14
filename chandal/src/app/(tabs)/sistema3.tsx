@@ -1,13 +1,13 @@
 import React, { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { getDb } from '../db/expoDb';
-import * as S from '../domain/sistema3';
-import { fmt, parseAmount } from '../domain/money';
-import { Bar, Button, Card, Chip, Field, Label, Screen } from '../ui/ui';
-import { Icon, Press } from '../ui/kit';
-import { useTheme } from '../theme/useTheme';
-import { font, space, type as ty } from '../theme/tokens';
+import { getDb } from '../../db/expoDb';
+import * as S from '../../domain/sistema3';
+import { fmt, parseAmount } from '../../domain/money';
+import { Bar, Button, Card, Chip, Field, Label, Screen } from '../../ui/ui';
+import { Icon, Press } from '../../ui/kit';
+import { useTheme } from '../../theme/useTheme';
+import { font, space, type as ty } from '../../theme/tokens';
 
 export default function Sistema3() {
   const t = useTheme(); const db = getDb();
@@ -36,7 +36,7 @@ export default function Sistema3() {
     </Press>);
 
   return (
-    <Screen title="Sistema 3" sub={`Día ${ph.day} de ${ph.ofDays} · ${ph.name}`}>
+    <Screen title="Sistema 3" back={false} sub={`Día ${ph.day} de ${ph.ofDays} · ${ph.name}`}>
       <Card material="martillado">
         <View style={row}><Text style={[ty.title, { color: t.text }]}>{ck.done} / {ck.total} hoy</Text><Text style={[ty.body, { color: t.muted }]}>{ck.minutes} min en total</Text></View>
         <Bar pct={ck.pct} />

@@ -121,7 +121,7 @@ export function Ring({ size = 76, pct, stroke = 7, children }: { size?: number; 
 }
 
 /** Íconos de línea (24×24). */
-export function Icon({ name, size = 24, color }: { name: 'today' | 'money' | 'practice' | 'book' | 'plus' | 'close' | 'check' | 'camera' | 'timer' | 'task' | 'dollar'; size?: number; color: string }) {
+export function Icon({ name, size = 24, color }: { name: 'today' | 'money' | 'practice' | 'book' | 'plus' | 'close' | 'check' | 'camera' | 'timer' | 'task' | 'dollar' | 'target'; size?: number; color: string }) {
   const d: Record<string, string> = {
     today: 'M4 12.5l5 5L20 6.5',
     money: 'M3 7h18v12H3zM3 11h18M16 15h2',
@@ -130,6 +130,7 @@ export function Icon({ name, size = 24, color }: { name: 'today' | 'money' | 'pr
     plus: 'M12 5v14M5 12h14', close: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7.5',
     camera: 'M4 8h3l1.5-2h7L17 8h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
     timer: 'M12 8v5l3 2M12 21a8 8 0 100-16 8 8 0 000 16zM9 3h6',
+    target: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM12 12.1V12',
     task: 'M5 6h14M5 12h14M5 18h9', dollar: 'M12 3v18M16.5 7.5C15.5 6 13.8 5.5 12 5.5c-2.5 0-4 1.2-4 3s1.5 2.6 4 3.2 4 1.4 4 3.3-1.6 3-4 3c-2 0-3.7-.7-4.7-2.2',
   };
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><Path d={d[name]} /></Svg>;
