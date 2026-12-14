@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Pressable, View, type ViewStyle, type PressableProps } from 'react-native';
+import { Image, Pressable, View, type ViewStyle, type PressableProps } from 'react-native';
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring, withTiming, FadeInDown, Easing } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient as SvgGrad, Stop, Pattern, Rect, Line, RadialGradient, Path } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -51,11 +51,31 @@ export function Texture({ strength = 1, glow = true }: { strength?: number; glow
   );
 }
 
-/** Tarjeta de acero: borde fino con luz arriba, textura leve. */
-export function Panel({ children, style, textured = false }: { children: React.ReactNode; style?: ViewStyle; textured?: boolean }) {
+const TEX = {
+  grano: require('../../assets/design/tex-grano.jpg'),
+  martillado: require('../../assets/design/tex-martillado.jpg'),
+  cromo: require('../../assets/design/tex-cromo.jpg'),
+};
+/** Material real (arte de la lámina Acero): mosaico sin costuras, muy tenue para que el texto mande. */
+export function Material({ kind, opacity }: { kind: 'grano' | 'martillado'; opacity?: number }) {
+  const t = useTheme();
+  if (!t.dark) return null;
+  return <Image source={TEX[kind]} resizeMode="repeat" accessibilityElementsHidden pointerEvents="none"
+    style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', opacity: opacity ?? (kind === 'grano' ? 0.28 : 0.2) }} />;
+}
+/** Reflejo de cromo real sobre botones y chips activos. */
+export function Sheen({ opacity = 0.4 }: { opacity?: number }) {
+  return <Image source={TEX.cromo} resizeMode="stretch" accessibilityElementsHidden pointerEvents="none"
+    style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', opacity }} />;
+}
+
+/** Tarjeta de acero: grano mate de fondo, borde fino con luz arriba. `material="martillado"` para tarjetas protagonistas. */
+export function Panel({ children, style, textured = false, material = 'grano' }: { children: React.ReactNode; style?: ViewStyle; textured?: boolean; material?: 'grano' | 'martillado' }) {
   const t = useTheme();
   return (
     <View style={[{ backgroundColor: t.surface, borderRadius: radius.m, borderWidth: 1, borderColor: t.line, overflow: 'hidden' }, style]}>
+      <Material kind={material} />
+      {material === 'martillado' && t.dark && <LinearGradient pointerEvents="none" colors={['rgba(15,17,21,0.15)', 'rgba(15,17,21,0.85)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />}
       {textured && <Texture strength={0.8} glow={false} />}
       <LinearGradient pointerEvents="none" colors={[t.dark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.9)', 'transparent']} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1 }} />
       {children}
@@ -76,6 +96,7 @@ export function ChromeButton({ label, onPress, quiet, style, small }: { label: s
   return (
     <Press onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={{ borderRadius: radius.m, overflow: 'hidden', ...style }}>
       <LinearGradient colors={t.chrome} style={{ paddingVertical: pad, alignItems: 'center', borderRadius: radius.m }}>
+        <Sheen opacity={0.3} />
         <Txt style={{ fontFamily: font.display, fontSize: small ? 17 : 20, letterSpacing: 1.2, textTransform: 'uppercase', color: t.accentInk }}>{label}</Txt>
       </LinearGradient>
     </Press>);

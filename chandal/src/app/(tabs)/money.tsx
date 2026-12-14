@@ -3,6 +3,7 @@ import { Alert, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { getDb } from '../../db/expoDb';
 import * as M from '../../domain/money';
+import * as S3 from '../../domain/sistema3';
 import { Bar, Button, Card, Chip, Field, Label, Screen } from '../../ui/ui';
 import { pickText, saveFile } from '../../ui/files';
 import { useTheme } from '../../theme/useTheme';
@@ -22,7 +23,8 @@ export default function Money() {
 
   return (
     <Screen title="Dinero" back={false}>
-      <Card>
+      <View style={{ marginBottom: space.m }}><Button label={`Sistema 3 · ${S3.status(db).pct}% de la meta`} onPress={() => router.push('/sistema3')} /></View>
+      <Card material="martillado">
         <Text style={[ty.small, { color: t.muted }]}>ESTE MES</Text>
         <Text accessibilityLabel={`Gastado este mes ${f(tot.month)}`} style={big}>{f(tot.month)}</Text>
         {budget ? (<><Bar pct={budget.pct} warn={budget.pct >= 100} /><Text style={[ty.body, { color: t.muted }]}>de {f(budget.limit_cents)} · {budget.pct}%</Text></>)

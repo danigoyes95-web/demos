@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme/useTheme';
 import { font, radius, space } from '../../theme/tokens';
-import { Icon, Press, Texture } from '../../ui/kit';
+import { Icon, Press, Sheen, Texture } from '../../ui/kit';
 
 type Name = 'today' | 'money' | 'practice' | 'book';
 const TABS: { route: string; label: string; icon: Name }[] = [
@@ -18,6 +18,7 @@ const ACTIONS: { label: string; hint: string; icon: 'task' | 'dollar' | 'camera'
   { label: 'Nuevo gasto', hint: 'Monto → categoría', icon: 'dollar', to: '/expense' },
   { label: 'Capturar', hint: 'Foto o texto', icon: 'camera', to: '/capture' },
   { label: 'Meditar', hint: '10 minutos', icon: 'timer', to: '/meditate' },
+  { label: 'Sistema 3', hint: 'Ingresos y actividad', icon: 'dollar', to: '/sistema3' },
 ];
 
 function Bar({ state }: { state: { index: number; routes: { key: string; name: string }[] } }) {
@@ -61,6 +62,7 @@ function Bar({ state }: { state: { index: number; routes: { key: string; name: s
       <Press onPress={() => toggle(!open)} haptic={false} accessibilityRole="button" accessibilityLabel={open ? 'Cerrar acciones' : 'Acciones rápidas'}
         style={{ position: 'absolute', alignSelf: 'center', left: '50%', marginLeft: -34, bottom: 14 + ins.bottom, width: 68, height: 68, borderRadius: 34, overflow: 'hidden', borderWidth: 3, borderColor: t.bg }}>
         <LinearGradient colors={t.chrome} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <Sheen opacity={0.45} />
           <Animated.View style={fab}><Icon name="plus" size={30} color={t.accentInk} /></Animated.View>
         </LinearGradient>
       </Press>
