@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import { getDb } from '../../db/expoDb';
-import { addJournal, entryText, searchJournal, type Entry, type Virtue } from '../../domain/practice';
-import { Button, Card, Chip, Screen, VIRTUES } from '../../ui/ui';
-import { useTheme } from '../../theme/useTheme';
-import { radius, space, type as ty } from '../../theme/tokens';
+import { getDb } from '../db/expoDb';
+import { addJournal, entryText, searchJournal, type Entry, type Virtue } from '../domain/practice';
+import { Button, Card, Chip, Screen, VIRTUES } from '../ui/ui';
+import { useTheme } from '../theme/useTheme';
+import { radius, space, type as ty } from '../theme/tokens';
 
 const label: Record<string, string> = { free: 'Entrada', morning: 'Intención', evening: 'Revisión', capture: 'Captado' };
 
@@ -17,7 +17,7 @@ export default function Diary() {
   useEffect(reload, [reload]);
   const input = { color: t.text, backgroundColor: t.surface, borderRadius: radius.m, padding: space.m } as const;
   return (
-    <Screen title="Diario" back={false}>
+    <Screen title="Diario">
       <TextInput value={body} onChangeText={setBody} multiline placeholder="¿Qué quieres recordar de hoy?" placeholderTextColor={t.muted}
         style={[ty.body, input, { minHeight: 80, textAlignVertical: 'top' }, { outlineWidth: 0, outlineStyle: 'none' } as object]} accessibilityLabel="Nueva entrada" />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: space.m }}>

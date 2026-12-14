@@ -3,11 +3,11 @@ import { Alert, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { getDb } from '../../db/expoDb';
 import * as M from '../../domain/money';
-import * as S3 from '../../domain/sistema3';
 import { Bar, Button, Card, Chip, Field, Label, Screen } from '../../ui/ui';
+import { ChromeButton, Press } from '../../ui/kit';
 import { pickText, saveFile } from '../../ui/files';
 import { useTheme } from '../../theme/useTheme';
-import { space, type as ty, serif } from '../../theme/tokens';
+import { font, space, type as ty, serif } from '../../theme/tokens';
 
 export default function Money() {
   const t = useTheme(); const db = getDb();
@@ -19,23 +19,24 @@ export default function Money() {
   const month = M.monthOf(Date.now()); const tot = M.totals(db); const cats = M.byCategory(db, month);
   const budget = M.budgetStatus(db, month).find((b) => !b.category_id);
   const asks = M.dueAsks(db); const waiting = M.stillWaiting(db); const cmp = M.compareSentence(db);
-  const big = { fontFamily: serif, fontSize: 44, color: t.text } as const; void tick;
+  const big = { fontFamily: serif, fontSize: 56, color: t.text } as const; void tick;
 
   return (
     <Screen title="Dinero" back={false}>
-      <View style={{ marginBottom: space.m }}><Button label={`Sistema 3 · ${S3.status(db).pct}% de la meta`} onPress={() => router.push('/sistema3')} /></View>
       <Card material="martillado">
-        <Text style={[ty.small, { color: t.muted }]}>ESTE MES</Text>
+        <Text style={[ty.small, { color: t.muted }]}>GASTADO ESTE MES</Text>
         <Text accessibilityLabel={`Gastado este mes ${f(tot.month)}`} style={big}>{f(tot.month)}</Text>
         {budget ? (<><Bar pct={budget.pct} warn={budget.pct >= 100} /><Text style={[ty.body, { color: t.muted }]}>de {f(budget.limit_cents)} · {budget.pct}%</Text></>)
-          : <Text style={[ty.body, { color: t.muted }]} onPress={() => router.push('/budget')}>Define un presupuesto ›</Text>}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: space.m }}>
-          <Text style={[ty.body, { color: t.muted }]}>Hoy {f(tot.today)}</Text><Text style={[ty.body, { color: t.muted }]}>Semana {f(tot.week)}</Text>
-          <Text style={[ty.body, { color: t.muted }]}>Ingresos {f(tot.income)}</Text>
+          : <Press onPress={() => router.push('/budget')} hitSlop={8}><Text style={[ty.body, { color: t.muted }]}>Sin presupuesto · Definir ›</Text></Press>}
+        <View style={{ flexDirection: 'row', marginTop: space.l, paddingTop: space.m, borderTopWidth: 1, borderTopColor: t.line }}>
+          {[['HOY', tot.today], ['SEMANA', tot.week], ['ENTRÓ', tot.income]].map(([l, v], i) => (
+            <View key={l as string} style={{ flex: 1, alignItems: i === 0 ? 'flex-start' : i === 1 ? 'center' : 'flex-end' }}>
+              <Text style={[ty.small, { color: t.faint }]}>{l as string}</Text><Text style={{ fontFamily: font.display, fontSize: 22, color: t.text, marginTop: 2 }}>{f(v as number)}</Text>
+            </View>))}
         </View>
         {cmp && <Text style={[ty.body, { color: t.accent, marginTop: space.m }]}>{cmp}</Text>}
       </Card>
-      <Button label="Nuevo gasto" onPress={() => router.push('/expense')} />
+      <ChromeButton label="Nuevo gasto" onPress={() => router.push('/expense')} />
 
       {asks.length > 0 && (<><Label>¿SIGUES QUERIÉNDOLO?</Label>
         {asks.map((a) => (
@@ -51,16 +52,16 @@ export default function Money() {
         {waiting.map((w) => <Card key={w.id}><Text style={[ty.body, { color: t.muted }]}>{w.merchant || w.note || 'Un deseo'} · {M.fmt(w.amount_cents, w.currency, priv)} · te pregunto mañana</Text></Card>)}
         {M.notSpent(db) > 0 && <Text style={[ty.body, { color: t.muted }]}>Decidiste no gastar {f(M.notSpent(db))}.</Text>}</>)}
 
-      <Label>NECESIDAD, DESEO, INVERSIÓN</Label>
-      <Card><Text style={[ty.body, { color: t.text }]}>{M.natureSentence(db, month)}</Text></Card>
-
-      <Label>POR CATEGORÍA</Label>
-      {cats.length === 0 && <Text style={[ty.body, { color: t.muted }]}>Sin gastos este mes. Registra el primero con "Nuevo gasto".</Text>}
-      {cats.map((c) => (
-        <View key={c.id ?? 'x'} style={{ marginBottom: space.s }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={[ty.body, { color: t.text }]}>{c.name}</Text><Text style={[ty.body, { color: t.muted }]}>{f(c.cents)}</Text></View>
-          <Bar pct={(c.cents / Math.max(1, cats[0].cents)) * 100} />
-        </View>))}
+      <Label>EN QUÉ SE VA</Label>
+      <Card>
+        <Text style={[ty.body, { color: t.text }]}>{M.natureSentence(db, month)}</Text>
+        {cats.length > 0 && <View style={{ marginTop: space.m }}>{cats.map((c) => (
+          <View key={c.id ?? 'x'} style={{ marginBottom: space.xs }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={[ty.body, { color: t.text }]}>{c.name}</Text><Text style={[ty.body, { color: t.muted }]}>{f(c.cents)}</Text></View>
+            <Bar pct={(c.cents / Math.max(1, cats[0].cents)) * 100} />
+          </View>))}</View>}
+        {cats.length === 0 && <Text style={[ty.body, { color: t.muted, marginTop: space.s }]}>Registra tu primer gasto con "Nuevo gasto".</Text>}
+      </Card>
 
       <Label>BUSCAR</Label>
       <Field value={q} onChange={(v) => { setQ(v); setRes(v.trim() ? M.searchTx(db, v) : null); }} placeholder="lo que gasté en gasolina en octubre" />
@@ -69,11 +70,15 @@ export default function Money() {
         {res.rows.slice(0, 8).map((r) => <Text key={r.id} style={[ty.small, { color: t.muted, marginTop: 4 }]}>{r.day} · {M.fmt(r.base, M.baseCurrency(db), priv)} · {r.merchant || r.note || r.cat || ''}</Text>)}
       </Card>)}
 
-      <Label>MÁS</Label>
-      <Button quiet label={`Suscripciones · ${f(M.subscriptionsMonthly(db))}/mes`} onPress={() => router.push('/subs')} />
-      <Button quiet label={`Deudas y me deben`} onPress={() => router.push('/debts')} />
-      <Button quiet label="Metas de ahorro" onPress={() => router.push('/goals')} />
-      <Button quiet label="Presupuesto" onPress={() => router.push('/budget')} />
+      <Label>HERRAMIENTAS</Label>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        {([['Suscripciones', `${f(M.subscriptionsMonthly(db))}/mes`, '/subs'], ['Deudas', 'Debo y me deben', '/debts'], ['Metas de ahorro', 'Aparta para algo', '/goals'], ['Presupuesto', budget ? `${budget.pct}% usado` : 'Sin definir', '/budget']] as const).map(([ti, sub, to]) => (
+          <Press key={ti} onPress={() => router.push(to)} style={{ width: '48.5%' }}>
+            <Card><Text style={{ fontFamily: font.display, fontSize: 19, letterSpacing: 0.6, textTransform: 'uppercase', color: t.text }}>{ti}</Text><Text style={[ty.small, { color: t.muted, marginTop: 4, textTransform: 'none', letterSpacing: 0 }]}>{sub}</Text></Card>
+          </Press>))}
+      </View>
+
+      <Label>DATOS</Label>
       <Button quiet label={priv ? 'Mostrar montos' : 'Ocultar montos (modo privado)'} onPress={() => { db.run("UPDATE settings SET value=? WHERE key='private_mode'", [priv ? '0' : '1']); refresh(); }} />
       <Button quiet label="Exportar movimientos (CSV)" onPress={() => saveFile('chandal-movimientos.csv', M.exportCsv(db), 'text/csv')} />
       <Button quiet label="Respaldo (JSON)" onPress={() => saveFile(`chandal-respaldo-${new Date().toISOString().slice(0, 10)}.json`, M.backupJson(db), 'application/json')} />
