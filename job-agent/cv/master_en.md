@@ -47,10 +47,10 @@ Founder-operator with a Marketing & Business Management engineering degree who b
 - Developed intercultural communication strategies for the US market.
 - Drove upselling that raised average ticket; optimized the customer experience on site.
 
-### Marketing Director, then Wholesale Sales Rep — Licores Don Guido · 2019 – 2022
+### Wholesale Sales Rep, then Marketing Director — Licores Don Guido · 2019 – 2022
+- Managed strategic B2B accounts and territory coverage; ran trade-marketing promotions at point of sale.
 - Led omnichannel marketing (digital and traditional) to expand national market share and speed up inventory rotation; ran paid digital campaigns tied to volume and margin growth.
 - Led a high-performance team aligned to national commercial targets.
-- Managed strategic B2B accounts and territory coverage; ran trade-marketing promotions at point of sale.
 
 ### Earlier roles · 2017 – 2021
 - **B2B Account Executive (sponsorships), Mushuc Runa**, 2020–2021: negotiated corporate sports sponsorships and custom value propositions.
