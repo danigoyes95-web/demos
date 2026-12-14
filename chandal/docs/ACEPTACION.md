@@ -36,3 +36,5 @@ En tu teléfono: (1) botón $ de Hoy → registrar un gasto en < 4 s. (2) Dinero
 - [ ] Registrar ingreso por línea con nota; "Quitar" lo borra.
 - [ ] Contactos/muestras/reuniones/pedidos del día suman y se pueden deshacer; progreso 10 contactos diarios.
 - [ ] Muestra día del plan (de 90), fase, cuenta atrás al cumpleaños (21 dic), capital $200 y reglas de riesgo.
+- [ ] Sistema 3 es una checklist diaria por bloques (mañana, mediodía, tarde); las tareas de contactos/muestras/reuniones se completan solas con la actividad anotada.
+- [ ] La checklist se reinicia cada día; los hitos de la fase se mantienen.
