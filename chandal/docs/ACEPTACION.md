@@ -30,3 +30,11 @@ En tu teléfono: en **Hoy**, sección NO NEGOCIABLES: toca "+10" por la mañana 
 Automatizadas (`npm test`, 89 pasan): parseo de montos (12,50 / 1.234,56 / 1,234.56) sin flotantes, guardar solo con monto, categorías aprendidas, multimoneda con tasa congelada por movimiento, redondeo, transferencias y saldos, hoy/semana/mes, presupuesto 80%/100% una vez, pausa de 24 h (espera → pregunta → comprar/descartar), comparación con el mes anterior en el mismo tramo, suscripciones (equivalente mensual, aviso previo, cobro avanza fecha, fin de mes), detección de recurrentes, deudas, metas, búsqueda natural ("lo que gasté en gasolina en octubre"), CSV a prueba de fórmulas, respaldo/restauración JSON atómico.
 Navegador: $ → 1,2,5 → Comida → monto cuenta hacia arriba → vuelve a Hoy; Deseo + pausa → "En pausa" → a las 24 h "¿Sigues queriéndolo?" → "Ya no lo quiero" → "Decidiste no gastar $80.00"; búsqueda natural.
 En tu teléfono: (1) botón $ de Hoy → registrar un gasto en < 4 s. (2) Dinero → Presupuesto → total → registrar hasta pasar 80%: aviso suave. (3) Dinero → Respaldo (JSON) descarga archivo; Restaurar lo recupera. (4) Hoy → ⋯ en "Pagar luz" → "Al marcar, registrar gasto" → al marcarla abre el gasto con la nota.
+
+## Sistema 3 (tres ingresos → $2,000/mes)
+- [ ] Dinero → "Sistema 3": muestra ganancia neta del mes contra $2,000, con las metas por línea (33r $1,000, Nutribites $600, Dogo $400).
+- [ ] Registrar ingreso por línea con nota; "Quitar" lo borra.
+- [ ] Contactos/muestras/reuniones/pedidos del día suman y se pueden deshacer; progreso 10 contactos diarios.
+- [ ] Muestra día del plan (de 90), fase, cuenta atrás al cumpleaños (21 dic), capital $200 y reglas de riesgo.
+- [ ] Sistema 3 es una checklist diaria por bloques (mañana, mediodía, tarde); las tareas de contactos/muestras/reuniones se completan solas con la actividad anotada.
+- [ ] La checklist se reinicia cada día; los hitos de la fase se mantienen.
