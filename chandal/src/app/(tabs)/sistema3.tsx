@@ -40,7 +40,7 @@ export default function Sistema3() {
       <Card material="martillado">
         <View style={row}><Text style={[ty.title, { color: t.text }]}>{ck.done} / {ck.total} hoy</Text><Text style={[ty.body, { color: t.muted }]}>{ck.minutes} min en total</Text></View>
         <Bar pct={ck.pct} />
-        <Text style={[ty.body, { color: ck.complete ? t.text : t.muted }]}>{ck.complete ? 'Día cumplido. El resto es tuyo.' : `Faltan ${ck.total - ck.done}. Hazlas en orden, bloque por bloque.`}</Text>
+        <Text style={[ty.body, { color: ck.complete ? t.text : t.muted }]}>{ck.complete ? 'Día cumplido. El resto es tuyo.' : `Faltan ${ck.total - ck.done}.`}</Text>
       </Card>
 
       {ck.blocks.map((b) => (
@@ -49,10 +49,14 @@ export default function Sistema3() {
           {b.items.map((it) => <Item key={it.id} title={it.title} done={it.done} auto={it.auto} progress={it.progress} onPress={it.auto ? undefined : () => { S.toggleCheck(db, it.id); bump(); }} />)}
           {b.id === 'am' && (<>
             <View style={{ height: 1, backgroundColor: t.line, marginVertical: space.s }} />
-            <Text style={[ty.small, { color: t.muted, marginBottom: space.s }]}>ANOTAR ACTIVIDAD</Text>
+            <Text style={[ty.small, { color: t.muted, marginBottom: space.s }]}>ANOTAR ACTIVIDAD · ELIGE LA LÍNEA Y TOCA</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{S.LINES.map((l) => <Chip key={l.id} label={l.name} on={line === l.id} onPress={() => setLine(l.id)} />)}</View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{S.KINDS.map((k) => <Chip key={k.id} label={`+ ${k.label}`} onPress={() => act(k.id)} />)}</View>
-            <Text style={[ty.body, { color: t.muted }]}>Hoy: {pl(td.counts.contacto, 'contacto', 'contactos')} · {pl(td.counts.muestra, 'muestra', 'muestras')} · {pl(td.counts.reunion, 'reunión', 'reuniones')} · {pl(td.counts.pedido, 'pedido', 'pedidos')}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>{S.KINDS.map((k) => (
+              <Press key={k.id} onPress={() => act(k.id)} accessibilityLabel={`Sumar ${k.label} a ${lineName(line)}`}
+                style={{ width: '23.5%', alignItems: 'center', paddingVertical: space.m, borderRadius: 14, borderWidth: 1, borderColor: t.lineStrong, backgroundColor: t.raised }}>
+                <Text style={{ fontFamily: font.display, fontSize: 26, color: t.text }}>{td.counts[k.id]}</Text>
+                <Text style={{ fontFamily: font.bodyMed, fontSize: 11, color: t.muted }}>{k.label}</Text>
+              </Press>))}</View>
             {lastAct && <Press onPress={() => { S.undoActivity(db, lastAct); setLastAct(null); bump(); }}><Text style={[ty.body, { color: t.text, marginTop: space.s, fontFamily: font.bodyMed }]}>Deshacer el último</Text></Press>}
           </>)}
         </Card>))}
