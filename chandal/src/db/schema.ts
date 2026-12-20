@@ -243,4 +243,13 @@ CREATE TABLE s3_check (
   PRIMARY KEY (key, item)
 );
 `,
+  /* ───────── v6: constelaciones completadas y carta del día ───────── */
+  `
+CREATE TABLE constellation_done (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
+CREATE TABLE daily_card (
+  day TEXT PRIMARY KEY, card_id TEXT NOT NULL,
+  saved INTEGER NOT NULL DEFAULT 0,             -- 1 = la reflexión ya está en el Diario
+  at INTEGER NOT NULL
+);
+`,
 ];

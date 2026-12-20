@@ -38,3 +38,7 @@ En tu teléfono: (1) botón $ de Hoy → registrar un gasto en < 4 s. (2) Dinero
 - [ ] Muestra día del plan (de 90), fase, cuenta atrás al cumpleaños (21 dic), capital $200 y reglas de riesgo.
 - [ ] Sistema 3 es una checklist diaria por bloques (mañana, mediodía, tarde); las tareas de contactos/muestras/reuniones se completan solas con la actividad anotada.
 - [ ] La checklist se reinicia cada día; los hitos de la fase se mantienen.
+
+## Constelaciones y Carta del día
+- [ ] Práctica → Constelaciones: unir las estrellas en orden dibuja la figura; al completar aparece el mito; las completadas quedan con ✓. Unir dos estrellas que no van juntas no castiga.
+- [ ] Práctica → Carta del día: una sola carta por día (no cambia al reabrir); al voltearla se ve la invitación y la pregunta; "Guardar en el Diario" crea la entrada y se encuentra al buscar.
