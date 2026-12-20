@@ -7,6 +7,7 @@ import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture
 import Animated, { FadeIn, FadeOut, LinearTransition, useAnimatedStyle, useSharedValue, withTiming, Easing } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getDb } from '../../db/expoDb';
+import * as S3 from '../../domain/sistema3';
 import * as C from '../../domain/checklist';
 import * as H from '../../domain/habits';
 import * as Money from '../../domain/money';
@@ -15,7 +16,7 @@ import { refreshWidgets } from '../../widget/refresh';
 import { font, radius, space, type as ty } from '../../theme/tokens';
 import { useTheme } from '../../theme/useTheme';
 import { Habits } from '../../ui/Habits';
-import { Backdrop, Chip } from '../../ui/ui';
+import { Backdrop, Bar, Chip } from '../../ui/ui';
 import { Icon, Panel, Press, Ring, Rise, Texture } from '../../ui/kit';
 
 interface ListRow { id: string; name: string }
@@ -136,6 +137,15 @@ export default function Hoy() {
         {text.trim().length > 0 && <Animated.View entering={FadeIn.duration(120)}><Press onPress={add} accessibilityLabel="Agregar"><Text style={{ fontFamily: font.display, fontSize: 18, letterSpacing: 1, color: t.accent }}>AGREGAR</Text></Press></Animated.View>}
       </Panel></Rise>
       {listId === 'hoy' && <Rise i={3}><Habits onChange={changed} /></Rise>}
+      {listId === 'hoy' && (() => { const ck = S3.checklist(db); return (
+        <Rise i={4}><Press onPress={() => router.navigate('/sistema3' as never)} accessibilityLabel="Abrir Sistema 3" style={{ marginTop: space.s }}>
+          <Panel style={{ padding: space.l }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <Text style={{ fontFamily: font.bodyMed, fontSize: 16, color: t.text }}>Sistema 3 · plan de hoy</Text>
+              <Text style={{ fontFamily: font.display, fontSize: 24, color: ck.complete ? t.accent : t.text }}>{ck.done}<Text style={{ fontSize: 15, color: t.faint }}> / {ck.total}  ›</Text></Text>
+            </View>
+            <Bar pct={ck.pct} />
+          </Panel></Press></Rise>); })()}
       {(asksDue > 0 || chargesDue > 0) && listId === 'hoy' && (
         <Rise i={4}><Press onPress={() => router.push(asksDue ? '/money' : '/subs')} style={{ marginTop: space.s }}>
           <Panel style={{ padding: space.m }}><Text style={{ fontFamily: font.bodyMed, color: t.accent }}>{asksDue ? `${asksDue} deseo${asksDue > 1 ? 's' : ''} esperando tu respuesta` : `${chargesDue} cobro${chargesDue > 1 ? 's' : ''} próximo${chargesDue > 1 ? 's' : ''}`}  ›</Text></Panel>
@@ -166,10 +176,7 @@ export default function Hoy() {
         renderItem={({ item, drag, isActive }: RenderItemParams<C.Item>) => (
           <ScaleDecorator><Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} layout={LinearTransition.duration(180)}><Row it={item} drag={drag} active={isActive} /></Animated.View></ScaleDecorator>)}
         ListEmptyComponent={dayDone ? <View /> : (
-          <View style={{ paddingVertical: space.xl }}>
-            <Text style={[ty.title, { color: t.faint }]}>Nada por ahora</Text>
-            <Text style={[ty.body, { color: t.muted, marginTop: space.s }]}>Escribe arriba y pulsa Enter. Pega varias líneas y cada una será una tarea.</Text>
-          </View>)}
+          <Text style={[ty.body, { color: t.muted, paddingVertical: space.xl, textAlign: 'center' }]}>Sin pendientes. Escribe arriba y pulsa Enter; si pegas varias líneas, cada una es una tarea.</Text>)}
         ListFooterComponent={
           <View style={{ paddingBottom: 170 }}>
             {sec.notMine.length > 0 && (
