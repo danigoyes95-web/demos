@@ -38,17 +38,12 @@ export default function Sistema3() {
   return (
     <Screen title="Sistema 3" back={false} sub={`Día ${ph.day} de ${ph.ofDays} · ${ph.name} · mes ${pl12.month} de 12`}>
       <Card material="martillado">
-        <View style={row}><Text style={[ty.title, { color: t.text }]}>{ck.done} / {ck.total} hoy</Text><Text style={[ty.body, { color: t.muted }]}>{ck.minutes} min en total</Text></View>
+        <View style={row}><Text style={[ty.title, { color: t.text }]}>{ck.done} / {ck.total} hoy</Text><Text style={[ty.body, { color: t.muted }]}>{Math.floor(ck.minutes / 60)} h {ck.minutes % 60} min en total</Text></View>
         <Bar pct={ck.pct} />
         <Text style={[ty.body, { color: ck.complete ? t.text : t.muted }]}>{ck.complete ? 'Día cumplido. El resto es tuyo.' : `Faltan ${ck.total - ck.done}.`}</Text>
       </Card>
 
-      {ck.blocks.map((b) => (
-        <Card key={b.id}>
-          <View style={row}><Text style={[ty.small, { color: t.muted }]}>{b.when.toUpperCase()}</Text><Text style={[ty.small, { color: t.faint }]}>{b.minutes} MIN</Text></View>
-          {b.items.map((it) => <Item key={it.id} title={it.title} done={it.done} auto={it.auto} progress={it.progress} onPress={it.auto ? undefined : () => { S.toggleCheck(db, it.id); bump(); }} />)}
-          {b.id === 'am' && (<>
-            <View style={{ height: 1, backgroundColor: t.line, marginVertical: space.s }} />
+      <Card>
             <Text style={[ty.small, { color: t.muted, marginBottom: space.s }]}>ANOTAR ACTIVIDAD · ELIGE LA LÍNEA Y TOCA</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{S.LINES.map((l) => <Chip key={l.id} label={l.name} on={line === l.id} onPress={() => setLine(l.id)} />)}</View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>{S.KINDS.map((k) => (
@@ -58,7 +53,12 @@ export default function Sistema3() {
                 <Text style={{ fontFamily: font.bodyMed, fontSize: 11, color: t.muted }}>{k.label}</Text>
               </Press>))}</View>
             {lastAct && <Press onPress={() => { S.undoActivity(db, lastAct); setLastAct(null); bump(); }}><Text style={[ty.body, { color: t.text, marginTop: space.s, fontFamily: font.bodyMed }]}>Deshacer el último</Text></Press>}
-          </>)}
+      </Card>
+
+      {ck.blocks.map((b) => (
+        <Card key={b.id}>
+          <View style={row}><Text style={[ty.small, { color: t.muted }]}>{b.when.toUpperCase()}</Text><Text style={[ty.small, { color: t.faint }]}>{b.minutes} MIN</Text></View>
+          {b.items.map((it) => <Item key={it.id} title={it.title} done={it.done} auto={it.auto} progress={it.progress} onPress={it.auto ? undefined : () => { S.toggleCheck(db, it.id); bump(); }} />)}
         </Card>))}
 
       <Label>{`HITOS DE LA FASE · ${ms.done} DE ${ms.items.length}`}</Label>
@@ -74,6 +74,7 @@ export default function Sistema3() {
       <Label>NEGOCIOS Y PLAN</Label>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
         {[...S.LINES.map((l) => ({ key: l.id, label: `Ficha ${l.name}`, go: () => router.push({ pathname: '/ficha', params: { line: l.id } } as never) })),
+          { key: 'exp', label: 'Experimentos', go: () => router.push('/experimentos' as never) },
           { key: 'plan', label: 'Plan de 12 meses', go: () => router.push('/plan' as never) }].map((x) => (
           <Press key={x.key} onPress={x.go} accessibilityLabel={x.label}
             style={{ width: '48.5%', marginBottom: space.s, paddingVertical: space.l, alignItems: 'center', borderRadius: 14, borderWidth: 1, borderColor: t.lineStrong, backgroundColor: t.raised }}>

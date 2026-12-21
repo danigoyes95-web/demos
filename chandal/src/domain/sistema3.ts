@@ -1,5 +1,7 @@
 import type { Db } from '../db/adapter';
 import { DAY_MS, localDay, uid } from './util';
+import { CONTENT, CONTROL, LOCAL, REDES, REVIEW, SETUP_DAYS, type BlockDef, type Def } from '../data/s3dia';
+import { measureToday } from './experimentos';
 
 /** Sistema 3: tres ingresos (33r, Nutribites, Dogo) hacia una meta mensual neta, con actividad diaria medible. */
 export type Line = 'dogo' | 'nutribites' | '33r';
@@ -113,69 +115,41 @@ export function daysToBirthday(db: Db, now = Date.now()): number {
 }
 
 /* ───────── checklist diaria ───────── */
-interface Auto { kind: Kind; n: number; line?: Line }
-interface Def { id: string; title: string; auto?: Auto }
-interface BlockDef { id: string; when: string; minutes: number; items: Def[] }
-
-const SETUP: BlockDef[] = [
-  { id: 'am', when: 'Mañana · Construir la lista', minutes: 90, items: [
-    { id: 'lista33r', title: 'Sumar 5 prospectos calificados de 33r a la lista (España primero)' },
-    { id: 'listapv', title: 'Sumar 4 puntos de venta a la lista (veterinarias, gimnasios, oficinas)' },
-    { id: 'cont5', title: '5 contactos, de cualquier línea', auto: { kind: 'contacto', n: 5 } }] },
-  { id: 'md', when: 'Mediodía · Preparar', minutes: 90, items: [
-    { id: 'oferta', title: 'Avanzar los paquetes y precios de 33r y el portafolio con resultados' },
-    { id: 'web', title: 'Avanzar dominio propio, correo y aviso de cookies de 33r' },
-    { id: 'muestras', title: 'Preparar el catálogo mayorista y las muestras' }] },
-];
-const CONTROL: BlockDef = { id: 'pm', when: 'Tarde · Control', minutes: 30, items: [
-  { id: 'cobro', title: 'Cobrar o pedir pago pendiente' }, { id: 'reg', title: 'Registrar ingresos y actividad de hoy' },
-  { id: 'man', title: 'Escribir los 3 pendientes de mañana' }] };
-
-const DEMO: Def = { id: 'demo', title: 'Avanzar la demo de un prospecto que respondió (toma ~4 h: repártela en 2 días)' };
-/** Un día de la semana, un frente local: así nada compite con 33r por la misma hora. */
-const LOCAL: Record<number, Def[]> = {
-  1: [{ id: 'pedn', title: 'Nutribites: pedir al proveedor lo que se vendió (entrega en 2 días)' },
-      { id: 'pedd', title: 'Dogo: pedir al proveedor solo lo ya vendido (entrega en 3 días)' }],
-  2: [{ id: 'cnut', title: '5 contactos para Nutribites: gimnasios, universidades y oficinas', auto: { kind: 'contacto', n: 5, line: 'nutribites' } },
-      { id: 'comp', title: 'Anotar marca, tamaño y precio de 3 snacks de la competencia' }],
-  3: [{ id: 'cdog', title: '5 contactos para Dogo: veterinarias y tiendas de mascotas', auto: { kind: 'contacto', n: 5, line: 'dogo' } },
-      { id: 'muestra', title: 'Dejar 1 muestra en un punto de venta', auto: { kind: 'muestra', n: 1 } },
-      { id: 'comp', title: 'Anotar marca, tamaño y precio de 3 snacks de mascotas de la competencia' }],
-  4: [{ id: 'ruta', title: 'Ruta Quito: entregar los pedidos reunidos de la semana' },
-      { id: 'cdog', title: '3 contactos para Dogo en Quito', auto: { kind: 'contacto', n: 3, line: 'dogo' } },
-      { id: 'cnut', title: '3 contactos para Nutribites en Quito', auto: { kind: 'contacto', n: 3, line: 'nutribites' } }],
-  5: [{ id: 'rep', title: 'Pedir repetición o un referido a 3 clientes que ya compraron' },
-      { id: 'reunion', title: '1 reunión o visita', auto: { kind: 'reunion', n: 1 } },
-      { id: 'paseos', title: 'Dogo: confirmar los paseos de la semana siguiente en Ambato' }],
-  6: [{ id: 'entr', title: 'Entregas pendientes en Ambato y reponer lo vendido' },
-      { id: 'paseos', title: 'Dogo: paseos en Ambato' }],
-};
-const REVIEW: BlockDef = { id: 'rev', when: 'Domingo · Revisión', minutes: 45, items: [
-  { id: 'rmes', title: 'Mirar el mes: dinero y actividad contra la meta' },
-  { id: 'rven', title: 'Una conclusión por negocio: qué se vendió y qué no' },
-  { id: 'rplan', title: 'Plan de la semana: demos, visitas y ruta de Quito' },
-  { id: 'rprueba', title: 'Elegir 1 cosa para probar esta semana' }] };
 
 const T33: Record<2 | 3, number> = { 2: 10, 3: 15 };
-function dayBlocks(n: 1 | 2 | 3, wd: number): BlockDef[] {
-  if (n === 1) return [...SETUP, CONTROL];
+/** El día completo: horas, bloques y cantidades. Semana 1 monta la presencia; después se opera con una marca de contenido por día. */
+export function dayBlocks(n: 1 | 2 | 3, wd: number, day = 1): BlockDef[] {
+  if (n === 1) return [...SETUP_DAYS[Math.min(day, SETUP_DAYS.length) - 1], ...(day === 7 ? [] : [CONTROL])];
   if (wd === 0) return [REVIEW];
-  const t = T33[n];
-  const am: BlockDef = { id: 'am', when: 'Mañana · 33r', minutes: 90, items: [
-    { id: 'p33', title: 'Sumar 5 prospectos calificados a la lista (Cazapin busca, tú eliges)' },
-    { id: 'c33r', title: `${t} contactos para 33r (Redactín escribe cada mensaje)`, auto: { kind: 'contacto', n: t, line: '33r' } },
-    { id: 'seg33', title: 'Seguimiento a los mensajes de hace 2, 5 y 9 días' }] };
-  const md: BlockDef = { id: 'md', when: wd === 6 ? 'Mediodía · Entregas' : 'Mediodía · Demo y negocio local', minutes: wd === 6 ? 90 : 120,
-    items: [...(wd === 6 ? [] : [DEMO]), ...LOCAL[wd], ...(n === 3 && wd === 5 ? [{ id: 'ref', title: 'Pedir un referido a un cliente de 33r' }] : [])] };
-  return [am, md, CONTROL];
+  const t = T33[n]; const sat = wd === 6;
+  const blocks: BlockDef[] = [
+    { id: 'am', when: '07:30 · Prospección 33r', minutes: 90, items: [
+      { id: 'p33', title: 'Sumar 5 prospectos calificados a la lista (Cazapin busca, tú eliges)' },
+      { id: 'c33r', title: `${t} contactos para 33r (Redactín escribe cada mensaje)`, auto: { kind: 'contacto', n: t, line: '33r' } },
+      { id: 'seg33', title: 'Seguimiento a los mensajes de hace 2, 5 y 9 días; a quien respondió, hoy mismo' }] },
+    { id: 'ct', when: '09:00 · Contenido', minutes: 60, items: CONTENT[wd] },
+  ];
+  if (!sat) blocks.push({ id: 'md', when: '10:00 · Demo y cierre 33r', minutes: 120, items: [
+    { id: 'demo', title: 'Avanzar la demo de un prospecto que respondió (toma ~4 h: repártela en 2 días)' },
+    { id: 'cierre', title: 'Si hay una demo lista: presentarla y pedir la decisión con fecha, ese mismo día' },
+    ...(n === 3 && wd === 5 ? [{ id: 'ref', title: 'Pedir un referido a un cliente de 33r' }] : [])] });
+  blocks.push({ id: 'ca', when: sat ? '10:00 · Calle' : '13:00 · Calle', minutes: sat ? 120 : 120, items: LOCAL[wd] });
+  blocks.push({ id: 'rd', when: '15:30 · Redes y mensajes', minutes: 45, items: REDES[wd] });
+  blocks.push({ id: 'ex', when: '16:15 · Experimento', minutes: 30, items: [{ id: 'exp', title: 'Medir el experimento de hoy' }] });
+  blocks.push(CONTROL);
+  return blocks;
 }
+
 const MILESTONES: Record<1 | 2 | 3, Def[]> = {
-  1: [{ id: 'l33r', title: 'Lista de 25 prospectos calificados de 33r' }, { id: 'lpv', title: 'Lista de 25 puntos de venta (Ambato y Quito)' },
-      { id: 'of', title: 'Paquetes y precios de 33r publicados' }, { id: 'dom', title: 'Dominio propio, correo y aviso de cookies de 33r' },
-      { id: 'cat', title: 'Catálogo mayorista con precios (Nutribites y Dogo)' }, { id: 'caja', title: 'Caja de muestras armada' }],
+  1: [{ id: 'dom', title: 'Dominio propio, correo y aviso de cookies de 33r' }, { id: 'of', title: 'Paquetes con precio y botón para agendar en la web de 33r' },
+      { id: 'l33r', title: 'Lista de 25 prospectos calificados de 33r' }, { id: 'redes', title: 'Instagram y TikTok de Nutribites y de Dogo creados' },
+      { id: 'wapp', title: 'Catálogo de WhatsApp Business de Nutribites y de Dogo' }, { id: 'gb', title: 'Google Business de Nutribites y de Dogo' },
+      { id: 'cat', title: 'Catálogo mayorista en PDF de Nutribites y de Dogo' }, { id: 'lpv', title: 'Lista de 25 puntos de venta (Ambato y Quito)' },
+      { id: 'pub', title: 'Primeras 6 publicaciones salieron' }, { id: 'caja', title: 'Caja de muestras armada' }],
   2: [{ id: 'cli', title: 'Primer cliente internacional de 33r con pago' }, { id: 'pn', title: '3 oficinas o gimnasios con pedido de Nutribites que se repite' },
       { id: 'pd', title: '3 veterinarias piloto de Dogo (precio de entrada)' }, { id: 'ped', title: 'Primer pedido que se repite' },
-      { id: 'perm', title: 'Fechas de vencimiento de los permisos anotadas' }, { id: 'comp', title: 'Competencia anotada en 5 puntos de venta' }],
+      { id: 'exp1', title: 'Primer experimento de cada negocio cerrado, con su conclusión' }, { id: 'perm', title: 'Fechas de vencimiento de los permisos anotadas' },
+      { id: 'comp', title: 'Competencia anotada en 5 puntos de venta' }],
   3: [{ id: 'dup', title: 'Duplicar los puntos de venta que más rotan' }, { id: 'dis', title: '1 distribuidor o aliado que multiplique' },
       { id: 'fij', title: '3 veterinarias fijas al nivel de 25%' }, { id: 'rev', title: 'Revisión semanal hecha y la línea débil recortada' }],
 };
@@ -187,21 +161,21 @@ const checked = (db: Db, key: string) => new Set(db.all<{ item: string }>('SELEC
 
 export function checklist(db: Db, now = Date.now()) {
   const day = localDay(now); const done = checked(db, day);
-  const blocks: CheckBlock[] = dayBlocks(phaseNo(db, now), new Date(now).getDay()).map((b) => ({ id: b.id, when: b.when, minutes: b.minutes, items: b.items.map((it) => {
+  const blocks: CheckBlock[] = dayBlocks(phaseNo(db, now), new Date(now).getDay(), phase(db, now).day).map((b) => ({ id: b.id, when: b.when, minutes: b.minutes, items: b.items.map((it) => {
     if (it.auto) {
       const q = it.auto.line ? ['SELECT COUNT(*) n FROM s3_activity WHERE day=? AND kind=? AND line=?', [day, it.auto.kind, it.auto.line]]
         : ['SELECT COUNT(*) n FROM s3_activity WHERE day=? AND kind=?', [day, it.auto.kind]];
       const n = db.get<{ n: number }>(q[0] as string, q[1] as unknown[])?.n ?? 0;
       return { id: it.id, title: it.title, done: n >= it.auto.n, auto: true, progress: `${Math.min(n, it.auto.n)}/${it.auto.n}` };
     }
-    return { id: it.id, title: it.title, done: done.has(it.id), auto: false };
+    return { id: it.id, title: b.id === 'ex' ? measureToday(db, now) : it.title, done: done.has(it.id), auto: false };
   }) }));
   const all = blocks.flatMap((b) => b.items); const nDone = all.filter((i) => i.done).length;
   return { blocks, done: nDone, total: all.length, pct: Math.round((nDone / all.length) * 100), complete: nDone === all.length, minutes: blocks.reduce((a, b) => a + b.minutes, 0) };
 }
 /** Alterna una tarea manual del día. Las automáticas se completan solas con la actividad anotada. */
 export function toggleCheck(db: Db, itemId: string, now = Date.now()): boolean {
-  const manual = dayBlocks(phaseNo(db, now), new Date(now).getDay()).flatMap((b) => b.items).find((i) => i.id === itemId && !i.auto);
+  const manual = dayBlocks(phaseNo(db, now), new Date(now).getDay(), phase(db, now).day).flatMap((b) => b.items).find((i) => i.id === itemId && !i.auto);
   if (!manual) return false;
   const day = localDay(now);
   if (db.run('DELETE FROM s3_check WHERE key=? AND item=?', [day, itemId]).changes === 0)
@@ -228,5 +202,6 @@ export const RULES = [
   'No compres inventario sin un pedido confirmado.',
   'Reinvierte primero las ventas; el capital de $200 no se amplía.',
   '33r lleva cerca del 70% de la meta: protege su bloque de la mañana todos los días.',
-  'Cuando termines los 3 bloques, el día está cumplido y el resto es tuyo.',
+  'Si el día se llena, recorta en este orden: experimento, redes y contenido. La prospección de 33r y la calle no se tocan.',
+  'Cuando termines todos los bloques, el día está cumplido y el resto es tuyo.',
 ];

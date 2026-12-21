@@ -252,4 +252,13 @@ CREATE TABLE daily_card (
   at INTEGER NOT NULL
 );
 `,
+  /* ───────── v7: experimentos del Sistema 3 y reinicio del plan con presencia en redes ───────── */
+  `
+CREATE TABLE s3_experiment (
+  id TEXT PRIMARY KEY,
+  state TEXT NOT NULL CHECK (state IN ('activo','gano','perdio')),
+  started TEXT NOT NULL, ended TEXT, note TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL
+);
+UPDATE settings SET value='2026-12-21' WHERE key='s3_start' AND value='2026-12-14';
+`,
 ];

@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { getDb } from '../db/expoDb';
 import * as S from '../domain/sistema3';
 import * as F from '../domain/fichas';
+import { SOCIAL } from '../data/s3exp';
 import { fmt, parseAmount } from '../domain/money';
 import { Card, Field, Label, Screen } from '../ui/ui';
 import { useTheme } from '../theme/useTheme';
@@ -93,6 +94,14 @@ export default function Ficha() {
           <Card>{['España primero, luego Estados Unidos hispano, Japón al final.', 'Demo gratis solo a prospectos calificados; al aprobar, 50% de anticipo.', 'Juan cobra comisión solo si consigue el cliente: fija el porcentaje antes de empezar.', 'Cobro por transferencia, PayPal o Wise, con factura de Ecuador.'].map((r, i) => <Text key={i} style={[ty.body, { color: t.text, marginBottom: space.xs }]}>•  {r}</Text>)}</Card>
         </>);
       })()}
+      <Label>REDES · CANALES, RITMO Y BIO</Label>
+      <Card>
+        <Text style={[ty.small, { color: t.muted }]}>CANALES</Text><Text style={[ty.body, { color: t.text, marginBottom: space.s }]}>{SOCIAL[line].channels}</Text>
+        <Text style={[ty.small, { color: t.muted }]}>RITMO</Text><Text style={[ty.body, { color: t.text, marginBottom: space.s }]}>{SOCIAL[line].cadence}</Text>
+        <Text style={[ty.small, { color: t.muted }]}>QUÉ PUBLICAR</Text>
+        {SOCIAL[line].pillars.map((p) => <Text key={p} style={[ty.body, { color: t.text }]}>•  {p}</Text>)}
+        <Text style={[ty.small, { color: t.muted, marginTop: space.s }]}>BIO SUGERIDA</Text><Text style={[ty.body, { color: t.text }]}>{SOCIAL[line].bio}</Text>
+      </Card>
     </Screen>
   );
 }

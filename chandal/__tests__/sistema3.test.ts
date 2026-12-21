@@ -1,7 +1,8 @@
 import { testDb } from './helpers';
 import * as S from '../src/domain/sistema3';
 
-const NOON = new Date(2026, 11, 14, 12).getTime(); // 14 dic 2026
+const NOON = new Date(2026, 11, 21, 12).getTime(); // lunes 21 dic 2026, día 1 del plan
+const DAY = 86_400_000;
 
 describe('Sistema 3', () => {
   it('suma ingresos por línea y calcula el avance del mes', () => {
@@ -41,8 +42,8 @@ describe('Sistema 3', () => {
     expect(S.phase(db, NOON + 6 * 86_400_000)).toMatchObject({ day: 7, name: 'Base y primeras ventas' });
     expect(S.phase(db, NOON + 7 * 86_400_000)).toMatchObject({ day: 8, name: 'Pilotos' });
     expect(S.phase(db, NOON + 20 * 86_400_000).name).toBe('Pilotos');
-    expect(S.daysToBirthday(db, NOON)).toBe(7);
-    expect(S.daysToBirthday(db, new Date(2026, 11, 21, 9).getTime())).toBe(0);
+    expect(S.daysToBirthday(db, NOON)).toBe(0);
+    expect(S.daysToBirthday(db, new Date(2026, 11, 20, 9).getTime())).toBe(1);
     expect(S.daysToBirthday(db, new Date(2026, 11, 22, 9).getTime())).toBe(364);
   });
   it('la rampa de 12 meses sube cada mes y termina en $20,000', () => {
@@ -58,47 +59,56 @@ describe('Sistema 3', () => {
     const p = S.plan(db, NOON + 60 * 86_400_000);
     expect(p.month).toBe(3); expect(p.total).toBe(200_000); expect(p.before).toBe(150_000);
     expect(p.planned).toBe(S.RAMP.map(S.lineSum).reduce((a, b) => a + b, 0)); expect(p.gap).toBe(S.PRADO.needCents - p.planned);
-    expect(S.plan(db, new Date(2026, 11, 21, 9).getTime()).daysToPrado).toBe(365);
+    expect(S.plan(db, NOON).daysToPrado).toBe(365);
   });
-  it('checklist diaria: manuales se tachan, automáticas siguen la actividad', () => {
-    const db = testDb();
-    let c = S.checklist(db, NOON);
-    expect(c.total).toBe(9); expect(c.done).toBe(0); expect(c.minutes).toBe(210);
-    expect(S.toggleCheck(db, 'oferta', NOON)).toBe(true);
-    expect(S.toggleCheck(db, 'cont5', NOON)).toBe(false); // automática: no se alterna a mano
-    for (let i = 0; i < 5; i++) S.logActivity(db, 'dogo', 'contacto', NOON);
-    c = S.checklist(db, NOON);
-    expect(c.blocks[0].items.find((i) => i.id === 'cont5')).toMatchObject({ done: true, progress: '5/5' });
-    expect(c.done).toBe(2);
-    S.toggleCheck(db, 'oferta', NOON); expect(S.checklist(db, NOON).done).toBe(1); // se destacha
+  it('semana 1: cada día tiene tareas propias para montar la presencia', () => {
+    const db = testDb(); const at = (d: number) => NOON + d * DAY;
+    let c = S.checklist(db, NOON); const ids0 = c.blocks.flatMap((b) => b.items.map((i) => i.id));
+    expect(ids0).toEqual(expect.arrayContaining(['d33', 'cook', 'inut', 'gnut', 'idog', 'gdog', 'cobro']));
+    for (let d = 0; d < 7; d++) { const all = S.checklist(db, at(d)).blocks.flatMap((b) => b.items.map((i) => i.id)); expect(new Set(all).size).toBe(all.length); expect(all.length).toBeGreaterThan(3); }
+    c = S.checklist(db, at(4)); expect(c.blocks.flatMap((b) => b.items).find((i) => i.id === 'c33r')).toMatchObject({ auto: true, progress: '0/8' });
+    expect(S.toggleCheck(db, 'd33', NOON)).toBe(true); expect(S.toggleCheck(db, 'd33', at(1))).toBe(false); // otra tarea de otro día
+    expect(S.checklist(db, NOON).done).toBe(1);
+    expect(S.checklist(db, at(6)).blocks.map((b) => b.id)).toEqual(['rev']);
+  });
+  it('checklist automática: los contactos de 33r se completan con la actividad', () => {
+    const db = testDb(); const D = NOON + 4 * DAY;
+    for (let i = 0; i < 8; i++) S.logActivity(db, '33r', 'contacto', D);
+    expect(S.checklist(db, D).blocks.flatMap((b) => b.items).find((i) => i.id === 'c33r')).toMatchObject({ done: true, progress: '8/8' });
   });
   it('la checklist del día no se arrastra al día siguiente', () => {
-    const db = testDb();
-    S.toggleCheck(db, 'man', NOON);
-    expect(S.checklist(db, NOON).done).toBe(1);
-    expect(S.checklist(db, NOON + 86_400_000).done).toBe(0);
+    const db = testDb(); S.toggleCheck(db, 'man', NOON);
+    expect(S.checklist(db, NOON).done).toBe(1); expect(S.checklist(db, NOON + DAY).done).toBe(0);
   });
-  it('fase 2: cada día de la semana trae su frente local y 33r va siempre primero', () => {
-    const db = testDb(); const MON = NOON + 7 * 86_400_000; const at = (d: number) => MON + d * 86_400_000;
+  it('fase 2: horario completo con contenido, redes y experimento, distinto cada día', () => {
+    const db = testDb(); const MON = NOON + 7 * DAY; const at = (d: number) => MON + d * DAY;
+    const mon = S.checklist(db, MON);
+    expect(mon.blocks.map((b) => b.id)).toEqual(['am', 'ct', 'md', 'ca', 'rd', 'ex', 'pm']); expect(mon.minutes).toBe(495);
+    expect(mon.blocks[0].when).toMatch(/^07:30/); expect(mon.blocks[0].items.map((i) => i.id)).toEqual(['p33', 'c33r', 'seg33']);
     const ids = (t: number) => S.checklist(db, t).blocks.flatMap((b) => b.items.map((i) => i.id));
-    expect(S.checklist(db, MON).blocks[0].items.map((i) => i.id)).toEqual(['p33', 'c33r', 'seg33']);
-    expect(ids(MON)).toEqual(expect.arrayContaining(['demo', 'pedn', 'pedd']));
+    expect(ids(MON)).toEqual(expect.arrayContaining(['ct1', 'demo', 'pedn', 'dm', 'com', 'hist', 'exp']));
     expect(ids(at(1))).toEqual(expect.arrayContaining(['cnut', 'comp'])); expect(ids(at(2))).toEqual(expect.arrayContaining(['cdog', 'muestra']));
-    expect(ids(at(3))).toEqual(expect.arrayContaining(['ruta'])); expect(ids(at(4))).toEqual(expect.arrayContaining(['rep', 'reunion']));
-    expect(ids(at(5))).not.toContain('demo'); expect(ids(at(5))).toContain('entr');
-    const dom = S.checklist(db, at(6)); expect(dom.blocks.map((b) => b.id)).toEqual(['rev']); expect(dom.minutes).toBe(45);
-    for (const d of [0, 1, 2, 3, 4, 5, 6]) { const all = ids(at(d)); expect(new Set(all).size).toBe(all.length); }
+    expect(ids(at(3))).toContain('ruta'); expect(ids(at(4))).toEqual(expect.arrayContaining(['rep', 'reunion']));
+    const sat = S.checklist(db, at(5)); expect(sat.blocks.map((b) => b.id)).toEqual(['am', 'ct', 'ca', 'rd', 'ex', 'pm']);
+    const dom = S.checklist(db, at(6)); expect(dom.blocks.map((b) => b.id)).toEqual(['rev']); expect(dom.minutes).toBe(90);
+    for (let d = 0; d < 7; d++) { const all = ids(at(d)); expect(new Set(all).size).toBe(all.length); }
   });
-  it('lunes de fase 2: contactos de 33r automáticos; completar todo marca el día', () => {
-    const db = testDb(); const D8 = NOON + 7 * 86_400_000;
-    for (let i = 0; i < 10; i++) S.logActivity(db, '33r', 'contacto', D8);
-    for (const id of ['p33', 'seg33', 'demo', 'pedn', 'pedd', 'cobro', 'reg', 'man']) expect(S.toggleCheck(db, id, D8)).toBe(true);
-    const c = S.checklist(db, D8); expect(c.complete).toBe(true); expect(c.pct).toBe(100);
+  it('cada día de la semana publica contenido de una marca', () => {
+    const db = testDb(); const MON = NOON + 7 * DAY;
+    const title = (d: number) => S.checklist(db, MON + d * DAY).blocks.find((b) => b.id === 'ct')!.items.map((i) => i.title).join(' | ');
+    expect(title(0)).toMatch(/33r/); expect(title(1)).toMatch(/Nutribites/); expect(title(2)).toMatch(/Dogo/); expect(title(5)).toMatch(/grabación/);
+  });
+  it('lunes de fase 2: completar todo marca el día', () => {
+    const db = testDb(); const MON = NOON + 7 * DAY;
+    for (let i = 0; i < 10; i++) S.logActivity(db, '33r', 'contacto', MON);
+    for (let i = 0; i < 3; i++) S.logActivity(db, 'nutribites', 'contacto', MON);
+    for (const it of S.checklist(db, MON).blocks.flatMap((b) => b.items).filter((i) => !i.auto)) expect(S.toggleCheck(db, it.id, MON)).toBe(true);
+    const c = S.checklist(db, MON); expect(c.complete).toBe(true); expect(c.pct).toBe(100);
   });
   it('hitos de la fase se tachan y persisten por fase', () => {
     const db = testDb();
     expect(S.toggleMilestone(db, 'of', NOON)).toBe(true); expect(S.toggleMilestone(db, 'cli', NOON)).toBe(false);
     expect(S.milestones(db, NOON)).toMatchObject({ phase: 1, done: 1 });
-    expect(S.milestones(db, NOON + 7 * 86_400_000)).toMatchObject({ phase: 2, done: 0 });
+    expect(S.milestones(db, NOON + 7 * DAY)).toMatchObject({ phase: 2, done: 0 });
   });
 });
