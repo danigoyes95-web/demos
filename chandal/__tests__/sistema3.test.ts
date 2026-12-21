@@ -84,7 +84,7 @@ describe('Sistema 3', () => {
     const db = testDb(); const MON = NOON + 7 * DAY; const at = (d: number) => MON + d * DAY;
     const mon = S.checklist(db, MON);
     expect(mon.blocks.map((b) => b.id)).toEqual(['am', 'ct', 'md', 'ca', 'rd', 'ex', 'pm']); expect(mon.minutes).toBe(495);
-    expect(mon.blocks[0].when).toMatch(/^07:30/); expect(mon.blocks[0].items.map((i) => i.id)).toEqual(['p33', 'c33r', 'seg33']);
+    expect(mon.blocks[0].when).toMatch(/^08:30/); expect(mon.blocks[0].items.map((i) => i.id)).toEqual(['p33', 'c33r', 'seg33']);
     const ids = (t: number) => S.checklist(db, t).blocks.flatMap((b) => b.items.map((i) => i.id));
     expect(ids(MON)).toEqual(expect.arrayContaining(['ct1', 'demo', 'pedn', 'dm', 'com', 'hist', 'exp']));
     expect(ids(at(1))).toEqual(expect.arrayContaining(['cnut', 'comp'])); expect(ids(at(2))).toEqual(expect.arrayContaining(['cdog', 'muestra']));

@@ -123,19 +123,19 @@ export function dayBlocks(n: 1 | 2 | 3, wd: number, day = 1): BlockDef[] {
   if (wd === 0) return [REVIEW];
   const t = T33[n]; const sat = wd === 6;
   const blocks: BlockDef[] = [
-    { id: 'am', when: '07:30 · Prospección 33r', minutes: 90, items: [
+    { id: 'am', when: '08:30 · Prospección 33r', minutes: 90, items: [
       { id: 'p33', title: 'Sumar 5 prospectos calificados a la lista (Cazapin busca, tú eliges)' },
       { id: 'c33r', title: `${t} contactos para 33r (Redactín escribe cada mensaje)`, auto: { kind: 'contacto', n: t, line: '33r' } },
       { id: 'seg33', title: 'Seguimiento a los mensajes de hace 2, 5 y 9 días; a quien respondió, hoy mismo' }] },
-    { id: 'ct', when: '09:00 · Contenido', minutes: 60, items: CONTENT[wd] },
+    { id: 'ct', when: '10:00 · Contenido', minutes: 60, items: CONTENT[wd] },
   ];
-  if (!sat) blocks.push({ id: 'md', when: '10:00 · Demo y cierre 33r', minutes: 120, items: [
+  if (!sat) blocks.push({ id: 'md', when: '11:00 · Demo y cierre 33r', minutes: 120, items: [
     { id: 'demo', title: 'Avanzar la demo de un prospecto que respondió (toma ~4 h: repártela en 2 días)' },
     { id: 'cierre', title: 'Si hay una demo lista: presentarla y pedir la decisión con fecha, ese mismo día' },
     ...(n === 3 && wd === 5 ? [{ id: 'ref', title: 'Pedir un referido a un cliente de 33r' }] : [])] });
-  blocks.push({ id: 'ca', when: sat ? '10:00 · Calle' : '13:00 · Calle', minutes: sat ? 120 : 120, items: LOCAL[wd] });
-  blocks.push({ id: 'rd', when: '15:30 · Redes y mensajes', minutes: 45, items: REDES[wd] });
-  blocks.push({ id: 'ex', when: '16:15 · Experimento', minutes: 30, items: [{ id: 'exp', title: 'Medir el experimento de hoy' }] });
+  blocks.push({ id: 'ca', when: sat ? '11:00 · Calle' : '14:00 · Calle', minutes: sat ? 120 : 120, items: LOCAL[wd] });
+  blocks.push({ id: 'rd', when: '16:30 · Redes y mensajes', minutes: 45, items: REDES[wd] });
+  blocks.push({ id: 'ex', when: '17:15 · Experimento', minutes: 30, items: [{ id: 'exp', title: 'Medir el experimento de hoy' }] });
   blocks.push(CONTROL);
   return blocks;
 }

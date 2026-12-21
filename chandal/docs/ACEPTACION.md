@@ -55,7 +55,7 @@ En tu teléfono:
 ## Sistema 3 · horario completo, redes y experimentos
 Automatizadas (`npm test`, 118 pasan): semana 1 con tareas propias por día (sin ids repetidos), horario de operación con 7 bloques (495 min de lunes a viernes, sábado sin demo, domingo solo revisión de 90 min), contenido distinto por marca cada día, el ítem del experimento pide medir el experimento activo, un solo experimento activo por negocio, conteo de días y aviso "toca decidir", reinicio del plan al 21 dic.
 En tu teléfono:
-- [ ] Sistema 3 muestra cada bloque con su hora (07:30, 09:00, 10:00, 13:00, 15:30, 16:15, 16:45) y las tareas con cantidades concretas.
+- [ ] Sistema 3 muestra cada bloque con su hora (08:30, 10:00, 11:00, 14:00, 16:30, 17:15, 17:45) y las tareas con cantidades concretas.
 - [ ] "Anotar actividad" queda arriba, fuera de los bloques.
 - [ ] Experimentos: empezar uno, ver "Día N de M" y cerrarlo con "Ganó" o "No funcionó" con una nota.
 - [ ] Cada Ficha tiene la sección Redes con canales, ritmo, qué publicar y la bio sugerida.

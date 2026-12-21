@@ -5,7 +5,7 @@ export interface Auto { kind: Kind; n: number; line?: Line }
 export interface Def { id: string; title: string; auto?: Auto }
 export interface BlockDef { id: string; when: string; minutes: number; items: Def[] }
 
-export const CONTROL: BlockDef = { id: 'pm', when: '16:45 · Control', minutes: 30, items: [
+export const CONTROL: BlockDef = { id: 'pm', when: '17:45 · Control', minutes: 30, items: [
   { id: 'cobro', title: 'Cobrar o pedir pago pendiente' }, { id: 'reg', title: 'Anotar en la app los contactos, demos, cierres e ingresos de hoy' },
   { id: 'man', title: 'Escribir los 3 pendientes más importantes de mañana' }] };
 
@@ -13,66 +13,66 @@ export const CONTROL: BlockDef = { id: 'pm', when: '16:45 · Control', minutes: 
 const B = (id: string, when: string, minutes: number, items: Def[]): BlockDef => ({ id, when, minutes, items });
 export const SETUP_DAYS: BlockDef[][] = [
   [ // día 1
-    B('am', '07:30 · 33r, la base', 120, [
+    B('am', '08:30 · 33r, la base', 120, [
       { id: 'd33', title: 'Comprar el dominio de 33r y crear el correo del dominio (hola@…)' },
       { id: 'cook', title: 'Poner el aviso de cookies en la web; GA4 y Clarity solo cargan tras aceptar' },
       { id: 'cas', title: 'Escribir los 3 casos de tus clientes de Ambato: problema, qué se hizo y resultado en números' }]),
-    B('md', '10:00 · Nutribites, identidad', 90, [
+    B('md', '11:00 · Nutribites, identidad', 90, [
       { id: 'inut', title: 'Crear Instagram y TikTok de Nutribites con el mismo nombre; foto, bio y enlace a WhatsApp' },
       { id: 'gnut', title: 'Crear el perfil de Google Business de Nutribites (Ambato)' }]),
-    B('tr', '13:00 · Dogo, identidad', 90, [
+    B('tr', '14:00 · Dogo, identidad', 90, [
       { id: 'idog', title: 'Crear Instagram y TikTok de Dogo con el mismo nombre; foto, bio y enlace a WhatsApp' },
       { id: 'gdog', title: 'Crear el perfil de Google Business de Dogo (Ambato y Quito)' }]),
   ],
   [ // día 2
-    B('am', '07:30 · Catálogos en WhatsApp', 90, [
+    B('am', '08:30 · Catálogos en WhatsApp', 90, [
       { id: 'wanut', title: 'WhatsApp Business de Nutribites: catálogo de 2 productos con precio, saludo y respuestas rápidas' },
       { id: 'wadog', title: 'WhatsApp Business de Dogo: catálogo de 6 productos, combos por tamaño y respuestas rápidas' }]),
-    B('md', '09:30 · 33r, oferta visible', 120, [
+    B('md', '10:30 · 33r, oferta visible', 120, [
       { id: 'web33', title: 'Publicar en la web de 33r los paquetes con precio «desde» y un botón para agendar 15 min' },
       { id: 'li', title: 'Optimizar tu LinkedIn (titular con el resultado que entregas) y crear la página de 33r' }]),
-    B('tr', '13:00 · Catálogo mayorista', 90, [
+    B('tr', '14:00 · Catálogo mayorista', 90, [
       { id: 'catn', title: 'Catálogo en PDF de Nutribites: precio por display, ganancia de la tienda y pedido mínimo' }]),
   ],
   [ // día 3
-    B('am', '07:30 · 33r, prospectos y mensajes', 120, [
+    B('am', '08:30 · 33r, prospectos y mensajes', 120, [
       { id: 'l33r', title: 'Cazapin: lista de 25 prospectos calificados en España, cada uno con su enlace de evidencia' },
       { id: 'plant', title: 'Redactín: primer mensaje en español y en inglés, con seguimientos a los días 2, 5 y 9' }]),
-    B('md', '10:00 · Lista local', 90, [
+    B('md', '11:00 · Lista local', 90, [
       { id: 'lpv', title: 'Lista de 25 puntos de venta: 10 gimnasios y oficinas, 10 veterinarias y tiendas, 5 en Quito' },
       { id: 'catd', title: 'Catálogo en PDF de Dogo con nivel de entrada (15%) y cliente fijo (25%)' }]),
-    B('tr', '13:00 · Muestras', 90, [
+    B('tr', '14:00 · Muestras', 90, [
       { id: 'caja', title: 'Armar la caja de muestras: 12 bolsitas de Nutribites y 12 de Dogo' }]),
   ],
   [ // día 4
-    B('am', '07:30 · Grabar Nutribites', 90, [
+    B('am', '08:30 · Grabar Nutribites', 90, [
       { id: 'g1', title: '6 clips: empaque, ingredientes, mano abriendo la bolsita, oficina, gimnasio y «lo que gana tu tienda»' }]),
-    B('md', '09:30 · Grabar Dogo', 90, [
+    B('md', '10:30 · Grabar Dogo', 90, [
       { id: 'g2', title: '6 clips: perros probando cada snack (un solo ingrediente), un paseo y el empaque' }]),
-    B('tr', '13:00 · Demo de 33r y edición', 150, [
+    B('tr', '14:00 · Demo de 33r y edición', 150, [
       { id: 'g3', title: 'Grabar 1 demo de 60 s de la web de un cliente de 33r (pantalla del celular y del panel)' },
       { id: 'ed', title: 'Editar 3 videos con subtítulos (CapCut)' }]),
   ],
   [ // día 5
-    B('am', '07:30 · Publicar', 60, [
+    B('am', '08:30 · Publicar', 60, [
       { id: 'pub', title: 'Publicar 1 reel de Nutribites y 1 de Dogo, con 3 stories de cada una' },
       { id: 'was', title: 'Subir al estado de WhatsApp un producto de cada marca, con precio' }]),
-    B('md', '09:00 · 33r sale a vender', 120, [
+    B('md', '10:00 · 33r sale a vender', 120, [
       { id: 'c33r', title: '8 mensajes a los prospectos más calificados de 33r', auto: { kind: 'contacto', n: 8, line: '33r' } }]),
-    B('tr', '13:00 · Primeras visitas', 120, [
+    B('tr', '14:00 · Primeras visitas', 120, [
       { id: 'vis', title: 'Visitar 5 puntos de venta con muestra y catálogo', auto: { kind: 'muestra', n: 5 } }]),
   ],
   [ // día 6
-    B('am', '07:30 · 33r', 90, [
+    B('am', '08:30 · 33r', 90, [
       { id: 'c33r', title: '10 contactos para 33r', auto: { kind: 'contacto', n: 10, line: '33r' } },
       { id: 'seg33', title: 'Seguimiento a lo enviado ayer' }]),
-    B('md', '10:00 · Ruta local', 150, [
+    B('md', '11:00 · Ruta local', 150, [
       { id: 'cnut', title: '3 contactos para Nutribites', auto: { kind: 'contacto', n: 3, line: 'nutribites' } },
       { id: 'cdog', title: '3 contactos para Dogo', auto: { kind: 'contacto', n: 3, line: 'dogo' } },
       { id: 'comp', title: 'Anotar marca, tamaño y precio de 5 snacks de la competencia' }]),
   ],
   [ // día 7
-    B('rev', '09:00 · Revisión y siguiente semana', 120, [
+    B('rev', '10:00 · Revisión y siguiente semana', 120, [
       { id: 'rmes', title: 'Contar lo hecho: contactos, respuestas, visitas y publicaciones' },
       { id: 'cal', title: 'Lucho: calendario de contenido de 2 semanas, 3 piezas por marca por semana' },
       { id: 'exp', title: 'Elegir 1 experimento por negocio en la pantalla Experimentos y empezarlos' },
@@ -123,7 +123,7 @@ export const LOCAL: Record<number, Def[]> = {
   6: [{ id: 'entr', title: 'Entregas pendientes en Ambato y reponer lo vendido' }, { id: 'paseos', title: 'Dogo: paseos en Ambato' }],
 };
 
-export const REVIEW: BlockDef = { id: 'rev', when: '09:00 · Domingo, revisión y plan', minutes: 90, items: [
+export const REVIEW: BlockDef = { id: 'rev', when: '10:00 · Domingo, revisión y plan', minutes: 90, items: [
   { id: 'rmes', title: 'Mirar el mes: dinero y actividad contra la meta del plan' },
   { id: 'rfun', title: 'Embudo de 33r de la semana: contactos, respuestas, demos y cierres' },
   { id: 'rven', title: 'Una conclusión por negocio: qué se vendió y qué no' },
