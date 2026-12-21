@@ -42,3 +42,12 @@ En tu teléfono: (1) botón $ de Hoy → registrar un gasto en < 4 s. (2) Dinero
 ## Constelaciones y Carta del día
 - [ ] Práctica → Constelaciones: unir las estrellas en orden dibuja la figura; al completar aparece el mito; las completadas quedan con ✓. Unir dos estrellas que no van juntas no castiga.
 - [ ] Práctica → Carta del día: una sola carta por día (no cambia al reabrir); al voltearla se ve la invitación y la pregunta; "Guardar en el Diario" crea la entrada y se encuentra al buscar.
+
+## Sistema 3 · plan real (Prado, rampa y fichas)
+Automatizadas (`npm test`, 111 pasan): rampa de 12 meses creciente y 70% en 33r, mes del plan según la fecha de inicio, brecha contra la Prado, checklist distinta por día de la semana (lunes pedidos, martes Nutribites, miércoles Dogo, jueves ruta a Quito, viernes repetición, sábado entregas, domingo revisión), sin ids repetidos en un día, domingo solo revisión, cálculos de fichas (margen, granel al 33%, mayorista 15%/25%, lote de $200, bola de nieve, embudo de 33r).
+En tu teléfono:
+- [ ] Sistema 3 → "Plan de 12 meses": muestra el mes actual resaltado, la meta del mes por línea y la brecha contra los $132,000.
+- [ ] Ficha Nutribites: cambiar el precio por display actualiza los displays necesarios; el capital cambia la bola de nieve.
+- [ ] Ficha Dogo: cambiar el descuento muestra cuánto ganas tú y cuánto la veterinaria.
+- [ ] Ficha 33r: cambiar clientes nuevos al mes muestra demos, conversaciones y contactos por día.
+- [ ] La checklist del día cambia según el día de la semana; el domingo es solo revisión de 45 min.

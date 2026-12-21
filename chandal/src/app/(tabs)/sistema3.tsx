@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { getDb } from '../../db/expoDb';
 import * as S from '../../domain/sistema3';
 import { fmt, parseAmount } from '../../domain/money';
@@ -15,7 +15,7 @@ export default function Sistema3() {
   useFocusEffect(useCallback(() => { setTick((x) => x + 1); }, []));
   const [line, setLine] = useState<S.Line>('33r'); const [amt, setAmt] = useState(''); const [note, setNote] = useState('');
   const [lastAct, setLastAct] = useState<string | null>(null); const [guide, setGuide] = useState(false); const [income, setIncome] = useState(false);
-  const st = S.status(db); const td = S.today(db); const ck = S.checklist(db); const ms = S.milestones(db); const ph = S.phase(db); const bd = S.daysToBirthday(db);
+  const st = S.status(db); const td = S.today(db); const ck = S.checklist(db); const ms = S.milestones(db); const ph = S.phase(db); const bd = S.daysToBirthday(db); const pl12 = S.plan(db);
   const f = (c: number) => fmt(c, 'USD');
   const save = () => { const c = parseAmount(amt); if (!c) return; S.addIncome(db, line, c, note); setAmt(''); setNote(''); bump(); };
   const act = (k: S.Kind) => { setLastAct(S.logActivity(db, line, k)); bump(); };
@@ -36,7 +36,7 @@ export default function Sistema3() {
     </Press>);
 
   return (
-    <Screen title="Sistema 3" back={false} sub={`Día ${ph.day} de ${ph.ofDays} · ${ph.name}`}>
+    <Screen title="Sistema 3" back={false} sub={`Día ${ph.day} de ${ph.ofDays} · ${ph.name} · mes ${pl12.month} de 12`}>
       <Card material="martillado">
         <View style={row}><Text style={[ty.title, { color: t.text }]}>{ck.done} / {ck.total} hoy</Text><Text style={[ty.body, { color: t.muted }]}>{ck.minutes} min en total</Text></View>
         <Bar pct={ck.pct} />
@@ -64,13 +64,22 @@ export default function Sistema3() {
       <Label>{`HITOS DE LA FASE · ${ms.done} DE ${ms.items.length}`}</Label>
       <Card>{ms.items.map((m) => <Item key={m.id} title={m.title} done={m.done} onPress={() => { S.toggleMilestone(db, m.id); bump(); }} />)}</Card>
 
-      <Label>DINERO DEL MES</Label>
+      <Label>{`DINERO DEL MES · META DEL PLAN, MES ${pl12.month}`}</Label>
       <Card>
         <View style={row}><Text style={[ty.hero, { color: t.text, fontSize: 48, lineHeight: 52 }]}>{f(st.total)}</Text><Text style={[ty.title, { color: t.muted }]}>/ {f(st.goal)}</Text></View>
         <Bar pct={st.pct} />
         {st.lines.map((l) => <View key={l.id} style={[row, { marginTop: space.xs }]}><Text style={[ty.body, { color: t.text }]}>{l.name}</Text><Text style={[ty.body, { color: t.muted }]}>{f(l.cents)} / {f(l.goalCents)}</Text></View>)}
         <Text style={[ty.body, { color: t.muted, marginTop: space.s }]}>{bd === 0 ? 'Hoy es tu cumpleaños.' : bd === 1 ? 'Mañana es tu cumpleaños.' : `Tu cumpleaños es en ${bd} días.`}</Text>
       </Card>
+      <Label>NEGOCIOS Y PLAN</Label>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        {[...S.LINES.map((l) => ({ key: l.id, label: `Ficha ${l.name}`, go: () => router.push({ pathname: '/ficha', params: { line: l.id } } as never) })),
+          { key: 'plan', label: 'Plan de 12 meses', go: () => router.push('/plan' as never) }].map((x) => (
+          <Press key={x.key} onPress={x.go} accessibilityLabel={x.label}
+            style={{ width: '48.5%', marginBottom: space.s, paddingVertical: space.l, alignItems: 'center', borderRadius: 14, borderWidth: 1, borderColor: t.lineStrong, backgroundColor: t.raised }}>
+            <Text style={[ty.body, { color: t.text, fontFamily: font.bodyMed }]}>{x.label}</Text>
+          </Press>))}
+      </View>
       <Button quiet label={income ? 'Ocultar registro de ingresos' : 'Registrar un ingreso'} onPress={() => setIncome(!income)} />
       {income && (<View style={{ marginTop: space.m }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{S.LINES.map((l) => <Chip key={l.id} label={l.name} on={line === l.id} onPress={() => setLine(l.id)} />)}</View>
@@ -87,7 +96,7 @@ export default function Sistema3() {
       <View style={{ height: space.l }} />
       <Button quiet label={guide ? 'Ocultar guía' : 'Guía: metas, capital y reglas'} onPress={() => setGuide(!guide)} />
       {guide && (<View style={{ marginTop: space.m }}>
-        {S.LINES.map((l) => <Card key={l.id}><View style={row}><Text style={[ty.title, { color: t.text }]}>{l.name}</Text><Text style={[ty.body, { color: t.muted }]}>{f(l.goalCents)} al mes</Text></View><Text style={[ty.body, { color: t.muted }]}>{l.hint}</Text></Card>)}
+        {S.LINES.map((l) => <Card key={l.id}><View style={row}><Text style={[ty.title, { color: t.text }]}>{l.name}</Text><Text style={[ty.body, { color: t.muted }]}>{f(st.lines.find((x) => x.id === l.id)!.goalCents)} este mes</Text></View><Text style={[ty.body, { color: t.muted }]}>{l.hint}</Text></Card>)}
         <Label>CAPITAL INICIAL · $200</Label>
         <Card>{S.CAPITAL.map((c) => <View key={c.what} style={[row, { marginBottom: space.xs }]}><Text style={[ty.body, { color: t.text, flex: 1 }]}>{c.what}</Text><Text style={[ty.body, { color: t.muted }]}>{f(c.cents)}</Text></View>)}</Card>
         <Label>REGLAS PARA MINIMIZAR EL RIESGO</Label>
