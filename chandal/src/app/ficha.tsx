@@ -17,7 +17,7 @@ export default function Ficha() {
   const st = S.status(db).lines.find((l) => l.id === line)!;
   const row = { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.xs } as const;
   const Name = ({ a, b }: { a: string; b: string }) => <View style={row}><Text style={[ty.body, { color: t.text, flex: 1 }]}>{a}</Text><Text style={[ty.body, { color: t.muted, marginLeft: space.s }]}>{b}</Text></View>;
-  const [price, setPrice] = useState('9'); const [cap, setCap] = useState('200'); const [disc, setDisc] = useState('15'); const [news, setNews] = useState('4');
+  const [price, setPrice] = useState('9'); const [cap, setCap] = useState('100'); const [disc, setDisc] = useState('15'); const [news, setNews] = useState('4');
   const items = (list: F.Item[]) => list.map((i) => (
     <View key={i.id} style={{ marginBottom: space.s }}>
       <Name a={`${i.name} · ${i.unit}`} b={f(i.priceCents)} />
@@ -68,11 +68,11 @@ export default function Ficha() {
             <Field value={disc} onChange={setDisc} placeholder="Descuento en %" keyboard="numeric" />
             {F.DOGO.slice(0, 3).map((i) => { const w = F.wholesale(i.priceCents, d); return <Name key={i.id} a={i.name} b={`tú ${f(w - i.costCents)} · veterinaria ${f(i.priceCents - w)}`} />; })}
           </Card>
-          <Label>PRIMER LOTE CON $200</Label>
+          <Label>PRIMER LOTE · UNOS $80 DE LOS $200 TOTALES</Label>
           <Card>
             {st0.rows.map((r) => <Name key={r.id} a={`${r.qty} × ${r.name}`} b={f(r.cost)} />)}
             <Name a="Total" b={f(st0.cost)} /><Name a="Ganancia si vendes todo" b={f(st0.gain)} />
-            <Text style={[ty.small, { color: t.faint }]}>Compra poca tráquea y nada de aros hasta confirmar el costo real con el proveedor.</Text>
+            <Text style={[ty.small, { color: t.faint }]}>Sin tráquea ni aros hasta confirmar el costo real con el proveedor.</Text>
           </Card>
         </>);
       })()}

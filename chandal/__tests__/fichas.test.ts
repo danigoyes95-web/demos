@@ -12,9 +12,9 @@ describe('Fichas', () => {
     const s = F.snowball(20_000, 330, 579, 4); expect(s[0]).toBe(20_000 + 34 * 330);
     expect(s.every((v, i) => i === 0 || v > s[i - 1])).toBe(true);
   });
-  it('Dogo: precios mayoristas y lote inicial dentro de $200', () => {
+  it('Dogo: precios mayoristas y lote inicial dentro de su parte de los $200', () => {
     expect(F.wholesale(250, 15)).toBe(213); expect(F.wholesale(450, 25)).toBe(338);
-    const st = F.stock(); expect(st.cost).toBe(18_360); expect(st.cost).toBeLessThanOrEqual(20_000); expect(st.gain).toBe(23_640);
+    const st = F.stock(); expect(st.cost).toBe(7_850); expect(st.gain).toBe(10_600);
     for (const t of F.DOGO_TIERS) for (const id of t.items) { const it = F.DOGO.find((x) => x.id === id)!; expect(F.wholesale(it.priceCents, t.pct)).toBeGreaterThan(it.costCents); }
   });
   it('33r: embudo hacia atrás', () => {

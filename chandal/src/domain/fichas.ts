@@ -40,8 +40,8 @@ export const DOGO_TIERS = [
   { id: 'n1', name: 'Entrada', pct: 15, minCents: 5_000, items: ['patitas', 'pulmon', 'orejas', 'aros', 'traqm', 'traqg'] },
   { id: 'n2', name: 'Cliente fijo', pct: 25, minCents: 15_000, items: ['patitas', 'pulmon', 'orejas'] },
 ];
-/** Primer lote con $200: lo que mejor rinde y mejor se conoce; tráquea poca hasta confirmar el costo. */
-export const DOGO_STOCK: { id: string; qty: number }[] = [{ id: 'patitas', qty: 50 }, { id: 'pulmon', qty: 40 }, { id: 'orejas', qty: 10 }, { id: 'traqm', qty: 10 }];
+/** Primer lote de Dogo (unos $80 de los $200 totales): lo que mejor rinde y mejor se conoce; sin tráquea ni aros hasta confirmar el costo. */
+export const DOGO_STOCK: { id: string; qty: number }[] = [{ id: 'patitas', qty: 25 }, { id: 'pulmon', qty: 20 }, { id: 'orejas', qty: 4 }];
 export function stock(plan = DOGO_STOCK) {
   const rows = plan.map((p) => { const it = DOGO.find((x) => x.id === p.id)!; return { ...it, qty: p.qty, cost: it.costCents * p.qty, gain: profit(it) * p.qty }; });
   return { rows, cost: rows.reduce((a, r) => a + r.cost, 0), gain: rows.reduce((a, r) => a + r.gain, 0) };

@@ -194,13 +194,16 @@ export function toggleMilestone(db: Db, itemId: string, now = Date.now()): boole
   return true;
 }
 
+/** Los $200 son en total para los tres negocios y se empieza desde cero. */
 export const CAPITAL = [
-  { what: 'Muestras y empaque pequeño', cents: 6_000 }, { what: 'Catálogo, etiquetas y presentación', cents: 6_000 },
-  { what: 'Stock mínimo, solo contra pedido confirmado', cents: 8_000 },
+  { what: 'Nutribites: 17 displays de NutriMix', cents: 9_843 },
+  { what: 'Dogo: 25 patitas, 20 pulmón y 4 orejas', cents: 7_850 },
+  { what: '33r: dominio y correo', cents: 2_000 },
+  { what: 'Reserva para transporte', cents: 307 },
 ];
 export const RULES = [
   'No compres inventario sin un pedido confirmado.',
-  'Reinvierte primero las ventas; el capital de $200 no se amplía.',
+  'Los $200 son el capital total de los tres negocios; reinvierte primero las ventas y no lo amplíes.',
   '33r lleva cerca del 70% de la meta: protege su bloque de la mañana todos los días.',
   'Si el día se llena, recorta en este orden: experimento, redes y contenido. La prospección de 33r y la calle no se tocan.',
   'Cuando termines todos los bloques, el día está cumplido y el resto es tuyo.',
